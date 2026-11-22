@@ -1,0 +1,807 @@
+// ============================================================
+// MOCK DATA — HackMate Demo Mode
+// ============================================================
+// This file holds all in-memory seed data that mirrors the
+// server's seed.js so the app can run entirely in the browser
+// without a MongoDB connection or Express server.
+//
+// Data matches the same users, hackathons, teams, etc. as the
+// real seed so presentation screenshots will be consistent.
+//
+// STRUCTURE:
+//   MOCK_USERS            — 6 users (admin, aarav, priya, rahul, kavya, arjun)
+//   MOCK_HACKATHONS       — 7 hackathons (4 approved + 3 pending)
+//   MOCK_TEAMS            — 3 teams
+//   MOCK_APPLICATIONS     — 2 pending applications
+//   MOCK_INVITATIONS      — 1 pending invitation
+//   MOCK_NOTIFICATIONS    — 5 notifications per user
+//   MOCK_CONVERSATIONS    — 2 conversations
+//   MOCK_MESSAGES         — pre-seeded chat messages
+//   MOCK_REPORTS          — 2 pending reports
+//   MOCK_ANALYTICS        — KPIs for admin dashboard
+// ============================================================
+
+// ── Helpers ─────────────────────────────────────────────────
+const daysAgo  = (n) => new Date(Date.now() - n * 86_400_000).toISOString();
+const daysAhead = (n) => new Date(Date.now() + n * 86_400_000).toISOString();
+
+// ── Users ────────────────────────────────────────────────────
+// Password shown in comments only; actual auth is done by string compare
+// admin@hackmate.dev  → Admin@123
+// aarav@hackmate.dev  → User@123
+// priya@hackmate.dev  → User@123
+// rahul@hackmate.dev  → User@123
+// kavya@hackmate.dev  → User@123
+// arjun@hackmate.dev  → User@123
+export const MOCK_USERS = [
+  {
+    _id:          'user_admin',
+    name:         'HackMate Admin',
+    email:        'admin@hackmate.dev',
+    password:     'Admin@123',
+    role:         'admin',
+    avatar:       null,
+    avatarUrl:    null,
+    bio:          'Platform administrator. Oversees hackathon moderation and user management.',
+    skills:       ['Node.js', 'MongoDB', 'React', 'DevOps'],
+    experience:   'advanced',
+    experienceLevel: 'Advanced',
+    availability: 'full_time',
+    location:     { city: 'Bengaluru', state: 'Karnataka', country: 'India' },
+    college:      'BITS Pilani',
+    courseOrRole: 'Platform Administrator',
+    preferredRoles: ['DevOps', 'Backend'],
+    links: {
+      github:   'https://github.com/hackmate-admin',
+      linkedin: 'https://linkedin.com/in/hackmate-admin',
+      portfolio: '',
+    },
+    interestedHackathons: [],
+    createdAt: daysAgo(90),
+  },
+  {
+    _id:          'user_aarav',
+    name:         'Aarav Shah',
+    email:        'aarav@hackmate.dev',
+    password:     'User@123',
+    role:         'participant',
+    avatar:       null,
+    avatarUrl:    null,
+    bio:          'Full-stack developer with 3 years of experience. Love building ML-powered web apps. Led 4 hackathon teams to top-3 finishes.',
+    skills:       ['React', 'Node.js', 'Python', 'TensorFlow', 'MongoDB', 'Docker'],
+    experience:   'intermediate',
+    experienceLevel: 'Intermediate',
+    availability: 'weekends',
+    location:     { city: 'Mumbai', state: 'Maharashtra', country: 'India' },
+    college:      'IIT Bombay',
+    courseOrRole: 'Full Stack Engineer',
+    preferredRoles: ['Full Stack', 'Backend'],
+    links: {
+      github:    'https://github.com/aarav-shah',
+      linkedin:  'https://linkedin.com/in/aarav-shah',
+      portfolio: 'https://aarav.dev',
+    },
+    interestedHackathons: ['hack_sih', 'hack_ethindia'],
+    createdAt: daysAgo(60),
+  },
+  {
+    _id:          'user_priya',
+    name:         'Priya Nair',
+    email:        'priya@hackmate.dev',
+    password:     'User@123',
+    role:         'participant',
+    avatar:       null,
+    avatarUrl:    null,
+    bio:          'AI/ML Engineer passionate about NLP and computer vision. Looking for teams building innovative AI solutions at hackathons.',
+    skills:       ['Python', 'TensorFlow', 'PyTorch', 'scikit-learn', 'React', 'SQL'],
+    experience:   'intermediate',
+    experienceLevel: 'Intermediate',
+    availability: 'full_time',
+    location:     { city: 'Pune', state: 'Maharashtra', country: 'India' },
+    college:      'COEP Pune',
+    courseOrRole: 'AI/ML Engineer',
+    preferredRoles: ['AI/ML Engineer', 'Full Stack'],
+    links: {
+      github:    'https://github.com/priya-nair',
+      linkedin:  'https://linkedin.com/in/priya-nair',
+      portfolio: '',
+    },
+    interestedHackathons: ['hack_sih', 'hack_hacknitr'],
+    createdAt: daysAgo(55),
+  },
+  {
+    _id:          'user_rahul',
+    name:         'Rahul Verma',
+    email:        'rahul@hackmate.dev',
+    password:     'User@123',
+    role:         'participant',
+    avatar:       null,
+    avatarUrl:    null,
+    bio:          'Backend wizard & DevOps enthusiast. Kubernetes certified. Love automation and high-scale architectures.',
+    skills:       ['Go', 'Kubernetes', 'Docker', 'PostgreSQL', 'AWS', 'Node.js'],
+    experience:   'advanced',
+    experienceLevel: 'Advanced',
+    availability: 'part_time',
+    location:     { city: 'Delhi', state: 'Delhi', country: 'India' },
+    college:      'Delhi Technological University',
+    courseOrRole: 'DevOps & Backend Engineer',
+    preferredRoles: ['DevOps', 'Backend'],
+    links: {
+      github:    'https://github.com/rahul-verma',
+      linkedin:  'https://linkedin.com/in/rahul-verma',
+      portfolio: '',
+    },
+    interestedHackathons: ['hack_ethindia'],
+    createdAt: daysAgo(50),
+  },
+  {
+    _id:          'user_kavya',
+    name:         'Kavya Reddy',
+    email:        'kavya@hackmate.dev',
+    password:     'User@123',
+    role:         'participant',
+    avatar:       null,
+    avatarUrl:    null,
+    bio:          'UI/UX designer turned frontend developer. Figma → pixel-perfect React in record time.',
+    skills:       ['Figma', 'React', 'CSS', 'TypeScript', 'TailwindCSS', 'Adobe XD'],
+    experience:   'beginner',
+    experienceLevel: 'Beginner',
+    availability: 'weekends',
+    location:     { city: 'Hyderabad', state: 'Telangana', country: 'India' },
+    college:      'IIIT Hyderabad',
+    courseOrRole: 'UI/UX Designer & Frontend Dev',
+    preferredRoles: ['UI/UX Designer', 'Frontend'],
+    links: {
+      github:    'https://github.com/kavya-reddy',
+      linkedin:  'https://linkedin.com/in/kavya-reddy',
+      portfolio: 'https://kavya.design',
+    },
+    interestedHackathons: ['hack_hacknitr'],
+    createdAt: daysAgo(45),
+  },
+  {
+    _id:          'user_arjun',
+    name:         'Arjun Mehta',
+    email:        'arjun@hackmate.dev',
+    password:     'User@123',
+    role:         'participant',
+    avatar:       null,
+    avatarUrl:    null,
+    bio:          'Blockchain & Web3 developer. Building the decentralized future one smart contract at a time.',
+    skills:       ['Solidity', 'Ethereum', 'React', 'Web3.js', 'IPFS', 'Hardhat'],
+    experience:   'intermediate',
+    experienceLevel: 'Intermediate',
+    availability: 'full_time',
+    location:     { city: 'Bengaluru', state: 'Karnataka', country: 'India' },
+    college:      'PES University Bengaluru',
+    courseOrRole: 'Web3 & Blockchain Dev',
+    preferredRoles: ['Full Stack', 'Backend'],
+    links: {
+      github:    'https://github.com/arjun-mehta',
+      linkedin:  'https://linkedin.com/in/arjun-mehta',
+      portfolio: '',
+    },
+    interestedHackathons: ['hack_ethindia'],
+    createdAt: daysAgo(40),
+  },
+  {
+    _id:          'user_ananya',
+    name:         'Ananya Gupta',
+    email:        'ananya@hackmate.dev',
+    password:     'User@123',
+    role:         'participant',
+    avatar:       null,
+    avatarUrl:    null,
+    bio:          'Mobile engineer specializing in Flutter and React Native. Experienced in offline-first mobile apps and clean animations.',
+    skills:       ['Flutter', 'Dart', 'React Native', 'Firebase', 'GraphQL'],
+    experience:   'intermediate',
+    experienceLevel: 'Intermediate',
+    availability: 'weekends',
+    location:     { city: 'Chennai', state: 'Tamil Nadu', country: 'India' },
+    college:      'Anna University Chennai',
+    courseOrRole: 'Mobile App Developer',
+    preferredRoles: ['Mobile Dev', 'Frontend'],
+    links: {
+      github:    'https://github.com/ananya-gupta',
+      linkedin:  'https://linkedin.com/in/ananya-gupta',
+      portfolio: '',
+    },
+    interestedHackathons: ['hack_sih'],
+    createdAt: daysAgo(35),
+  },
+  {
+    _id:          'user_rohit',
+    name:         'Rohit Sharma',
+    email:        'rohit@hackmate.dev',
+    password:     'User@123',
+    role:         'participant',
+    avatar:       null,
+    avatarUrl:    null,
+    bio:          'Cloud architect and backend engineer. AWS certified solutions architect. Enthusiastic about microservices and distributed systems.',
+    skills:       ['Python', 'FastAPI', 'AWS', 'Docker', 'PostgreSQL', 'Redis'],
+    experience:   'advanced',
+    experienceLevel: 'Advanced',
+    availability: 'full_time',
+    location:     { city: 'Bengaluru', state: 'Karnataka', country: 'India' },
+    college:      'NIT Karnataka Surathkal',
+    courseOrRole: 'Cloud & Backend Architect',
+    preferredRoles: ['Backend', 'DevOps'],
+    links: {
+      github:    'https://github.com/rohit-sharma-cloud',
+      linkedin:  'https://linkedin.com/in/rohit-sharma-cloud',
+      portfolio: '',
+    },
+    interestedHackathons: ['hack_sih', 'hack_ethindia'],
+    createdAt: daysAgo(30),
+  },
+];
+
+// ── Hackathons ───────────────────────────────────────────────
+export const MOCK_HACKATHONS = [
+  {
+    _id:          'hack_sih',
+    title:        'Smart India Hackathon 2025',
+    organizer:    'Ministry of Education, India',
+    college:      'AICTE & MoE',
+    description:  'The world\'s biggest open innovation model — connecting students with industry and government to solve real-world problems. 36-hour Grand Finale.',
+    mode:         'Hybrid',
+    status:       'approved',
+    eventStatus:  'Upcoming',
+    location:     { city: 'New Delhi', state: 'Delhi', venue: 'Multiple Nodal Centers & Virtual' },
+    startDate:    daysAhead(15),
+    endDate:      daysAhead(16),
+    registrationDeadline: daysAhead(10),
+    teamSize:     { min: 2, max: 6 },
+    teamSizeMin:  2,
+    teamSizeMax:  6,
+    prizePool:    '₹1,00,000',
+    tags:         ['AI', 'Healthcare', 'FinTech', 'Smart Cities', 'Education'],
+    bannerUrl:    null,
+    websiteUrl:   'https://www.sih.gov.in',
+    officialUrl:  'https://www.sih.gov.in',
+    approvalStatus: 'Approved',
+    submittedBy:  'user_admin',
+    interestedCount: 128,
+    createdAt:    daysAgo(30),
+  },
+  {
+    _id:          'hack_hacknitr',
+    title:        'HackNITR 5.0',
+    organizer:    'NIT Rourkela',
+    college:      'NIT Rourkela',
+    description:  'Annual flagship hackathon of NIT Rourkela with 500+ participants competing in 24 hours. Focus on web, mobile, AI, and blockchain tracks.',
+    mode:         'Offline',
+    status:       'approved',
+    eventStatus:  'Upcoming',
+    location:     { city: 'Rourkela', state: 'Odisha', venue: 'TIIR Building, NIT Rourkela' },
+    startDate:    daysAhead(30),
+    endDate:      daysAhead(31),
+    registrationDeadline: daysAhead(20),
+    teamSize:     { min: 2, max: 4 },
+    teamSizeMin:  2,
+    teamSizeMax:  4,
+    prizePool:    '₹60,000',
+    tags:         ['Web', 'Mobile', 'AI/ML', 'Blockchain', 'Open Innovation'],
+    bannerUrl:    null,
+    websiteUrl:   'https://hacknitr.com',
+    officialUrl:  'https://hacknitr.com',
+    approvalStatus: 'Approved',
+    submittedBy:  'user_admin',
+    interestedCount: 87,
+    createdAt:    daysAgo(25),
+  },
+  {
+    _id:          'hack_ethindia',
+    title:        'ETHIndia 2025',
+    organizer:    'ETHIndia',
+    college:      'Devfolio Community',
+    description:  'India\'s biggest Ethereum hackathon. Build dApps, DeFi protocols, NFT marketplaces, and Web3 infrastructure. \$500,000+ in prizes from 50+ sponsors.',
+    mode:         'Offline',
+    status:       'approved',
+    eventStatus:  'Upcoming',
+    location:     { city: 'Bengaluru', state: 'Karnataka', venue: 'KTPO Whitefield' },
+    startDate:    daysAhead(45),
+    endDate:      daysAhead(47),
+    registrationDeadline: daysAhead(35),
+    teamSize:     { min: 1, max: 5 },
+    teamSizeMin:  1,
+    teamSizeMax:  5,
+    prizePool:    '$500,000',
+    tags:         ['Web3', 'DeFi', 'NFT', 'Smart Contracts', 'Ethereum'],
+    bannerUrl:    null,
+    websiteUrl:   'https://ethindia.co',
+    officialUrl:  'https://ethindia.co',
+    approvalStatus: 'Approved',
+    submittedBy:  'user_admin',
+    interestedCount: 215,
+    createdAt:    daysAgo(20),
+  },
+  {
+    _id:          'hack_synthhacks',
+    title:        'SynthHacks 2025',
+    organizer:    'Synth Labs',
+    college:      'Global AI Collective',
+    description:  'Online-first hackathon focused on generative AI, creative coding, and human-computer interaction. Build tools that push the boundary of human creativity.',
+    mode:         'Online',
+    status:       'approved',
+    eventStatus:  'Upcoming',
+    location:     { city: 'Remote', state: 'Online', venue: 'Discord & Devpost' },
+    startDate:    daysAhead(60),
+    endDate:      daysAhead(62),
+    registrationDeadline: daysAhead(50),
+    teamSize:     { min: 1, max: 4 },
+    teamSizeMin:  1,
+    teamSizeMax:  4,
+    prizePool:    '$25,000',
+    tags:         ['Generative AI', 'Creative Coding', 'HCI', 'Music', 'Art'],
+    bannerUrl:    null,
+    websiteUrl:   'https://synthhacks.io',
+    officialUrl:  'https://synthhacks.io',
+    approvalStatus: 'Approved',
+    submittedBy:  'user_aarav',
+    interestedCount: 54,
+    createdAt:    daysAgo(15),
+  },
+  {
+    _id:          'hack_mlh_global',
+    title:        'Global Hack Week 2025',
+    organizer:    'Major League Hacking',
+    college:      'MLH Community',
+    description:  'A week-long online celebration of hacking, beginner-friendly workshops, mini-challenges, and exclusive swag. Free and open to students globally.',
+    mode:         'Online',
+    status:       'approved',
+    eventStatus:  'Ongoing',
+    location:     { city: 'Remote', state: 'Virtual', venue: 'Twitch & Discord' },
+    startDate:    daysAgo(2),
+    endDate:      daysAhead(5),
+    registrationDeadline: daysAhead(3),
+    teamSize:     { min: 1, max: 4 },
+    teamSizeMin:  1,
+    teamSizeMax:  4,
+    prizePool:    '$15,000 in swags',
+    tags:         ['Open Source', 'Beginner Friendly', 'Web', 'Python', 'Workshops'],
+    bannerUrl:    null,
+    websiteUrl:   'https://ghw.mlh.io',
+    officialUrl:  'https://ghw.mlh.io',
+    approvalStatus: 'Approved',
+    submittedBy:  'user_admin',
+    interestedCount: 340,
+    createdAt:    daysAgo(10),
+  },
+  {
+    _id:          'hack_delhi_ai',
+    title:        'Delhi AI Summit Hackathon 2025',
+    organizer:    'IIT Delhi AI Club',
+    college:      'IIT Delhi',
+    description:  'Premier AI hackathon focusing on LLMs, Autonomous Agents, and Computer Vision for emerging economies with mentorship from industry leaders.',
+    mode:         'Hybrid',
+    status:       'approved',
+    eventStatus:  'Upcoming',
+    location:     { city: 'New Delhi', state: 'Delhi', venue: 'IIT Delhi Campus & Virtual' },
+    startDate:    daysAhead(22),
+    endDate:      daysAhead(24),
+    registrationDeadline: daysAhead(18),
+    teamSize:     { min: 2, max: 5 },
+    teamSizeMin:  2,
+    teamSizeMax:  5,
+    prizePool:    '₹3,50,000',
+    tags:         ['AI/ML', 'LLMs', 'Agents', 'PyTorch', 'FastAPI'],
+    bannerUrl:    null,
+    websiteUrl:   'https://iitd.ac.in/ai-summit',
+    officialUrl:  'https://iitd.ac.in/ai-summit',
+    approvalStatus: 'Approved',
+    submittedBy:  'user_admin',
+    interestedCount: 195,
+    createdAt:    daysAgo(12),
+  },
+  // ── 3 pending (admin must review) ───────────────────────────
+  {
+    _id:          'hack_pending_1',
+    title:        'HealthTech Innovators 2025',
+    organizer:    'Apollo Hospitals Innovation Lab',
+    description:  'Build life-saving healthcare tech. Focus areas: remote patient monitoring, AI diagnostics, and hospital workflow automation.',
+    mode:         'hybrid',
+    status:       'pending',
+    startDate:    daysAhead(90),
+    endDate:      daysAhead(91),
+    registrationDeadline: daysAhead(75),
+    teamSizeMin:  2,
+    teamSizeMax:  5,
+    prizePool:    '₹2,00,000',
+    tags:         ['HealthTech', 'AI', 'IoT'],
+    bannerUrl:    null,
+    websiteUrl:   'https://example.com/healthtech',
+    officialUrl:  'https://example.com/healthtech',
+    approvalStatus: 'Pending',
+    submittedBy:  'user_rahul',
+    interestedCount: 0,
+    createdAt:    daysAgo(5),
+  },
+  {
+    _id:          'hack_pending_2',
+    title:        'ClimateCode Hackathon',
+    organizer:    'GreenFuture Foundation',
+    description:  'Use technology to fight climate change. Build solutions for carbon tracking, renewable energy optimization, and sustainable agriculture.',
+    mode:         'online',
+    status:       'pending',
+    startDate:    daysAhead(100),
+    endDate:      daysAhead(101),
+    registrationDeadline: daysAhead(85),
+    teamSizeMin:  1,
+    teamSizeMax:  4,
+    prizePool:    '$10,000',
+    tags:         ['Climate', 'Sustainability', 'IoT', 'Data Science'],
+    bannerUrl:    null,
+    websiteUrl:   'https://example.com/climatecode',
+    officialUrl:  'https://example.com/climatecode',
+    approvalStatus: 'Pending',
+    submittedBy:  'user_kavya',
+    interestedCount: 0,
+    createdAt:    daysAgo(3),
+  },
+  {
+    _id:          'hack_pending_3',
+    title:        'FinHack 2025',
+    organizer:    'HDFC Bank Innovation Center',
+    description:  'Build the future of banking and finance. Focus on UPI 2.0 integrations, micro-credit AI, and fraud detection systems.',
+    mode:         'offline',
+    status:       'pending',
+    startDate:    daysAhead(120),
+    endDate:      daysAhead(121),
+    registrationDeadline: daysAhead(100),
+    teamSizeMin:  2,
+    teamSizeMax:  5,
+    prizePool:    '₹3,50,000',
+    tags:         ['FinTech', 'Payments', 'AI', 'Blockchain'],
+    bannerUrl:    null,
+    websiteUrl:   'https://example.com/finhack',
+    officialUrl:  'https://example.com/finhack',
+    approvalStatus: 'Pending',
+    submittedBy:  'user_arjun',
+    interestedCount: 0,
+    createdAt:    daysAgo(1),
+  },
+];
+
+// ── Teams ────────────────────────────────────────────────────
+// memberIds are stored as plain user objects (populated) for easy rendering
+export const MOCK_TEAMS = [
+  {
+    _id:         'team_neural',
+    name:        'Neural Ninjas',
+    description: 'Building an AI-powered sign-language recognition system for SIH 2025. Looking for ML engineers and a UI designer.',
+    hackathonId: { _id: 'hack_sih', title: 'Smart India Hackathon 2025' },
+    leaderId:    { _id: 'user_aarav', name: 'Aarav Shah', email: 'aarav@hackmate.dev', skills: ['React', 'Node.js', 'Python', 'TensorFlow'], avatar: null },
+    memberIds:   [
+      { _id: 'user_aarav',  name: 'Aarav Shah',  email: 'aarav@hackmate.dev',  skills: ['React', 'Node.js', 'Python', 'TensorFlow'], avatar: null },
+      { _id: 'user_rahul',  name: 'Rahul Verma', email: 'rahul@hackmate.dev',  skills: ['Go', 'Kubernetes', 'Docker'], avatar: null },
+    ],
+    requiredSkills:  ['Python', 'TensorFlow', 'React', 'UI/UX'],
+    maxSize:          6,
+    isRecruiting:     true,
+    status:           'Recruiting',
+    openPositions:    [
+      { role: 'AI/ML Lead', skillRequired: 'TensorFlow', isFilled: false },
+      { role: 'UI/UX Designer', skillRequired: 'Figma', isFilled: false },
+    ],
+    projectIdea:      'AI sign-language interpreter with real-time video recognition',
+    githubRepo:       'https://github.com/neural-ninjas/sih2025',
+    createdAt:        daysAgo(20),
+    // Computed match score for Priya — 5-factor formula result ≈ 92%
+    matchScore:       92,
+  },
+  {
+    _id:         'team_web3',
+    name:        'Web3 Warriors',
+    description: 'Decentralized freelancing marketplace on Ethereum. We handle the smart contracts — looking for a React frontend dev.',
+    hackathonId: { _id: 'hack_ethindia', title: 'ETHIndia 2025' },
+    leaderId:    { _id: 'user_arjun', name: 'Arjun Mehta', email: 'arjun@hackmate.dev', skills: ['Solidity', 'Ethereum', 'Web3.js'], avatar: null },
+    memberIds:   [
+      { _id: 'user_arjun',  name: 'Arjun Mehta',  email: 'arjun@hackmate.dev',  skills: ['Solidity', 'Ethereum', 'Web3.js'], avatar: null },
+    ],
+    requiredSkills:  ['React', 'TypeScript', 'Web3.js', 'UI/UX'],
+    maxSize:          5,
+    isRecruiting:     true,
+    status:           'Recruiting',
+    openPositions:    [
+      { role: 'React Developer', skillRequired: 'React', isFilled: false },
+      { role: 'Smart Contract Auditor', skillRequired: 'Solidity', isFilled: false },
+    ],
+    projectIdea:      'Trustless freelancing platform with milestone-based escrow contracts',
+    githubRepo:       '',
+    createdAt:        daysAgo(15),
+    matchScore:       74,
+  },
+  {
+    _id:         'team_data',
+    name:        'Data Dragons',
+    description: 'Using satellite data + ML to predict flood risk zones. Data science team for SIH 2025. Full team, closed recruitment.',
+    hackathonId: { _id: 'hack_sih', title: 'Smart India Hackathon 2025' },
+    leaderId:    { _id: 'user_kavya', name: 'Kavya Reddy', email: 'kavya@hackmate.dev', skills: ['Figma', 'React', 'CSS'], avatar: null },
+    memberIds:   [
+      { _id: 'user_kavya',  name: 'Kavya Reddy',  email: 'kavya@hackmate.dev',  skills: ['Figma', 'React', 'CSS'], avatar: null },
+      { _id: 'user_priya',  name: 'Priya Nair',   email: 'priya@hackmate.dev',  skills: ['Python', 'TensorFlow', 'scikit-learn'], avatar: null },
+      { _id: 'user_rahul',  name: 'Rahul Verma',  email: 'rahul@hackmate.dev',  skills: ['Go', 'PostgreSQL', 'AWS'], avatar: null },
+      { _id: 'user_arjun',  name: 'Arjun Mehta',  email: 'arjun@hackmate.dev',  skills: ['React', 'Web3.js'], avatar: null },
+    ],
+    requiredSkills:  [],
+    maxSize:          4,
+    isRecruiting:     false,
+    status:           'Full',
+    openPositions:    [],
+    projectIdea:      'Real-time flood risk prediction using ISRO satellite imagery',
+    githubRepo:       'https://github.com/data-dragons/flood-ai',
+    createdAt:        daysAgo(10),
+    matchScore:       61,
+  },
+];
+
+// ── Applications (join requests) ─────────────────────────────
+// applicantId → user object, teamId → team object
+export const MOCK_APPLICATIONS = [
+  {
+    _id:         'app_1',
+    teamId:      { _id: 'team_neural', name: 'Neural Ninjas' },
+    applicantId: { _id: 'user_priya', name: 'Priya Nair', email: 'priya@hackmate.dev', skills: ['Python', 'TensorFlow', 'React'], avatar: null },
+    leaderId:    'user_aarav',
+    coverLetter: 'Hi Aarav! I\'m a ML engineer with strong TensorFlow skills and have worked on computer vision projects. I think I\'d be a great fit for the sign-language recognition system. Would love to join Neural Ninjas!',
+    status:      'pending',
+    createdAt:   daysAgo(2),
+  },
+  {
+    _id:         'app_2',
+    teamId:      { _id: 'team_neural', name: 'Neural Ninjas' },
+    applicantId: { _id: 'user_kavya', name: 'Kavya Reddy', email: 'kavya@hackmate.dev', skills: ['Figma', 'React', 'TailwindCSS'], avatar: null },
+    leaderId:    'user_aarav',
+    coverLetter: 'Hey! I\'m a UI/UX designer + React dev. I can build beautiful, accessible interfaces for the sign-language app. I\'ve used Figma and TailwindCSS extensively.',
+    status:      'pending',
+    createdAt:   daysAgo(1),
+  },
+  {
+    _id:         'app_priya_sent',
+    teamId:      { _id: 'team_web3', name: 'Web3 Warriors' },
+    applicantId: { _id: 'user_priya', name: 'Priya Nair', email: 'priya@hackmate.dev', skills: ['Python', 'TensorFlow', 'React'], avatar: null },
+    leaderId:    'user_arjun',
+    coverLetter: 'Interested in contributing ML capabilities to the Web3 Warriors project.',
+    status:      'pending',
+    createdAt:   daysAgo(3),
+  },
+];
+
+// ── Invitations ───────────────────────────────────────────────
+export const MOCK_INVITATIONS = [
+  {
+    _id:         'inv_1',
+    teamId:      { _id: 'team_neural', name: 'Neural Ninjas', hackathonId: { title: 'Smart India Hackathon 2025' } },
+    senderId:    { _id: 'user_aarav', name: 'Aarav Shah', email: 'aarav@hackmate.dev', avatar: null },
+    recipientId: 'user_priya',
+    message:     'Hey Priya! Your ML skills are exactly what Neural Ninjas needs. Would love to have you on board for SIH 2025!',
+    status:      'pending',
+    createdAt:   daysAgo(1),
+  },
+];
+
+// ── Notifications ─────────────────────────────────────────────
+// Each notification has a recipientId so we can filter per user
+export const MOCK_NOTIFICATIONS = [
+  // Priya's notifications
+  {
+    _id:         'notif_1',
+    recipientId: 'user_priya',
+    type:        'invitation',
+    title:       'Team Invitation',
+    message:     'Aarav Shah invited you to join Neural Ninjas for Smart India Hackathon 2025!',
+    read:        false,
+    link:        '/dashboard',
+    createdAt:   daysAgo(1),
+  },
+  {
+    _id:         'notif_2',
+    recipientId: 'user_priya',
+    type:        'match',
+    title:       'New Team Match',
+    message:     'You have a 92% match with Neural Ninjas! Check it out on your Dashboard.',
+    read:        false,
+    link:        '/dashboard',
+    createdAt:   daysAgo(2),
+  },
+  {
+    _id:         'notif_3',
+    recipientId: 'user_priya',
+    type:        'system',
+    title:       'Welcome to HackMate!',
+    message:     'Complete your profile to get better team matches. Add your GitHub link and skills.',
+    read:        true,
+    link:        '/profile/edit',
+    createdAt:   daysAgo(10),
+  },
+  // Aarav's notifications
+  {
+    _id:         'notif_4',
+    recipientId: 'user_aarav',
+    type:        'application',
+    title:       'New Application — Neural Ninjas',
+    message:     'Priya Nair applied to join Neural Ninjas. Review their profile and cover letter.',
+    read:        false,
+    link:        '/teams/team_neural',
+    createdAt:   daysAgo(2),
+  },
+  {
+    _id:         'notif_5',
+    recipientId: 'user_aarav',
+    type:        'application',
+    title:       'New Application — Neural Ninjas',
+    message:     'Kavya Reddy applied to join Neural Ninjas. Review their profile.',
+    read:        false,
+    link:        '/teams/team_neural',
+    createdAt:   daysAgo(1),
+  },
+  {
+    _id:         'notif_6',
+    recipientId: 'user_aarav',
+    type:        'system',
+    title:       'Welcome to HackMate!',
+    message:     'Your team Neural Ninjas is now live. Share the link to attract more talent!',
+    read:        true,
+    link:        '/teams/team_neural',
+    createdAt:   daysAgo(20),
+  },
+  // Admin notifications
+  {
+    _id:         'notif_7',
+    recipientId: 'user_admin',
+    type:        'system',
+    title:       '3 Hackathons Pending Review',
+    message:     'HealthTech Innovators, ClimateCode, and FinHack are awaiting moderation.',
+    read:        false,
+    link:        '/admin',
+    createdAt:   daysAgo(1),
+  },
+  {
+    _id:         'notif_8',
+    recipientId: 'user_admin',
+    type:        'report',
+    title:       'New User Report',
+    message:     'A user report has been filed. Please review and take action.',
+    read:        false,
+    link:        '/admin',
+    createdAt:   daysAgo(2),
+  },
+];
+
+// ── Conversations + Messages ──────────────────────────────────
+export const MOCK_CONVERSATIONS = [
+  {
+    _id:            'conv_1',
+    participantIds: [
+      { _id: 'user_aarav', name: 'Aarav Shah',  avatar: null },
+      { _id: 'user_priya', name: 'Priya Nair',  avatar: null },
+    ],
+    participants: [
+      { _id: 'user_aarav', name: 'Aarav Shah',  avatar: null },
+      { _id: 'user_priya', name: 'Priya Nair',  avatar: null },
+    ],
+    lastMessage:    'Looking forward to working with you on SIH!',
+    lastMessageAt:  daysAgo(0),
+    unreadCount:    0,
+    updatedAt:      daysAgo(0),
+  },
+  {
+    _id:            'conv_2',
+    participantIds: [
+      { _id: 'user_aarav', name: 'Aarav Shah',  avatar: null },
+      { _id: 'user_rahul', name: 'Rahul Verma', avatar: null },
+    ],
+    participants: [
+      { _id: 'user_aarav', name: 'Aarav Shah',  avatar: null },
+      { _id: 'user_rahul', name: 'Rahul Verma', avatar: null },
+    ],
+    lastMessage:    'I\'ll set up the Docker environment tonight.',
+    lastMessageAt:  daysAgo(1),
+    unreadCount:    0,
+    updatedAt:      daysAgo(1),
+  },
+];
+
+export const MOCK_MESSAGES = {
+  conv_1: [
+    { _id: 'msg_1', conversationId: 'conv_1', senderId: { _id: 'user_aarav', name: 'Aarav Shah', avatar: null }, content: 'Hey Priya! Saw your profile — your TensorFlow skills are exactly what we need for the sign-language recognition model.', createdAt: daysAgo(3) },
+    { _id: 'msg_2', conversationId: 'conv_1', senderId: { _id: 'user_priya', name: 'Priya Nair', avatar: null }, content: 'Hi Aarav! Thanks for reaching out. SIH 2025 looks super exciting. I\'ve worked on hand gesture recognition before — could be very useful here!', createdAt: daysAgo(3) },
+    { _id: 'msg_3', conversationId: 'conv_1', senderId: { _id: 'user_aarav', name: 'Aarav Shah', avatar: null }, content: 'That\'s perfect! We already have the backend and infra sorted with Rahul. We just need a strong ML lead and maybe a UI person.', createdAt: daysAgo(2) },
+    { _id: 'msg_4', conversationId: 'conv_1', senderId: { _id: 'user_priya', name: 'Priya Nair', avatar: null }, content: 'Sounds great. I\'ll send my formal application via the team page. Looking forward to working with you on SIH!', createdAt: daysAgo(0) },
+  ],
+  conv_2: [
+    { _id: 'msg_5', conversationId: 'conv_2', senderId: { _id: 'user_aarav', name: 'Aarav Shah', avatar: null }, content: 'Rahul, can you set up the Docker Compose file for the dev environment?', createdAt: daysAgo(2) },
+    { _id: 'msg_6', conversationId: 'conv_2', senderId: { _id: 'user_rahul', name: 'Rahul Verma', avatar: null }, content: 'Sure thing! I\'ll handle Postgres + Redis + our Node API in Docker Compose. Should be done tonight.', createdAt: daysAgo(2) },
+    { _id: 'msg_7', conversationId: 'conv_2', senderId: { _id: 'user_rahul', name: 'Rahul Verma', avatar: null }, content: 'I\'ll set up the Docker environment tonight.', createdAt: daysAgo(1) },
+  ],
+};
+
+// ── Reports ───────────────────────────────────────────────────
+export const MOCK_REPORTS = [
+  {
+    _id:          'report_1',
+    targetType:   'User',
+    reporterId:   { _id: 'user_priya', name: 'Priya Nair', email: 'priya@hackmate.dev' },
+    reportedBy:   { _id: 'user_priya', name: 'Priya Nair', email: 'priya@hackmate.dev' },
+    reportedUser: { _id: 'user_arjun', name: 'Arjun Mehta', email: 'arjun@hackmate.dev' },
+    reason:       'Spamming unsolicited invitations to multiple users',
+    description:  'Sending unsolicited bulk invitation messages to multiple users without checking required skills.',
+    status:       'Pending',
+    createdAt:    daysAgo(3),
+  },
+  {
+    _id:          'report_2',
+    targetType:   'User',
+    reporterId:   { _id: 'user_rahul', name: 'Rahul Verma', email: 'rahul@hackmate.dev' },
+    reportedBy:   { _id: 'user_rahul', name: 'Rahul Verma', email: 'rahul@hackmate.dev' },
+    reportedUser: { _id: 'user_kavya', name: 'Kavya Reddy', email: 'kavya@hackmate.dev' },
+    reason:       'Inaccurate experience claims',
+    description:  'Profile claims 5 years experience in React but submitted broken starter code.',
+    status:       'Pending',
+    createdAt:    daysAgo(1),
+  },
+];
+
+// ── Admin Analytics ───────────────────────────────────────────
+export const MOCK_ANALYTICS = {
+  // KPI counters
+  totalUsers:         6,
+  totalHackathons:    7,
+  approvedHackathons: 4,
+  pendingHackathons:  3,
+  totalTeams:         3,
+  totalApplications:  3,
+  activeUsers30d:     5,
+  pendingReports:     2,
+
+  // Skills demand chart data (for SkillsDemandChart)
+  skillsDemand: [
+    { skill: 'React',       count: 4 },
+    { skill: 'Python',      count: 4 },
+    { skill: 'TensorFlow',  count: 3 },
+    { skill: 'Node.js',     count: 3 },
+    { skill: 'Docker',      count: 2 },
+    { skill: 'Solidity',    count: 1 },
+    { skill: 'Go',          count: 1 },
+    { skill: 'Figma',       count: 1 },
+  ],
+
+  // Hackathon mode distribution (for HackathonsModeChart)
+  hackathonsModeBreakdown: [
+    { mode: 'Online',  count: 2 },
+    { mode: 'Offline', count: 3 },
+    { mode: 'Hybrid',  count: 2 },
+  ],
+
+  // Recruitment funnel (for RecruitmentFunnelChart)
+  recruitmentFunnel: [
+    { stage: 'Profile Views',    count: 420 },
+    { stage: 'Team Explored',    count: 185 },
+    { stage: 'Application Sent', count: 3   },
+    { stage: 'Accepted',         count: 0   },
+  ],
+
+  // User registrations over last 7 days (simple bar chart)
+  registrationsOverTime: [
+    { date: daysAgo(6).slice(0,10), count: 1 },
+    { date: daysAgo(5).slice(0,10), count: 2 },
+    { date: daysAgo(4).slice(0,10), count: 0 },
+    { date: daysAgo(3).slice(0,10), count: 1 },
+    { date: daysAgo(2).slice(0,10), count: 1 },
+    { date: daysAgo(1).slice(0,10), count: 0 },
+    { date: daysAgo(0).slice(0,10), count: 1 },
+  ],
+};
+
+// ── Password validation helper ────────────────────────────────
+// Used by mockApi.login to verify credentials
+export const checkPassword = (email, password) => {
+  const user = MOCK_USERS.find((u) => u.email.toLowerCase() === email.toLowerCase());
+  if (!user) return null;
+  if (user.password !== password) return null;
+  // Return a sanitized copy (no password field)
+  const { password: _pw, ...safeUser } = user;
+  return safeUser;
+};
+

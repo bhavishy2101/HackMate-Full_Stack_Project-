@@ -1,0 +1,479 @@
+// ============================================================
+// MESSAGES & REAL-TIME CHAT PAGE COMPONENT
+// Features:
+// - Live Socket.IO communication (1-to-1 DMs and Team rooms)
+// - Split-pane interface (Left: Conversation List, Right: Active Chat)
+// - Mobile responsive switcher: smooth back-button toggle
+// - Green dot live presence indicators (isUserOnline from SocketContext)
+// - Real-time typing indicators
+// - Instant auto-scroll to latest messages
+// - Auto message read status updating
+// ============================================================
+import React, { useState, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
+import { Shield, MessageSquare, Send, ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { chatAPI } from '../services/api';
+import useDocumentTitle from '../hooks/useDocumentTitle';
+import { useAuth } from '../context/AuthContext';
+import { useSocket } from '../context/SocketContext';
+import { getInitials, formatRelativeTime } from '../utils/helpers';
+
+export const MessagesPage = () => {
+  useDocumentTitle('Messages & Chat');
+
+  const { user } = useAuth();
+  const { socket, isUserOnline } = useSocket();
+  const location = useLocation();
+
+  const [conversations, setConversations] = useState([]);
+  const [activeConv, setActiveConv] = useState(null);
+  const [messages, setMessages] = useState([]);
+  const [newMessage, setNewMessage] = useState('');
+  const [loadingConvs, setLoadingConvs] = useState(true);
+  const [loadingMessages, setLoadingMessages] = useState(false);
+  const [typingUsers, setTypingUsers] = useState(new Set());
+  const [showMobileChat, setShowMobileChat] = useState(false);
+
+  const messagesEndRef = useRef(null);
+  const typingTimeoutRef = useRef(null);
+
+  // Scroll to bottom helper
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  // Fetch all conversations for the user
+  const fetchConversations = async () => {
+    try {
+      const res = await chatAPI.getConversations();
+      const list = res.data.data.conversations || [];
+      setConversations(list);
+
+      // If active conversation is not set yet, select the first one
+      if (!activeConv && list.length > 0) {
+        selectConversation(list[0]);
+      }
+    } catch (err) {
+      console.error('Error fetching conversations:', err);
+    } finally {
+      setLoadingConvs(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchConversations();
+  }, []);
+
+  // Fetch message history for the active conversation
+  const selectConversation = async (conv) => {
+    setActiveConv(conv);
+    setShowMobileChat(true);
+    setLoadingMessages(true);
+    try {
+      // Join Socket.IO conversation room
+      if (socket) {
+        socket.emit('join_conversation', conv._id);
+      }
+
+      const res = await chatAPI.getMessages(conv._id);
+      setMessages(res.data.data.messages || []);
+
+      // Decrement/clear unread count locally
+      setConversations((prev) =>
+        prev.map((c) => (c._id === conv._id ? { ...c, unreadCount: 0 } : c))
+      );
+    } catch (err) {
+      console.error('Error loading messages:', err);
+    } finally {
+      setLoadingMessages(false);
+      setTimeout(scrollToBottom, 100);
+    }
+  };
+
+  // ── Real-Time Socket Event Listeners ────────────────────────
+  useEffect(() => {
+    if (!socket) return;
+
+    // Receive message
+    const handleReceiveMessage = (message) => {
+      if (activeConv && message.conversationId === activeConv._id) {
+        setMessages((prev) => [...prev, message]);
+        setTimeout(scrollToBottom, 50);
+      }
+
+      // Update conversation list preview
+      setConversations((prev) =>
+        prev.map((conv) => {
+          if (conv._id === message.conversationId) {
+            return {
+              ...conv,
+              lastMessage: message.content,
+              lastMessageAt: message.createdAt,
+              unreadCount:
+                activeConv && activeConv._id === conv._id
+                  ? 0
+                  : (conv.unreadCount || 0) + 1,
+            };
+          }
+          return conv;
+        })
+      );
+    };
+
+    // Typing indicators
+    const handleUserTyping = ({ userId, conversationId }) => {
+      if (activeConv && activeConv._id === conversationId && userId !== user._id) {
+        setTypingUsers((prev) => new Set([...prev, userId]));
+      }
+    };
+
+    const handleUserStopTyping = ({ userId, conversationId }) => {
+      if (activeConv && activeConv._id === conversationId) {
+        setTypingUsers((prev) => {
+          const next = new Set(prev);
+          next.delete(userId);
+          return next;
+        });
+      }
+    };
+
+    socket.on('receive_message', handleReceiveMessage);
+    socket.on('user_typing', handleUserTyping);
+    socket.on('user_stop_typing', handleUserStopTyping);
+
+    return () => {
+      socket.off('receive_message', handleReceiveMessage);
+      socket.off('user_typing', handleUserTyping);
+      socket.off('user_stop_typing', handleUserStopTyping);
+    };
+  }, [socket, activeConv, user]);
+
+  // Handle typing event dispatch
+  const handleInputChange = (e) => {
+    setNewMessage(e.target.value);
+    if (!socket || !activeConv) return;
+
+    socket.emit('typing', { conversationId: activeConv._id });
+
+    if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+    typingTimeoutRef.current = setTimeout(() => {
+      socket.emit('stop_typing', { conversationId: activeConv._id });
+    }, 1500);
+  };
+
+  // Helper to get partner user for DM
+  const getPartnerUser = (conv) => {
+    if (!conv) return null;
+    if (conv.isTeamChat) return null;
+    const parts = conv.participantIds || conv.participants || [];
+    return parts.find((p) => (p._id || p) !== user?._id);
+  };
+
+  const activePartner = getPartnerUser(activeConv);
+  const isPartnerOnline = activePartner ? isUserOnline(activePartner._id) : false;
+
+  // Send message (works both live via Socket.IO and in mock mode)
+  const handleSendMessage = (e) => {
+    e.preventDefault();
+    const content = newMessage.trim();
+    if (!content || !activeConv) return;
+
+    if (socket) {
+      // Live Socket.IO communication
+      socket.emit('send_message', {
+        conversationId: activeConv._id,
+        content,
+      });
+      socket.emit('stop_typing', { conversationId: activeConv._id });
+    } else {
+      // Mock / Offline mode fallback: append locally
+      const localMsg = {
+        _id: `msg_${Date.now()}`,
+        conversationId: activeConv._id,
+        senderId: { _id: user?._id, name: user?.name, avatar: user?.avatar },
+        content,
+        createdAt: new Date().toISOString(),
+      };
+      setMessages((prev) => [...prev, localMsg]);
+
+      // Update conversation preview
+      setConversations((prev) =>
+        prev.map((c) =>
+          c._id === activeConv._id
+            ? { ...c, lastMessage: content, lastMessageAt: new Date().toISOString() }
+            : c
+        )
+      );
+
+      // In mock mode, simulate a friendly reply from partner after 1.2s
+      const partner = getPartnerUser(activeConv);
+      if (partner) {
+        setTimeout(() => {
+          const replyMsg = {
+            _id: `msg_reply_${Date.now()}`,
+            conversationId: activeConv._id,
+            senderId: { _id: partner._id, name: partner.name, avatar: partner.avatar },
+            content: `Thanks for reaching out! Let's build something awesome together.`,
+            createdAt: new Date().toISOString(),
+          };
+          setMessages((prev) => [...prev, replyMsg]);
+          setConversations((prev) =>
+            prev.map((c) =>
+              c._id === activeConv._id
+                ? { ...c, lastMessage: replyMsg.content, lastMessageAt: replyMsg.createdAt }
+                : c
+            )
+          );
+          setTimeout(scrollToBottom, 50);
+        }, 1200);
+      }
+    }
+
+    setNewMessage('');
+    setTimeout(scrollToBottom, 50);
+  };
+
+  return (
+    <div className="h-[calc(100vh-10rem)] min-h-[500px] bg-white rounded-lg border border-gray-100 shadow-sm overflow-hidden flex flex-col md:flex-row">
+      {/* ── Left Pane: Conversation List ─────────────────────── */}
+      <div
+        className={`w-full md:w-80 lg:w-96 border-r border-gray-100 flex flex-col bg-gray-50/50 ${
+          showMobileChat ? 'hidden md:flex' : 'flex'
+        }`}
+      >
+        <div className="p-4 border-b border-gray-100 bg-white">
+          <h2 className="text-lg font-black text-gray-900">Chats & Discussions</h2>
+          <p className="text-xs text-gray-500 mt-0.5">Real-time team & 1-on-1 collaboration</p>
+        </div>
+
+        {/* Conversation List */}
+        <div className="flex-1 overflow-y-auto divide-y divide-gray-100/60 p-2 space-y-1">
+          {loadingConvs ? (
+            <p className="text-xs text-gray-400 p-4">Loading conversations...</p>
+          ) : conversations.length === 0 ? (
+            <div className="p-6 text-center text-xs text-gray-400">
+              No conversations yet. Start a team or connect with a teammate to begin chatting!
+            </div>
+          ) : (
+            conversations.map((conv) => {
+              const partner = getPartnerUser(conv);
+              const isSelected = activeConv?._id === conv._id;
+              const online = partner ? isUserOnline(partner._id) : false;
+
+              return (
+                <button
+                  key={conv._id}
+                  type="button"
+                  onClick={() => selectConversation(conv)}
+                  className={`w-full p-3 rounded-md flex items-center gap-3 text-left transition-all ${
+                    isSelected
+                      ? 'bg-white shadow-sm border border-indigo-100 font-semibold'
+                      : 'hover:bg-white/80'
+                  }`}
+                >
+                  {/* Avatar / Presence Icon */}
+                  <div className="relative flex-shrink-0">
+                    {conv.isTeamChat ? (
+                      <div className="w-12 h-12 rounded-md bg-gradient-to-tr from-purple-600 to-indigo-600 text-white font-extrabold flex items-center justify-center shadow-sm">
+                        <Shield className="w-6 h-6" />
+                      </div>
+                    ) : partner?.avatarUrl ? (
+                      <img
+                        src={partner.avatarUrl}
+                        alt={partner.name}
+                        className="w-12 h-12 rounded-md object-cover border border-gray-100 shadow-sm"
+                      />
+                    ) : (
+                      <div className="w-12 h-12 rounded-md bg-indigo-600 text-white font-bold text-sm flex items-center justify-center shadow-sm">
+                        {getInitials(partner?.name || 'User')}
+                      </div>
+                    )}
+                    {/* Online Dot */}
+                    {!conv.isTeamChat && (
+                      <span
+                        className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white ${
+                          online ? 'bg-emerald-500' : 'bg-gray-300'
+                        }`}
+                        title={online ? 'Online' : 'Offline'}
+                      ></span>
+                    )}
+                  </div>
+
+                  {/* Conv Details */}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-sm text-gray-900 truncate">
+                        {conv.isTeamChat ? `Team: ${conv.teamId?.name}` : partner?.name || 'Chat'}
+                      </span>
+                      {conv.lastMessageAt && (
+                        <span className="text-[10px] text-gray-400 font-normal">
+                          {formatRelativeTime(conv.lastMessageAt)}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-gray-500 truncate mt-0.5">
+                      {conv.lastMessage || 'No messages yet'}
+                    </p>
+                  </div>
+
+                  {/* Unread Badge */}
+                  {conv.unreadCount > 0 && (
+                    <span className="w-5 h-5 rounded-md bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0">
+                      {conv.unreadCount}
+                    </span>
+                  )}
+                </button>
+              );
+            })
+          )}
+        </div>
+      </div>
+
+      {/* ── Right Pane: Active Chat Window ───────────────────── */}
+      <div
+        className={`flex-1 flex flex-col bg-white ${
+          showMobileChat ? 'flex' : 'hidden md:flex'
+        }`}
+      >
+        {activeConv ? (
+          <>
+            {/* Chat Window Header */}
+            <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-white shadow-sm">
+              <div className="flex items-center gap-3">
+                {/* Mobile Back Button */}
+                <button
+                  type="button"
+                  onClick={() => setShowMobileChat(false)}
+                  className="md:hidden p-1.5 rounded-md hover:bg-gray-100 text-gray-600 mr-1"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                </button>
+
+                <div className="relative">
+                  {activeConv.isTeamChat ? (
+                    <div className="w-10 h-10 rounded-md bg-purple-600 text-white flex items-center justify-center">
+                      <Shield className="w-5 h-5" />
+                    </div>
+                  ) : activePartner?.avatarUrl ? (
+                    <img
+                      src={activePartner.avatarUrl}
+                      alt={activePartner.name}
+                      className="w-10 h-10 rounded-md object-cover"
+                    />
+                  ) : (
+                    <div className="w-10 h-10 rounded-md bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">
+                      {getInitials(activePartner?.name || 'User')}
+                    </div>
+                  )}
+                  {!activeConv.isTeamChat && (
+                    <span
+                      className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-white ${
+                        isPartnerOnline ? 'bg-emerald-500' : 'bg-gray-300'
+                      }`}
+                    ></span>
+                  )}
+                </div>
+
+                <div>
+                  <h3 className="font-bold text-sm text-gray-900 leading-tight">
+                    {activeConv.isTeamChat
+                      ? `Team: ${activeConv.teamId?.name}`
+                      : activePartner?.name}
+                  </h3>
+                  <span className="text-[11px] text-gray-400">
+                    {activeConv.isTeamChat
+                      ? 'Team Room'
+                      : isPartnerOnline
+                      ? 'Active now'
+                      : 'Offline'}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Messages Area */}
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-slate-50/40">
+              {loadingMessages ? (
+                <p className="text-center text-xs text-gray-400 py-8">Loading history...</p>
+              ) : messages.length === 0 ? (
+                <div className="text-center py-12 text-gray-400 text-xs">
+                  Say hello! This is the start of your conversation.
+                </div>
+              ) : (
+                messages.map((msg) => {
+                  const isMine =
+                    (msg.senderId?._id || msg.senderId) === user._id;
+
+                  return (
+                    <div
+                      key={msg._id}
+                      className={`flex flex-col ${isMine ? 'items-end' : 'items-start'}`}
+                    >
+                      {!isMine && (
+                        <span className="text-[10px] text-gray-400 font-bold mb-1 ml-1">
+                          {msg.senderId?.name}
+                        </span>
+                      )}
+                      <div
+                        className={`max-w-xs sm:max-w-md px-4 py-2.5 rounded-md text-sm leading-relaxed ${
+                          isMine
+                            ? 'bg-indigo-600 text-white shadow-sm'
+                            : 'bg-white text-gray-800 border border-gray-100 shadow-sm'
+                        }`}
+                      >
+                        {msg.content}
+                      </div>
+                      <span className="text-[9px] text-gray-400 mt-1 px-1">
+                        {formatRelativeTime(msg.createdAt)}
+                      </span>
+                    </div>
+                  );
+                })
+              )}
+
+              {/* Typing indicator */}
+              {typingUsers.size > 0 && (
+                <div className="flex items-center gap-1.5 text-xs text-indigo-600 italic">
+                  <span className="animate-pulse">● ● ●</span>
+                  <span>Someone is typing...</span>
+                </div>
+              )}
+
+              <div ref={messagesEndRef} />
+            </div>
+
+            {/* Chat Input Bar */}
+            <form
+              onSubmit={handleSendMessage}
+              className="p-3 sm:p-4 border-t border-gray-100 bg-white flex items-center gap-2"
+            >
+              <input
+                type="text"
+                value={newMessage}
+                onChange={handleInputChange}
+                placeholder="Type a message (Press Enter to send)..."
+                className="flex-1 rounded-md border border-gray-200 py-2.5 px-4 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none"
+              />
+              <button
+                type="submit"
+                disabled={!newMessage.trim()}
+                className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white font-bold text-xs rounded-md shadow-sm transition-colors flex items-center gap-1.5"
+              >
+                <span>Send</span>
+                <Send className="w-3.5 h-3.5" />
+              </button>
+            </form>
+          </>
+        ) : (
+          <div className="flex-1 flex flex-col items-center justify-center text-center p-8 text-gray-400">
+            <MessageSquare className="w-12 h-12 text-gray-300 mx-auto mb-2" />
+            <p className="text-sm font-semibold text-gray-700">Select a conversation from the left to start chatting</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default MessagesPage;
+
