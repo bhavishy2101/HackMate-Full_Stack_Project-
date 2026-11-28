@@ -133,15 +133,15 @@ export const CreateTeam = () => {
 
   return (
     <div className="max-w-3xl mx-auto space-y-8">
-      <div className="bg-white rounded-lg border border-gray-100 p-6 sm:p-10 shadow-sm space-y-6">
+      <div className="pro-card rounded-xl p-6 sm:p-10 space-y-6">
         <div>
-          <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider">
+          <span className="text-xs font-mono font-semibold text-orange-400">
             Team Builder
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight mt-1">
+          <h1 className="text-2xl sm:text-3xl font-display font-bold text-zinc-100 tracking-tight mt-1">
             Create a New Hackathon Team
           </h1>
-          <p className="text-xs sm:text-sm text-gray-500 mt-1">
+          <p className="text-xs sm:text-sm text-zinc-400 mt-1">
             Set up your team profile, define the open roles you are recruiting for, and auto-generate your team chat room.
           </p>
         </div>
@@ -159,21 +159,21 @@ export const CreateTeam = () => {
           />
 
           <div>
-            <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
-              Target Hackathon <span className="text-red-500">*</span>
+            <label className="block text-xs font-semibold text-zinc-400 mb-1.5">
+              Target Hackathon <span className="text-rose-500">*</span>
             </label>
             {loadingHackathons ? (
-              <p className="text-xs text-gray-400">Loading approved events...</p>
+              <p className="text-xs font-mono text-zinc-500">Loading approved events...</p>
             ) : (
               <select
                 name="hackathonId"
                 value={formData.hackathonId}
                 onChange={handleChange}
-                className="w-full rounded-md border border-gray-200 py-2.5 px-3.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none bg-white font-medium"
+                className="w-full rounded-md border border-zinc-800 bg-zinc-950 text-zinc-100 py-2.5 px-3.5 text-sm font-mono focus:border-zinc-600 outline-none"
                 required
               >
                 {hackathons.map((h) => (
-                  <option key={h._id} value={h._id}>
+                  <option key={h._id} value={h._id} className="bg-zinc-900 text-zinc-100">
                     {h.title} ({h.mode}) — Ends registration {new Date(h.registrationDeadline).toLocaleDateString()}
                   </option>
                 ))}
@@ -221,12 +221,12 @@ export const CreateTeam = () => {
           />
 
           {/* ── Open Positions Slot Builder ───────────────────── */}
-          <div className="space-y-3 pt-4 border-t border-gray-100">
+          <div className="space-y-3 pt-4 border-t border-zinc-800/70">
             <div>
-              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider">
+              <label className="block text-xs font-bold text-zinc-300 tracking-normal">
                 Define Open Role Slots
               </label>
-              <p className="text-xs text-gray-500 mt-0.5">
+              <p className="text-xs text-zinc-400 mt-0.5">
                 Specify the exact roles applicants can apply for on the Recruitment Board.
               </p>
             </div>
@@ -238,19 +238,19 @@ export const CreateTeam = () => {
                 value={newRole}
                 onChange={(e) => setNewRole(e.target.value)}
                 placeholder="Role (e.g. UI/UX Designer, AI Specialist)"
-                className="flex-1 rounded-md border border-gray-200 py-2 px-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none"
+                className="flex-1 rounded-md border border-zinc-800 bg-zinc-950 text-zinc-100 placeholder-zinc-600 font-mono py-2 px-3 text-sm focus:border-zinc-600 outline-none"
               />
               <input
                 type="text"
                 value={newSkill}
                 onChange={(e) => setNewSkill(e.target.value)}
                 placeholder="Target skills (e.g. Figma, Mobile UI)"
-                className="flex-1 rounded-md border border-gray-200 py-2 px-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none"
+                className="flex-1 rounded-md border border-zinc-800 bg-zinc-950 text-zinc-100 placeholder-zinc-600 font-mono py-2 px-3 text-sm focus:border-zinc-600 outline-none"
               />
               <button
                 type="button"
                 onClick={handleAddPosition}
-                className="px-4 py-2 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold rounded-md transition-colors whitespace-nowrap flex items-center gap-1"
+                className="px-4 py-2 bg-orange-500/10 text-orange-400 hover:bg-orange-500/20 border border-orange-500/30 text-xs font-semibold rounded-md transition-colors whitespace-nowrap flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Role Slot
@@ -262,18 +262,18 @@ export const CreateTeam = () => {
               {openPositions.map((pos, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between p-3 rounded-md bg-gray-50 border border-gray-100 text-xs"
+                  className="flex items-center justify-between p-3 rounded-md bg-zinc-950 border border-zinc-800 text-xs"
                 >
                   <div>
-                    <strong className="text-gray-900 block font-bold">{pos.role}</strong>
+                    <strong className="text-zinc-100 block font-semibold">{pos.role}</strong>
                     {pos.skillRequired && (
-                      <span className="text-gray-500">Skills: {pos.skillRequired}</span>
+                      <span className="text-zinc-400 font-mono">Skills: {pos.skillRequired}</span>
                     )}
                   </div>
                   <button
                     type="button"
                     onClick={() => handleRemovePosition(idx)}
-                    className="text-red-500 hover:text-red-700 p-1"
+                    className="text-rose-400 hover:text-rose-300 p-1"
                     title="Remove position"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -286,17 +286,17 @@ export const CreateTeam = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3.5 px-6 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-bold rounded-md shadow-md transition-all flex items-center justify-center gap-2"
+            className="w-full py-3 px-6 bg-zinc-100 hover:bg-white disabled:bg-zinc-800 text-zinc-950 disabled:text-zinc-500 font-semibold text-sm rounded-md transition-all flex items-center justify-center gap-2"
           >
             {isSubmitting ? (
               <>
-                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-4 h-4 border-2 border-zinc-400 border-t-transparent rounded-full animate-spin"></div>
                 <span>Registering Team...</span>
               </>
             ) : (
               <>
                 <Users className="w-4 h-4" />
-                <span>Create Team & Launch Workspace</span>
+                <span>Create Team &amp; Launch Workspace</span>
                 <ArrowRight className="w-4 h-4" />
               </>
             )}

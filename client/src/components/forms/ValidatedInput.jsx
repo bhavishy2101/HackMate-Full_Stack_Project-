@@ -1,11 +1,5 @@
 // ============================================================
-// VALIDATED INPUT COMPONENT
-// Standardized input wrapper providing:
-// - Label and required asterisk
-// - Icon prefix support
-// - Field-level error validation display
-// - Helper text / character counters
-// - Supports text, email, password, number, select, and textarea
+// VALIDATED INPUT COMPONENT — Dark Zinc Design System
 // ============================================================
 import React from 'react';
 
@@ -22,27 +16,27 @@ export const ValidatedInput = ({
   disabled = false,
   helperText,
   rows = 4,
-  options = [], // For type='select'
+  options = [],
   icon,
   className = '',
 }) => {
-  const baseInputStyles = `w-full rounded-xl border transition-all text-sm outline-none ${
+  const baseInputStyles = `w-full rounded-md border transition-all text-sm outline-none font-mono ${
     error
-      ? 'border-red-300 focus:border-red-500 focus:ring-2 focus:ring-red-100 bg-red-50/20 text-red-900'
-      : 'border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 bg-white text-gray-900'
-  } ${disabled ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : ''}`;
+      ? 'border-rose-700 focus:border-rose-500 bg-rose-500/5 text-zinc-100 placeholder-zinc-600'
+      : 'border-zinc-800 focus:border-zinc-600 bg-zinc-950 text-zinc-100 placeholder-zinc-600'
+  } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`;
 
   return (
     <div className={`space-y-1.5 ${className}`}>
       {label && (
-        <label htmlFor={name} className="block text-xs font-bold text-gray-700 uppercase tracking-wider">
-          {label} {required && <span className="text-red-500">*</span>}
+        <label htmlFor={name} className="block text-xs font-semibold text-zinc-400">
+          {label} {required && <span className="text-rose-500">*</span>}
         </label>
       )}
 
       <div className="relative">
         {icon && (
-          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500">
             {icon}
           </div>
         )}
@@ -67,10 +61,10 @@ export const ValidatedInput = ({
             onChange={onChange}
             onBlur={onBlur}
             disabled={disabled}
-            className={`${baseInputStyles} py-2.5 px-3.5 ${icon ? 'pl-10' : ''} bg-white`}
+            className={`${baseInputStyles} py-2.5 px-3.5 ${icon ? 'pl-10' : ''} bg-zinc-950`}
           >
             {options.map((opt) => (
-              <option key={opt.value ?? opt} value={opt.value ?? opt}>
+              <option key={opt.value ?? opt} value={opt.value ?? opt} className="bg-zinc-900 text-zinc-100">
                 {opt.label ?? opt}
               </option>
             ))}
@@ -90,9 +84,8 @@ export const ValidatedInput = ({
         )}
       </div>
 
-      {/* Field error message */}
       {error ? (
-        <p className="text-xs text-red-600 font-medium flex items-center gap-1">
+        <p className="text-xs text-rose-400 font-medium flex items-center gap-1">
           <svg className="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
             <path
               fillRule="evenodd"
@@ -103,11 +96,10 @@ export const ValidatedInput = ({
           {error}
         </p>
       ) : helperText ? (
-        <p className="text-xs text-gray-500">{helperText}</p>
+        <p className="text-xs text-zinc-500">{helperText}</p>
       ) : null}
     </div>
   );
 };
 
 export default ValidatedInput;
-

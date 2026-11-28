@@ -301,57 +301,57 @@ export const SubmitHackathon = () => {
   return (
     <div className="max-w-4xl mx-auto space-y-12">
       {/* ── Submission / Edit Form Card ──────────────────────── */}
-      <div className="bg-white rounded-lg border border-gray-100 p-6 sm:p-10 shadow-sm space-y-6">
+      <div className="pro-card rounded-xl p-6 sm:p-10 space-y-6">
         {editingId ? (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-md bg-indigo-50 border border-indigo-100">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-md bg-orange-500/10 border border-orange-500/20">
             <div>
-              <span className="text-xs font-extrabold text-indigo-700 uppercase tracking-wider flex items-center gap-1.5">
+              <span className="text-xs font-mono font-semibold text-orange-400 flex items-center gap-1.5">
                 <Edit2 className="w-3.5 h-3.5" />
                 <span>Editing Hackathon</span>
               </span>
-              <h1 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight mt-0.5">
+              <h1 className="text-xl sm:text-2xl font-display font-bold text-zinc-100 tracking-tight mt-0.5">
                 Update "{formData.title || 'Selected Hackathon'}"
               </h1>
-              <p className="text-xs text-gray-600 mt-0.5">
-                Modify any fields below and click "Save & Update Hackathon" to apply your changes.
+              <p className="text-xs text-zinc-400 mt-0.5">
+                Modify any fields below and click "Save &amp; Update Hackathon" to apply your changes.
               </p>
             </div>
             <button
               type="button"
               onClick={handleCancelEdit}
-              className="px-4 py-2 rounded-md border border-gray-300 text-xs font-bold text-gray-700 bg-white hover:bg-gray-50 shadow-xs cursor-pointer self-start sm:self-auto"
+              className="px-4 py-2 rounded-md border border-zinc-700 text-xs font-semibold text-zinc-300 bg-zinc-900 hover:bg-zinc-800 cursor-pointer self-start sm:self-auto"
             >
               Cancel Edit
             </button>
           </div>
         ) : (
           <div>
-            <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider">
+            <span className="text-xs font-mono font-semibold text-orange-400">
               Event Directory Contribution
             </span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight mt-1">
+            <h1 className="text-2xl sm:text-3xl font-display font-bold text-zinc-100 tracking-tight mt-1">
               Submit a Hackathon Listing
             </h1>
-            <p className="text-xs sm:text-sm text-gray-500 mt-1">
+            <p className="text-xs sm:text-sm text-zinc-400 mt-1">
               Submit hackathons for teams and solo hackers. Your event will be instantly listed in the directory!
             </p>
           </div>
         )}
 
-        {/* Top Error Alert (Compact and Dismissible) */}
+        {/* Top Error Alert */}
         {formError && (
-          <div className="p-4 rounded-md bg-red-50 border border-red-200 text-red-700 text-sm font-semibold flex items-center justify-between gap-3 shadow-sm transition-all">
+          <div className="p-4 rounded-md bg-rose-500/10 border border-rose-800/60 text-rose-300 text-sm font-medium flex items-center justify-between gap-3 transition-all">
             <div className="flex items-center gap-2.5">
-              <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+              <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
               <div>
-                <p className="font-bold text-red-800 text-xs uppercase tracking-wider">Please Review the Form</p>
-                <p className="text-xs text-red-600 mt-0.5">{formError}</p>
+                <p className="font-bold text-rose-300 text-xs">Please Review the Form</p>
+                <p className="text-xs text-rose-400/90 mt-0.5">{formError}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setFormError('')}
-              className="text-red-400 hover:text-red-700 p-1 rounded-md"
+              className="text-rose-400 hover:text-rose-200 p-1 rounded-md"
               title="Dismiss"
             >
               <X className="w-4 h-4" />
@@ -415,7 +415,7 @@ export const SubmitHackathon = () => {
 
           {/* Location fields if Offline or Hybrid */}
           {formData.mode !== 'Online' && (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-gray-50 border border-gray-100">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-md bg-zinc-950 border border-zinc-800/70">
               <ValidatedInput
                 label="City"
                 name="city"
@@ -543,12 +543,12 @@ export const SubmitHackathon = () => {
 
           {/* Bottom inline error alert right next to the submit button */}
           {formError && (
-            <div className="p-4 rounded-md bg-red-50 border border-red-200 text-red-700 text-sm font-medium flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm animate-pulse">
+            <div className="p-4 rounded-md bg-rose-500/10 border border-rose-800/60 text-rose-300 text-sm font-medium flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+                <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
                 <div>
-                  <p className="font-bold text-red-800 text-xs uppercase tracking-wider">Cannot Submit Yet</p>
-                  <p className="text-xs text-red-600 mt-0.5">{formError}</p>
+                  <p className="font-bold text-rose-300 text-xs">Cannot Submit Yet</p>
+                  <p className="text-xs text-rose-400/90 mt-0.5">{formError}</p>
                 </div>
               </div>
               <button
@@ -563,9 +563,9 @@ export const SubmitHackathon = () => {
                     }
                   }
                 }}
-                className="text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-white border border-indigo-200 px-3 py-1.5 rounded-xl shadow-xs shrink-0 self-start sm:self-auto cursor-pointer"
+                className="text-xs font-semibold text-orange-400 hover:text-orange-300 bg-zinc-900 border border-orange-500/30 px-3 py-1.5 rounded-md shrink-0 self-start sm:self-auto cursor-pointer"
               >
-                Jump to first missing field ↑
+                Jump to first missing field
               </button>
             </div>
           )}
@@ -574,22 +574,22 @@ export const SubmitHackathon = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 py-3.5 px-6 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-bold rounded-xl shadow-lg shadow-indigo-200 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 py-3 px-6 bg-zinc-100 hover:bg-white disabled:bg-zinc-800 text-zinc-950 disabled:text-zinc-500 font-semibold text-sm rounded-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               {isSubmitting ? (
                 <>
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-4 h-4 border-2 border-zinc-400 border-t-transparent rounded-full animate-spin"></div>
                   <span>{editingId ? 'Saving Changes...' : 'Uploading and Publishing...'}</span>
                 </>
               ) : (
-                <span>{editingId ? 'Save & Update Hackathon Details →' : 'Submit Event Listing →'}</span>
+                <span>{editingId ? 'Save & Update Hackathon Details' : 'Submit Event Listing'}</span>
               )}
             </button>
             {editingId && (
               <button
                 type="button"
                 onClick={handleCancelEdit}
-                className="py-3.5 px-6 border border-gray-300 text-gray-700 hover:bg-gray-100 font-bold rounded-xl transition-all cursor-pointer"
+                className="py-3 px-6 border border-zinc-700 text-zinc-300 hover:bg-zinc-800 font-semibold text-sm rounded-md transition-all cursor-pointer"
               >
                 Cancel
               </button>
@@ -599,30 +599,30 @@ export const SubmitHackathon = () => {
       </div>
 
       {/* ── My Submissions History Table ─────────────────────── */}
-      <div className="bg-white rounded-lg border border-gray-100 p-6 sm:p-8 shadow-sm space-y-4">
+      <div className="pro-card rounded-xl p-6 sm:p-8 space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-extrabold text-gray-900 flex items-center gap-2">
-            <FileText className="w-5 h-5 text-indigo-600" />
+          <h2 className="text-xl font-display font-bold text-zinc-100 flex items-center gap-2">
+            <FileText className="w-5 h-5 text-orange-400" />
             <span>My Hackathon Submissions ({mySubmissions.length})</span>
           </h2>
           <Link
             to="/hackathons"
-            className="text-xs font-bold text-indigo-600 hover:text-indigo-800 underline flex items-center gap-1"
+            className="text-xs font-mono font-semibold text-orange-400 hover:text-orange-300 underline flex items-center gap-1"
           >
-            <span>Explore All Events</span> →
+            <span>Explore All Events</span>
           </Link>
         </div>
 
         {loadingSubmissions ? (
-          <p className="text-xs text-gray-500">Loading submissions...</p>
+          <p className="text-xs font-mono text-zinc-400">Loading submissions...</p>
         ) : mySubmissions.length === 0 ? (
-          <p className="text-xs text-gray-500 italic py-4">
+          <p className="text-xs font-mono text-zinc-400 py-4">
             You haven't submitted any hackathons yet. Use the form above to add an event.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-gray-50 text-gray-500 uppercase tracking-wider font-bold border-b border-gray-100">
+              <thead className="bg-zinc-950 text-zinc-400 font-mono font-semibold border-b border-zinc-800">
                 <tr>
                   <th className="py-3 px-4">Title</th>
                   <th className="py-3 px-4">Mode</th>
@@ -631,28 +631,28 @@ export const SubmitHackathon = () => {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 text-gray-700 font-medium">
+              <tbody className="divide-y divide-zinc-800/80 text-zinc-300">
                 {mySubmissions.map((sub) => {
                   const isApproved = (sub.approvalStatus || '').toLowerCase() === 'approved';
                   return (
                     <tr
                       key={sub._id}
-                      className={`hover:bg-gray-50/50 transition-colors ${
-                        editingId === sub._id ? 'bg-indigo-50/40' : ''
+                      className={`hover:bg-zinc-900/60 transition-colors ${
+                        editingId === sub._id ? 'bg-orange-500/10' : ''
                       }`}
                     >
                       <td className="py-3 px-4">
-                        <div className="font-bold text-gray-900 line-clamp-1">{sub.title}</div>
+                        <div className="font-semibold text-zinc-100 line-clamp-1">{sub.title}</div>
                         {sub.organizer && (
-                          <div className="text-[11px] text-gray-400 line-clamp-1">{sub.organizer}</div>
+                          <div className="text-[11px] font-mono text-zinc-500 line-clamp-1">{sub.organizer}</div>
                         )}
                       </td>
-                      <td className="py-3 px-4">{sub.mode}</td>
-                      <td className="py-3 px-4">{formatDate(sub.startDate)}</td>
+                      <td className="py-3 px-4 font-mono">{sub.mode}</td>
+                      <td className="py-3 px-4 font-mono text-zinc-400">{formatDate(sub.startDate)}</td>
                       <td className="py-3 px-4">
                         <div className="flex flex-col gap-1 items-start">
                           <span
-                            className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${getStatusColor(
+                            className={`px-2 py-0.5 rounded text-[11px] font-mono font-semibold ${getStatusColor(
                               sub.approvalStatus
                             )}`}
                           >
@@ -661,12 +661,12 @@ export const SubmitHackathon = () => {
                           {isApproved ? (
                             <Link
                               to="/hackathons"
-                              className="text-[10px] text-emerald-600 hover:text-emerald-800 font-semibold flex items-center gap-0.5"
+                              className="text-[10px] font-mono text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-0.5"
                             >
                               <span>Live in Explore</span>
                             </Link>
                           ) : (
-                            <span className="text-[10px] text-amber-600 font-medium">
+                            <span className="text-[10px] font-mono text-amber-400 font-medium">
                               Visible to you in Explore
                             </span>
                           )}
@@ -677,7 +677,7 @@ export const SubmitHackathon = () => {
                           <button
                             type="button"
                             onClick={() => handleStartEdit(sub)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold text-orange-400 bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30 transition-colors cursor-pointer"
                             title="Edit hackathon details"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -685,7 +685,7 @@ export const SubmitHackathon = () => {
                           </button>
                           <Link
                             to={`/hackathons/${sub._id}`}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold text-gray-700 bg-white hover:bg-gray-100 border border-gray-200 transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold text-zinc-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-colors cursor-pointer"
                             title="View public event page"
                           >
                             <Eye className="w-3.5 h-3.5" />
@@ -694,10 +694,10 @@ export const SubmitHackathon = () => {
                           <button
                             type="button"
                             onClick={() => handleToggleApproval(sub._id)}
-                            className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
+                            className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-mono font-semibold transition-colors cursor-pointer ${
                               isApproved
-                                ? 'text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200'
-                                : 'text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200'
+                                ? 'text-amber-400 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30'
+                                : 'text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30'
                             }`}
                             title="Toggle approval status"
                           >
@@ -706,7 +706,7 @@ export const SubmitHackathon = () => {
                           <button
                             type="button"
                             onClick={() => handleDelete(sub._id, sub.title)}
-                            className="inline-flex items-center p-1.5 rounded-md text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 transition-colors cursor-pointer"
+                            className="inline-flex items-center p-1.5 rounded-md text-xs font-semibold text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 transition-colors cursor-pointer"
                             title="Delete hackathon"
                           >
                             <Trash2 className="w-3.5 h-3.5" />

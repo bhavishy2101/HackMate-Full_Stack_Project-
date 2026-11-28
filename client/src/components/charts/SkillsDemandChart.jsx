@@ -1,9 +1,5 @@
 // ============================================================
-// SKILLS DEMAND CHART COMPONENT (Recharts)
-// Renders BarChart comparing Top In-Demand vs Available Skills.
-// Data from MongoDB Aggregation Pipeline:
-// Teams.aggregate -> inDemandSkills
-// Users.aggregate -> availableSkills
+// SKILLS DEMAND CHART COMPONENT (Recharts) — Dark Zinc
 // ============================================================
 import React from 'react';
 import {
@@ -18,7 +14,6 @@ import {
 } from 'recharts';
 
 export const SkillsDemandChart = ({ inDemand = [], available = [] }) => {
-  // Merge the two arrays by skill name
   const skillMap = new Map();
 
   inDemand.forEach((item) => {
@@ -37,7 +32,7 @@ export const SkillsDemandChart = ({ inDemand = [], available = [] }) => {
 
   if (chartData.length === 0) {
     return (
-      <div className="h-64 flex items-center justify-center text-gray-400 text-sm">
+      <div className="h-64 flex items-center justify-center text-zinc-500 font-mono text-xs">
         No skill data available to visualize.
       </div>
     );
@@ -47,36 +42,47 @@ export const SkillsDemandChart = ({ inDemand = [], available = [] }) => {
     <div className="w-full h-80">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={chartData} margin={{ top: 20, right: 30, left: 0, bottom: 25 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+          <CartesianGrid strokeDasharray="3 3" stroke="#27272A" />
           <XAxis
             dataKey="skill"
-            tick={{ fontSize: 12, fill: '#64748b' }}
+            tick={{ fontSize: 11, fill: '#A1A1AA', fontFamily: 'JetBrains Mono, monospace' }}
             interval={0}
             angle={-25}
             textAnchor="end"
+            axisLine={{ stroke: '#27272A' }}
+            tickLine={{ stroke: '#27272A' }}
           />
-          <YAxis tick={{ fontSize: 12, fill: '#64748b' }} allowDecimals={false} />
+          <YAxis
+            tick={{ fontSize: 11, fill: '#A1A1AA', fontFamily: 'JetBrains Mono, monospace' }}
+            allowDecimals={false}
+            axisLine={{ stroke: '#27272A' }}
+            tickLine={{ stroke: '#27272A' }}
+          />
           <Tooltip
+            cursor={{ fill: 'rgba(255,255,255,0.03)' }}
             contentStyle={{
-              backgroundColor: '#fff',
-              borderRadius: '12px',
-              border: '1px solid #e2e8f0',
-              boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)',
+              backgroundColor: '#111114',
+              borderRadius: '8px',
+              border: '1px solid #27272A',
+              color: '#F4F4F5',
               fontSize: '12px',
+              fontFamily: 'JetBrains Mono, monospace',
             }}
           />
-          <Legend wrapperStyle={{ paddingTop: '20px', fontSize: '13px' }} />
+          <Legend
+            wrapperStyle={{ paddingTop: '20px', fontSize: '12px', color: '#D4D4D8' }}
+          />
           <Bar
             name="Teams Requiring Skill"
             dataKey="inDemand"
-            fill="#6366f1"
-            radius={[6, 6, 0, 0]}
+            fill="#F97316"
+            radius={[4, 4, 0, 0]}
           />
           <Bar
             name="Developers with Skill"
             dataKey="available"
-            fill="#10b981"
-            radius={[6, 6, 0, 0]}
+            fill="#10B981"
+            radius={[4, 4, 0, 0]}
           />
         </BarChart>
       </ResponsiveContainer>
@@ -85,4 +91,3 @@ export const SkillsDemandChart = ({ inDemand = [], available = [] }) => {
 };
 
 export default SkillsDemandChart;
-
