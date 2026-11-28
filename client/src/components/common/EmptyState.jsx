@@ -1,8 +1,5 @@
 // ============================================================
-// EMPTY STATE COMPONENT
-// Shown when lists, filters, or search queries return 0 records.
-// Displays friendly visual icon, title, description, and an action CTA.
-// Clean edges, subtle border radius, Lucide icons, zero emojis
+// EMPTY STATE COMPONENT - Dark Zinc Design System
 // ============================================================
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -17,19 +14,19 @@ export const EmptyState = ({
   onAction,
 }) => {
   return (
-    <div className="bg-white rounded-lg border border-slate-200 p-8 sm:p-12 text-center max-w-lg mx-auto my-6 shadow-sm">
-      <div className="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center mx-auto mb-4 border border-indigo-100">
-        {icon || <Search className="w-6 h-6 text-indigo-600" />}
+    <div className="bg-zinc-900/50 rounded-md border border-zinc-800 p-8 sm:p-12 text-center max-w-lg mx-auto my-6">
+      <div className="w-12 h-12 bg-zinc-800 text-zinc-400 rounded-md flex items-center justify-center mx-auto mb-4 border border-zinc-700">
+        {icon || <Search className="w-5 h-5" />}
       </div>
-      <h3 className="text-base font-bold text-slate-900 mb-1.5">{title}</h3>
-      <p className="text-xs text-slate-500 mb-6 leading-relaxed">{description}</p>
+      <h3 className="text-sm font-bold text-zinc-100 mb-1.5">{title}</h3>
+      <p className="text-xs text-zinc-500 mb-6 leading-relaxed">{description}</p>
 
       {actionLabel && (
         <div>
           {actionLink ? (
             <Link
               to={actionLink}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white font-semibold text-xs rounded-md hover:bg-indigo-700 shadow-sm transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-xs rounded-md shadow-sm transition-colors"
             >
               {actionLabel}
             </Link>
@@ -37,7 +34,7 @@ export const EmptyState = ({
             <button
               type="button"
               onClick={onAction}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white font-semibold text-xs rounded-md hover:bg-indigo-700 shadow-sm transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-xs rounded-md shadow-sm transition-colors"
             >
               {actionLabel}
             </button>

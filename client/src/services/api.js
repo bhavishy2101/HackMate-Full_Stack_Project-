@@ -1,5 +1,5 @@
 // ============================================================
-// API SERVICE — Dual-Mode (Production Axios & Mock Demo)
+// API SERVICE - Dual-Mode (Production Axios & Mock Demo)
 // ============================================================
 // Automatically routes to either:
 //  - mockApi: when VITE_USE_MOCK=true (standalone in-browser demo)
@@ -33,6 +33,7 @@ api.interceptors.response.use(
 const realAuthAPI = {
   register: (data) => api.post('/auth/register', data),
   login: (data) => api.post('/auth/login', data),
+  googleAuth: (data) => api.post('/auth/google', data),
   logout: () => api.post('/auth/logout'),
   getMe: () => api.get('/auth/me'),
 };

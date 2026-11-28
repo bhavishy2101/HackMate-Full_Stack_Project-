@@ -1,7 +1,5 @@
 // ============================================================
-// HACKATHONS MODE CHART COMPONENT (Recharts)
-// Donut chart showing distribution of hackathons by mode
-// (Online, Offline, Hybrid) and moderation statuses.
+// HACKATHONS MODE CHART COMPONENT (Recharts) - Dark Zinc
 // ============================================================
 import React from 'react';
 import {
@@ -13,10 +11,9 @@ import {
   Legend,
 } from 'recharts';
 
-const COLORS = ['#6366f1', '#10b981', '#f59e0b', '#ec4899'];
+const COLORS = ['#F97316', '#E4E4E7', '#F59E0B', '#3F3F46'];
 
 export const HackathonsModeChart = ({ stats = [] }) => {
-  // Aggregate modes across approval statuses
   let online = 0;
   let offline = 0;
   let hybrid = 0;
@@ -35,7 +32,7 @@ export const HackathonsModeChart = ({ stats = [] }) => {
 
   if (data.length === 0) {
     return (
-      <div className="h-64 flex items-center justify-center text-gray-400 text-sm">
+      <div className="h-64 flex items-center justify-center text-zinc-500 font-mono text-xs">
         No hackathon mode data available.
       </div>
     );
@@ -53,6 +50,8 @@ export const HackathonsModeChart = ({ stats = [] }) => {
             outerRadius={95}
             paddingAngle={4}
             dataKey="value"
+            stroke="#111114"
+            strokeWidth={2}
           >
             {data.map((entry, index) => (
               <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
@@ -61,17 +60,20 @@ export const HackathonsModeChart = ({ stats = [] }) => {
           <Tooltip
             formatter={(value) => [`${value} Hackathons`, 'Count']}
             contentStyle={{
-              backgroundColor: '#fff',
-              borderRadius: '12px',
-              border: '1px solid #e2e8f0',
+              backgroundColor: '#111114',
+              borderRadius: '8px',
+              border: '1px solid #27272A',
+              color: '#F4F4F5',
               fontSize: '12px',
+              fontFamily: 'JetBrains Mono, monospace',
             }}
+            itemStyle={{ color: '#F4F4F5' }}
           />
           <Legend
             verticalAlign="bottom"
             height={36}
             formatter={(value, entry) => (
-              <span className="text-xs font-semibold text-gray-700">
+              <span className="text-xs font-mono font-medium text-zinc-300">
                 {value} ({entry.payload.value})
               </span>
             )}
@@ -83,4 +85,3 @@ export const HackathonsModeChart = ({ stats = [] }) => {
 };
 
 export default HackathonsModeChart;
-

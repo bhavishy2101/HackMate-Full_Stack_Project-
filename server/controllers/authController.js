@@ -76,12 +76,100 @@ const login = asyncHandler(async (req, res, next) => {
   }
 
   // Compare submitted password against stored hash
+  if (!user.passwordHash) {
+    return next(new AppError('This account uses Google Sign-In. Please continue with Google.', 401));
+  }
   const isMatch = await bcrypt.compare(password, user.passwordHash);
   if (!isMatch) {
     return next(new AppError('Invalid email or password.', 401));
   }
 
   sendTokenCookie(user, 200, res);
+});
+
+// ── POST /api/auth/google ─────────────────────────────────────
+// Verifies a Google ID token (credential) or OAuth2 accessToken with Google,
+// then signs in an existing user or creates a new participant account.
+const googleAuth = asyncHandler(async (req, res, next) => {
+  const { credential, accessToken } = req.body;
+
+  if (!credential && !accessToken) {
+    return next(new AppError('Google authentication token is required.', 400));
+  }
+
+  let googleProfile = null;
+
+  if (credential) {
+    const tokenInfoRes = await fetch(
+      `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`
+    );
+    if (!tokenInfoRes.ok) {
+      return next(new AppError('Invalid or expired Google credential.', 401));
+    }
+    const payload = await tokenInfoRes.json();
+    if (
+      process.env.GOOGLE_CLIENT_ID &&
+      payload.aud !== process.env.GOOGLE_CLIENT_ID
+    ) {
+      return next(new AppError('Google token audience mismatch.', 401));
+    }
+    if (payload.email_verified !== 'true' && payload.email_verified !== true) {
+      return next(new AppError('Google account email is not verified.', 401));
+    }
+    googleProfile = {
+      googleId: payload.sub,
+      email: payload.email,
+      name: payload.name || payload.email.split('@')[0],
+      avatarUrl: payload.picture || '',
+    };
+  } else if (accessToken) {
+    const userInfoRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+    if (!userInfoRes.ok) {
+      return next(new AppError('Invalid or expired Google access token.', 401));
+    }
+    const payload = await userInfoRes.json();
+    if (!payload.email_verified) {
+      return next(new AppError('Google account email is not verified.', 401));
+    }
+    googleProfile = {
+      googleId: payload.sub,
+      email: payload.email,
+      name: payload.name || payload.email.split('@')[0],
+      avatarUrl: payload.picture || '',
+    };
+  }
+
+  const normalizedEmail = googleProfile.email.toLowerCase();
+  let user = await User.findOne({
+    $or: [{ googleId: googleProfile.googleId }, { email: normalizedEmail }],
+  });
+
+  let statusCode = 200;
+  if (!user) {
+    user = await User.create({
+      name: googleProfile.name,
+      email: normalizedEmail,
+      authProvider: 'google',
+      googleId: googleProfile.googleId,
+      avatarUrl: googleProfile.avatarUrl,
+    });
+    statusCode = 201;
+  } else {
+    let updated = false;
+    if (!user.googleId) {
+      user.googleId = googleProfile.googleId;
+      updated = true;
+    }
+    if (!user.avatarUrl && googleProfile.avatarUrl) {
+      user.avatarUrl = googleProfile.avatarUrl;
+      updated = true;
+    }
+    if (updated) await user.save();
+  }
+
+  sendTokenCookie(user, statusCode, res);
 });
 
 // ── POST /api/auth/logout ─────────────────────────────────────
@@ -102,4 +190,4 @@ const getMe = asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: { user } });
 });
 
-module.exports = { register, login, logout, getMe };
+module.exports = { register, login, googleAuth, logout, getMe };

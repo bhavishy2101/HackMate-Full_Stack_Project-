@@ -2,7 +2,7 @@
 const express          = require('express');
 const router           = express.Router();
 const { body }         = require('express-validator');
-const { register, login, logout, getMe } = require('../controllers/authController');
+const { register, login, googleAuth, logout, getMe } = require('../controllers/authController');
 const { protect }      = require('../middleware/authMiddleware');
 const { authLimiter }  = require('../middleware/rateLimiter');
 const validateRequest  = require('../middleware/validateRequest');
@@ -21,6 +21,7 @@ const loginValidation = [
 
 router.post('/register', authLimiter, registerValidation, validateRequest, register);
 router.post('/login',    authLimiter, loginValidation,    validateRequest, login);
+router.post('/google',   authLimiter, googleAuth);
 router.post('/logout',   protect, logout);
 router.get('/me',        protect, getMe);
 

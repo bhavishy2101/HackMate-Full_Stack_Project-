@@ -11,16 +11,20 @@ import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/common/Navbar';
 import Footer from '../components/common/Footer';
 import ErrorBoundary from '../components/common/ErrorBoundary';
+import CustomCursor from '../components/common/CustomCursor';
+import BackgroundMotionCanvas from '../components/common/BackgroundMotionCanvas';
+import useCardMotion from '../hooks/useCardMotion';
 
 export const ProtectedLayout = () => {
   const { user, loading } = useAuth();
   const location = useLocation();
+  useCardMotion();
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50">
-        <div className="w-12 h-12 rounded-full border-4 border-indigo-200 border-t-indigo-600 animate-spin mb-4"></div>
-        <p className="text-sm font-semibold text-gray-600">Verifying session...</p>
+      <div className="min-h-screen flex flex-col items-center justify-center bg-dot-matrix">
+        <div className="w-10 h-10 rounded-lg border-2 border-zinc-800 border-t-orange-500 animate-spin mb-4" />
+        <p className="text-sm font-mono text-zinc-500">Verifying session...</p>
       </div>
     );
   }
@@ -30,9 +34,11 @@ export const ProtectedLayout = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 w-full max-w-[100vw] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-dot-matrix text-zinc-100 w-full max-w-[100vw] overflow-x-hidden">
+      <CustomCursor />
+      <BackgroundMotionCanvas />
       <Navbar />
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <main className="relative z-10 flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
         <ErrorBoundary>
           <Outlet />
         </ErrorBoundary>

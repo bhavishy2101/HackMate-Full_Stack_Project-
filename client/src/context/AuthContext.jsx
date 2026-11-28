@@ -1,5 +1,5 @@
 // ============================================================
-// AUTH CONTEXT — Mock-aware
+// AUTH CONTEXT - Mock-aware
 // ============================================================
 // In MOCK MODE (VITE_USE_MOCK=true):
 //   • On mount, reads the current user from localStorage via
@@ -8,7 +8,7 @@
 //     which handles localStorage persistence internally.
 //
 // In PRODUCTION MODE (VITE_USE_MOCK=false):
-//   • Exactly the same behaviour as before — authAPI points to
+//   • Exactly the same behaviour as before - authAPI points to
 //     the real Axios functions and the httpOnly cookie is used.
 // ============================================================
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
@@ -77,6 +77,13 @@ export const AuthProvider = ({ children }) => {
     return res.data;
   };
 
+  // ── Google Sign-In / Sign-Up ──────────────────────────────
+  const googleLogin = async (googlePayload) => {
+    const res = await authAPI.googleAuth(googlePayload);
+    setUser(res.data.data.user);
+    return res.data;
+  };
+
   // ── Logout ────────────────────────────────────────────────
   const logout = async () => {
     // In mock mode: authAPI.logout clears localStorage
@@ -86,7 +93,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, checkAuth }}>
+    <AuthContext.Provider value={{ user, loading, login, register, googleLogin, logout, checkAuth }}>
       {children}
     </AuthContext.Provider>
   );

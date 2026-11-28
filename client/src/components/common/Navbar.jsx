@@ -1,35 +1,46 @@
 // ============================================================
-// NAVBAR COMPONENT
-// Features:
-// - Sticky responsive navigation bar with backdrop blur
-// - Clickable HackMate brand logo returning to "/"
-// - Desktop links: Explore Hackathons, Recruitment Board, Find Teammates, Submit Hackathon
-// - Live notification bell with unread badge count from NotificationContext
-// - Chat shortcut to /messages
-// - Role-based "Admin" badge link if user is administrator
-// - User avatar with fallback initials and dropdown/direct links
-// - Mobile hamburger toggle opening a smooth drawer menu
-// - Auto-closes mobile drawer on route change (useLocation)
+// NAVBAR - Dark-zinc Linear/Vercel aesthetic
+// h-14 sticky header, monospace HM logo, orange underline tabs,
+// orange pulse on Messages, role-based admin badge
 // ============================================================
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
+import { Bell, MessageSquare, ChevronDown, LogOut, User, Settings, Shield, Menu, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useNotifications } from '../../context/NotificationContext';
 import { getInitials } from '../../utils/helpers';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
-  const { unreadCount } = useNotifications();
+  const { unreadCount, unreadMessageCount } = useNotifications();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Auto-close mobile drawer whenever location changes
   useEffect(() => {
     setMobileMenuOpen(false);
     setUserDropdownOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!userDropdownOpen) return;
+    const handleOutsideClick = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setUserDropdownOpen(false);
+      }
+    };
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') setUserDropdownOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [userDropdownOpen]);
 
   const handleLogout = async () => {
     try {
@@ -41,184 +52,151 @@ const Navbar = () => {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150 ${
+    `h-full px-3.5 text-xs font-medium border-b-2 flex items-center gap-1.5 transition-colors duration-150 ${
       isActive
-        ? 'text-indigo-600 bg-indigo-50 font-semibold'
-        : 'text-gray-700 hover:text-indigo-600 hover:bg-gray-50'
+        ? 'border-orange-500 text-zinc-100'
+        : 'border-transparent text-zinc-400 hover:text-zinc-200'
     }`;
 
   const mobileNavLinkClass = ({ isActive }) =>
-    `block px-3 py-2 text-base font-medium rounded-lg transition-colors ${
+    `block px-3 py-2 rounded-md text-sm font-medium transition-colors ${
       isActive
-        ? 'text-indigo-600 bg-indigo-50 font-semibold'
-        : 'text-gray-700 hover:text-indigo-600 hover:bg-gray-50'
+        ? 'text-orange-400 bg-zinc-900'
+        : 'text-zinc-300 hover:text-zinc-100 hover:bg-zinc-900'
     }`;
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100 shadow-sm">
+    <nav className="relative sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* ── Brand Logo (Clickable to /) ────────────────────── */}
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-indigo-100 group-hover:scale-105 transition-transform">
-              H
+        <div className="flex items-center justify-between h-14">
+
+          {/* ── Brand ─────────────────────────────────────────── */}
+          <Link to="/" className="flex items-center gap-3 group" data-cursor="HOME">
+            <div className="w-8 h-8 rounded-lg bg-zinc-100 text-zinc-950 flex items-center justify-center font-mono font-bold text-sm tracking-tighter group-hover:bg-orange-500 group-hover:text-white transition-all duration-200 group-hover:scale-105">
+              HM
             </div>
-            <div className="flex flex-col">
-              <span className="font-extrabold text-xl tracking-tight bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
-                HackMate
-              </span>
-              <span className="text-[10px] text-gray-500 font-medium tracking-wide uppercase -mt-1">
-                Find. Build. Win.
-              </span>
+            <div className="flex items-center gap-2">
+              <span className="font-display font-bold text-base tracking-tight text-zinc-100">HackMate</span>
+              <span className="hidden sm:inline-block text-[11px] font-mono text-zinc-500 border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 rounded">v1.0</span>
             </div>
           </Link>
 
-          {/* ── Desktop Navigation Links ──────────────────────── */}
-          <div className="hidden md:flex items-center space-x-1 lg:space-x-2">
-            <NavLink to="/hackathons" className={navLinkClass}>
-              Explore Hackathons
+          {/* ── Desktop Nav Tabs ───────────────────────────────── */}
+          <nav className="hidden md:flex items-center h-full gap-0.5" aria-label="Main navigation">
+            <NavLink to="/hackathons" className={navLinkClass} data-cursor="EXPLORE">
+              Hackathons
             </NavLink>
-            <NavLink to="/recruitment" className={navLinkClass}>
-              Recruitment Board
-            </NavLink>
-            <NavLink to="/find-teammates" className={navLinkClass}>
+            <NavLink to="/find-teammates" className={navLinkClass} data-cursor="MATCH">
               Find Teammates
             </NavLink>
+            <NavLink to="/recruitment" className={navLinkClass} data-cursor="SQUADS">
+              Recruitment Board
+            </NavLink>
             {user && (
-              <NavLink to="/submit-hackathon" className={navLinkClass}>
-                Submit Hackathon
+              <NavLink to="/submit-hackathon" className={navLinkClass} data-cursor="NEW">
+                Submit Event
               </NavLink>
             )}
-          </div>
+            {user?.role === 'admin' && (
+              <NavLink to="/admin" className={navLinkClass} data-cursor="ADMIN">
+                <Shield className="w-3 h-3" />
+                Admin
+              </NavLink>
+            )}
+          </nav>
 
-          {/* ── Desktop Right Actions (Auth / User Controls) ──── */}
-          <div className="hidden md:flex items-center space-x-3">
+          {/* ── Right Actions ──────────────────────────────────── */}
+          <div className="hidden md:flex items-center gap-2">
             {user ? (
               <>
-                {/* Admin Portal Shortcut Badge */}
-                {user.role === 'admin' && (
-                  <Link
-                    to="/admin"
-                    className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-purple-100 text-purple-800 hover:bg-purple-200 transition-colors"
-                  >
-                    <Crown className="w-3.5 h-3.5 mr-1" />
-                    Admin Portal
-                  </Link>
-                )}
-
-                {/* Notification Bell with Badge */}
+                {/* Notifications */}
                 <Link
                   to="/notifications"
-                  className="relative p-2 text-gray-600 hover:text-indigo-600 hover:bg-gray-100 rounded-full transition-colors"
+                  className="relative p-2 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-100 border border-zinc-800 transition-colors"
                   title="Notifications"
+                  data-cursor="ALERTS"
                 >
-                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
-                    />
-                  </svg>
+                  <Bell className="w-4 h-4" />
                   {unreadCount > 0 && (
-                    <span className="absolute top-1 right-1 flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[11px] font-bold text-white bg-red-500 rounded-full animate-pulse">
-                      {unreadCount > 9 ? '9+' : unreadCount}
-                    </span>
+                    <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-orange-500" />
                   )}
                 </Link>
 
-                {/* Direct Messages Icon */}
+                {/* Messages with unread indicator */}
                 <Link
                   to="/messages"
-                  className="p-2 text-gray-600 hover:text-indigo-600 hover:bg-gray-100 rounded-full transition-colors"
-                  title="Messages & Chat"
+                  className="relative p-2 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-100 border border-zinc-800 transition-colors"
+                  title="Messages"
                 >
-                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-                    />
-                  </svg>
+                  <MessageSquare className="w-4 h-4" />
+                  {unreadMessageCount > 0 && (
+                    <>
+                      <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-orange-500 animate-ping" />
+                      <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-orange-500" />
+                    </>
+                  )}
                 </Link>
 
-                {/* User Dropdown / Profile Menu */}
-                <div className="relative">
+                {/* User Dropdown */}
+                <div className="relative" ref={dropdownRef}>
                   <button
                     type="button"
                     onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                    className="flex items-center gap-2 p-1.5 rounded-full hover:bg-gray-100 transition-colors focus:ring-2 focus:ring-indigo-500"
+                    className="flex items-center gap-2 pl-2 pr-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-colors"
+                    data-cursor="PROFILE"
                   >
                     {user.avatarUrl ? (
                       <img
                         src={user.avatarUrl}
                         alt={user.name}
-                        className="w-8 h-8 rounded-full object-cover border border-gray-200"
+                        className="w-5 h-5 rounded object-cover"
                         loading="lazy"
                       />
                     ) : (
-                      <div className="w-8 h-8 rounded-full bg-indigo-600 text-white font-semibold text-xs flex items-center justify-center">
+                      <div className="w-5 h-5 rounded bg-orange-500 text-white font-bold text-[10px] flex items-center justify-center">
                         {getInitials(user.name)}
                       </div>
                     )}
-                    <span className="text-sm font-medium text-gray-700 hidden lg:inline max-w-[120px] truncate">
+                    <span className="hidden lg:inline text-xs font-medium text-zinc-200 max-w-[100px] truncate">
                       {user.name}
                     </span>
-                    <svg className="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-                    </svg>
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange-500" title="Available" />
+                    <ChevronDown className={`w-3 h-3 text-zinc-500 transition-transform duration-150 ${userDropdownOpen ? 'rotate-180' : ''}`} />
                   </button>
 
-                  {/* Dropdown Menu Box */}
                   {userDropdownOpen && (
-                    <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 py-1.5 z-50 animate-slide-down">
-                      <div className="px-4 py-2 border-b border-gray-100">
-                        <p className="text-sm font-bold text-gray-900 truncate">{user.name}</p>
-                        <p className="text-xs text-gray-500 truncate">{user.email}</p>
-                        <span className="inline-block mt-1 px-2 py-0.5 text-[10px] font-semibold rounded bg-indigo-50 text-indigo-700 capitalize">
+                    <div className="absolute right-0 mt-2 w-56 bg-zinc-900 rounded-lg shadow-2xl border border-zinc-800 py-1.5 z-50 animate-slide-down">
+                      <div className="px-4 py-2.5 border-b border-zinc-800">
+                        <p className="text-sm font-semibold text-zinc-100 truncate">{user.name}</p>
+                        <p className="text-xs text-zinc-500 truncate">{user.email}</p>
+                        <span className="inline-block mt-1 px-1.5 py-0.5 text-[10px] font-mono rounded bg-zinc-800 text-zinc-400 capitalize">
                           {user.role}
                         </span>
                       </div>
-                      <Link
-                        to="/dashboard"
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
-                      >
-                        Dashboard
+                      <Link to="/dashboard" className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100 transition-colors">
+                        <User className="w-3.5 h-3.5 text-zinc-500" /> Dashboard
                       </Link>
-                      <Link
-                        to={`/profile/${user._id}`}
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
-                      >
-                        Public Profile
+                      <Link to={`/profile/${user._id}`} className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100 transition-colors">
+                        <User className="w-3.5 h-3.5 text-zinc-500" /> Public Profile
                       </Link>
-                      <Link
-                        to="/edit-profile"
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
-                      >
-                        Edit Profile
+                      <Link to="/edit-profile" className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100 transition-colors">
+                        <Settings className="w-3.5 h-3.5 text-zinc-500" /> Edit Profile
                       </Link>
-                      <Link
-                        to="/create-team"
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
-                      >
-                        Create Team
+                      <Link to="/create-team" className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100 transition-colors">
+                        <Shield className="w-3.5 h-3.5 text-zinc-500" /> Create Team
                       </Link>
                       {user.role === 'admin' && (
-                        <Link
-                          to="/admin"
-                          className="block px-4 py-2 text-sm font-semibold text-purple-700 hover:bg-purple-50 transition-colors border-t border-gray-100"
-                        >
-                          Admin Console
+                        <Link to="/admin" className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-orange-400 hover:bg-zinc-800 transition-colors border-t border-zinc-800 mt-1">
+                          <Shield className="w-3.5 h-3.5" /> Admin Console
                         </Link>
                       )}
-                      <div className="border-t border-gray-100 mt-1">
+                      <div className="border-t border-zinc-800 mt-1">
                         <button
                           type="button"
                           onClick={handleLogout}
-                          className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 font-medium transition-colors"
+                          className="w-full flex items-center gap-2 px-4 py-2 text-sm text-rose-400 hover:bg-zinc-800 font-medium transition-colors"
                         >
-                          Sign Out
+                          <LogOut className="w-3.5 h-3.5" /> Sign Out
                         </button>
                       </div>
                     </div>
@@ -227,15 +205,13 @@ const Navbar = () => {
               </>
             ) : (
               <>
-                <Link
-                  to="/login"
-                  className="px-4 py-2 text-sm font-semibold text-gray-700 hover:text-indigo-600 transition-colors"
-                >
+                <Link to="/login" className="px-3 py-1.5 text-xs font-semibold text-zinc-400 hover:text-zinc-100 transition-colors">
                   Log In
                 </Link>
                 <Link
                   to="/register"
-                  className="px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm shadow-indigo-200 transition-all hover:shadow-md"
+                  className="px-3.5 py-1.5 text-xs font-semibold text-zinc-950 bg-zinc-100 hover:bg-white rounded-md transition-all shadow-sm"
+                  data-cursor="START"
                 >
                   Get Started
                 </Link>
@@ -243,104 +219,60 @@ const Navbar = () => {
             )}
           </div>
 
-          {/* ── Mobile Hamburger Toggle Button ────────────────── */}
-          <div className="flex md:hidden items-center space-x-2">
+          {/* ── Mobile Toggle ──────────────────────────────────── */}
+          <div className="flex md:hidden items-center gap-2">
             {user && (
-              <Link to="/notifications" className="relative p-2 text-gray-600">
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                </svg>
+              <Link to="/notifications" className="relative p-2 text-zinc-400">
+                <Bell className="w-4 h-4" />
                 {unreadCount > 0 && (
-                  <span className="absolute top-1 right-1 w-4 h-4 text-[10px] font-bold text-white bg-red-500 rounded-full flex items-center justify-center">
-                    {unreadCount}
-                  </span>
+                  <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-orange-500" />
                 )}
               </Link>
             )}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none"
+              className="p-2 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 border border-zinc-800 transition-colors"
               aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? (
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              )}
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* ── Mobile Slide-down Drawer ─────────────────────────── */}
+      {/* ── Mobile Drawer ─────────────────────────────────────── */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-gray-100 bg-white px-4 pt-3 pb-6 space-y-2 shadow-lg animate-slide-down">
-          <NavLink to="/hackathons" className={mobileNavLinkClass}>
-            Explore Hackathons
-          </NavLink>
-          <NavLink to="/recruitment" className={mobileNavLinkClass}>
-            Recruitment Board
-          </NavLink>
-          <NavLink to="/find-teammates" className={mobileNavLinkClass}>
-            Find Teammates
-          </NavLink>
+        <div className="md:hidden border-t border-zinc-800 bg-surface-900 px-4 pt-3 pb-6 space-y-1 shadow-xl animate-slide-down">
+          <NavLink to="/hackathons"       className={mobileNavLinkClass}>Hackathons</NavLink>
+          <NavLink to="/find-teammates"   className={mobileNavLinkClass}>Find Teammates</NavLink>
+          <NavLink to="/recruitment"      className={mobileNavLinkClass}>Recruitment Board</NavLink>
           {user ? (
             <>
-              <NavLink to="/submit-hackathon" className={mobileNavLinkClass}>
-                Submit Hackathon
-              </NavLink>
-              <NavLink to="/create-team" className={mobileNavLinkClass}>
-                Create Team
-              </NavLink>
-              <NavLink to="/dashboard" className={mobileNavLinkClass}>
-                Dashboard
-              </NavLink>
-              <NavLink to="/messages" className={mobileNavLinkClass}>
-                Chat & Messages
-              </NavLink>
-              <NavLink to="/notifications" className={mobileNavLinkClass}>
-                Notifications ({unreadCount})
-              </NavLink>
-              <NavLink to={`/profile/${user._id}`} className={mobileNavLinkClass}>
-                My Profile
-              </NavLink>
-              <NavLink to="/edit-profile" className={mobileNavLinkClass}>
-                Edit Profile
-              </NavLink>
+              <NavLink to="/submit-hackathon" className={mobileNavLinkClass}>Submit Event</NavLink>
+              <NavLink to="/create-team"      className={mobileNavLinkClass}>Create Team</NavLink>
+              <NavLink to="/dashboard"        className={mobileNavLinkClass}>Dashboard</NavLink>
+              <NavLink to="/messages"         className={mobileNavLinkClass}>Messages</NavLink>
+              <NavLink to="/notifications"    className={mobileNavLinkClass}>Notifications{unreadCount > 0 ? ` (${unreadCount})` : ''}</NavLink>
+              <NavLink to={`/profile/${user._id}`} className={mobileNavLinkClass}>My Profile</NavLink>
+              <NavLink to="/edit-profile"     className={mobileNavLinkClass}>Edit Profile</NavLink>
               {user.role === 'admin' && (
-                <NavLink to="/admin" className={mobileNavLinkClass}>
-                  Admin Console
-                </NavLink>
+                <NavLink to="/admin" className={mobileNavLinkClass}>Admin Console</NavLink>
               )}
-              <div className="pt-3 border-t border-gray-100">
+              <div className="pt-3 border-t border-zinc-800">
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="w-full text-left px-3 py-2 text-base font-semibold text-red-600 hover:bg-red-50 rounded-lg"
+                  className="w-full text-left px-3 py-2 text-sm font-semibold text-rose-400 hover:bg-zinc-900 rounded-md"
                 >
-                  Log Out ({user.name})
+                  Sign Out
                 </button>
               </div>
             </>
           ) : (
-            <div className="pt-3 border-t border-gray-100 flex flex-col space-y-2">
-              <Link
-                to="/login"
-                className="w-full text-center py-2.5 px-4 rounded-lg font-semibold text-gray-700 bg-gray-50 hover:bg-gray-100"
-              >
-                Log In
-              </Link>
-              <Link
-                to="/register"
-                className="w-full text-center py-2.5 px-4 rounded-lg font-semibold text-white bg-indigo-600 hover:bg-indigo-700"
-              >
-                Get Started
-              </Link>
+            <div className="pt-3 border-t border-zinc-800 flex flex-col gap-2">
+              <Link to="/login"    className="w-full text-center py-2.5 px-4 rounded-md text-sm font-semibold text-zinc-300 bg-zinc-800 hover:bg-zinc-700">Log In</Link>
+              <Link to="/register" className="w-full text-center py-2.5 px-4 rounded-md text-sm font-semibold text-zinc-950 bg-zinc-100 hover:bg-white">Get Started</Link>
             </div>
           )}
         </div>
@@ -350,4 +282,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-

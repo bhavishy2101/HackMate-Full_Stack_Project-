@@ -1,5 +1,5 @@
 // ============================================================
-// SOCKET CONTEXT — Mock-aware
+// SOCKET CONTEXT - Mock-aware
 // ============================================================
 // In MOCK MODE (VITE_USE_MOCK=true):
 //   • Socket.IO is never connected (no server to connect to).
@@ -27,14 +27,14 @@ export const SocketProvider = ({ children }) => {
   useEffect(() => {
     // ── Mock mode: skip Socket.IO entirely ──────────────────
     if (USE_MOCK) {
-      // No socket needed — all real-time features are simulated
+      // No socket needed - all real-time features are simulated
       // through optimistic UI updates in mockApi.js
       return;
     }
 
     // ── Production mode: manage Socket.IO lifecycle ──────────
     if (!user) {
-      // User logged out — disconnect existing socket
+      // User logged out - disconnect existing socket
       if (socket) {
         socket.disconnect();
         setSocket(null);
