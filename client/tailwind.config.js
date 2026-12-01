@@ -5,9 +5,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-        talina: ['Talina', 'Syne', 'Plus Jakarta Sans', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        display: ['Fraunces', 'Plus Jakarta Sans', 'serif'],
+        talina: ['Fraunces', 'Plus Jakarta Sans', 'serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {

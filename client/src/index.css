@@ -127,9 +127,9 @@ body {
   animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* ── Talina Display Typography & Scroll Reveal ────────── */
+/* ── Editorial Display Typography & Scroll Reveal ─────── */
 .font-talina {
-  font-family: 'Talina', 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Fraunces', 'Plus Jakarta Sans', serif;
 }
 
 .scroll-reveal {
