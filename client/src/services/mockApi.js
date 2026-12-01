@@ -143,22 +143,24 @@ export const authAPI = {
       mockError('An account with this email already exists. Please sign in instead.', 409);
     }
     const newUser = {
-      _id:          newId('user'),
-      name:         data.name,
-      email:        data.email,
-      password:     data.password, // persisted in custom users storage so they can log in next time
-      role:         'participant',
-      avatar:       null,
-      bio:          data.courseOrRole ? `${data.courseOrRole}${data.college ? ` at ${data.college}` : ''}` : 'Aspiring hackathon participant',
-      skills:       ['React', 'Node.js', 'JavaScript'],
-      experience:   'beginner',
-      availability: 'weekends',
-      location:     data.college || 'India',
-      college:      data.college || '',
-      courseOrRole: data.courseOrRole || '',
-      links:        { github: '', linkedin: '', portfolio: '' },
+      _id:             newId('user'),
+      name:            data.name,
+      email:           data.email,
+      password:        data.password, // persisted in custom users storage so they can log in next time
+      role:            'participant',
+      avatar:          null,
+      bio:             data.bio || (data.courseOrRole ? `${data.courseOrRole}${data.college ? ` at ${data.college}` : ''}` : ''),
+      skills:          Array.isArray(data.skills) ? data.skills : [],
+      preferredRoles:  Array.isArray(data.preferredRoles) ? data.preferredRoles : [],
+      experienceLevel: data.experienceLevel || 'Beginner',
+      availability:    data.availability || 'Available',
+      lookingForTeam:  data.lookingForTeam ?? true,
+      location:        data.location || { city: data.city || '', state: data.state || '' },
+      college:         data.college || '',
+      courseOrRole:    data.courseOrRole || '',
+      links:           data.links || { github: '', linkedin: '', portfolio: '' },
       interestedHackathons: [],
-      createdAt:    new Date().toISOString(),
+      createdAt:       new Date().toISOString(),
     };
     users.push(newUser);
     saveCustomUser(newUser); // Save to persistent localStorage!

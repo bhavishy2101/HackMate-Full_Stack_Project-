@@ -42,8 +42,33 @@ const sendTokenCookie = (user, statusCode, res) => {
 
 // ── POST /api/auth/register ───────────────────────────────────
 // Validated by express-validator chains in authRoutes.js
+const ALLOWED_ROLES = new Set([
+  'Frontend', 'Backend', 'Full Stack', 'UI/UX Designer',
+  'AI/ML Engineer', 'Mobile Dev', 'DevOps', 'Product/Pitch',
+]);
+const ALLOWED_EXPERIENCE = new Set([
+  'Beginner', '1-2 Hackathons', '3-5 Hackathons', '5+ Hackathons / Winner',
+]);
+const ALLOWED_AVAILABILITY = new Set(['Available', 'Busy', 'In a Team']);
+
 const register = asyncHandler(async (req, res, next) => {
-  const { name, email, password, college, courseOrRole } = req.body;
+  const {
+    name,
+    email,
+    password,
+    college,
+    courseOrRole,
+    bio,
+    city,
+    state,
+    location,
+    experienceLevel,
+    availability,
+    lookingForTeam,
+    skills,
+    preferredRoles,
+    links,
+  } = req.body;
 
   // Check for duplicate email (also caught by MongoDB unique index → 11000 error)
   const existingUser = await User.findOne({ email: email.toLowerCase() });
@@ -54,12 +79,40 @@ const register = asyncHandler(async (req, res, next) => {
   // Hash password with bcrypt (10 rounds ≈ 100ms - secure but not too slow)
   const passwordHash = await bcrypt.hash(password, 10);
 
+  const sanitizedSkills = Array.isArray(skills)
+    ? skills
+        .filter((s) => s && typeof s.name === 'string' && s.name.trim())
+        .map((s) => ({
+          name: s.name.trim(),
+          level: ['Beginner', 'Intermediate', 'Advanced'].includes(s.level) ? s.level : 'Intermediate',
+        }))
+    : [];
+
+  const sanitizedRoles = Array.isArray(preferredRoles)
+    ? preferredRoles.filter((r) => ALLOWED_ROLES.has(r))
+    : [];
+
   const newUser = await User.create({
     name,
     email: email.toLowerCase(),
     passwordHash,
     college: college || '',
     courseOrRole: courseOrRole || '',
+    bio: typeof bio === 'string' ? bio.trim().slice(0, 500) : '',
+    location: {
+      city: (location?.city ?? city ?? '').trim(),
+      state: (location?.state ?? state ?? '').trim(),
+    },
+    experienceLevel: ALLOWED_EXPERIENCE.has(experienceLevel) ? experienceLevel : 'Beginner',
+    availability: ALLOWED_AVAILABILITY.has(availability) ? availability : 'Available',
+    lookingForTeam: typeof lookingForTeam === 'boolean' ? lookingForTeam : true,
+    skills: sanitizedSkills,
+    preferredRoles: sanitizedRoles,
+    links: {
+      github: (links?.github || '').trim(),
+      linkedin: (links?.linkedin || '').trim(),
+      portfolio: (links?.portfolio || '').trim(),
+    },
   });
 
   sendTokenCookie(newUser, 201, res);
