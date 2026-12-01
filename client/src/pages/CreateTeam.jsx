@@ -99,6 +99,17 @@ export const CreateTeam = () => {
       return;
     }
 
+    const minVal = Number(formData.minSize);
+    const maxVal = Number(formData.maxSize);
+    if (!Number.isFinite(maxVal) || maxVal < 2) {
+      setFormError('Maximum team size must be at least 2 members.');
+      return;
+    }
+    if (Number.isFinite(minVal) && maxVal < minVal) {
+      setFormError('Maximum team size cannot be less than minimum team size.');
+      return;
+    }
+
     setIsSubmitting(true);
     try {
       const parsedSkills = formData.requiredSkillsStr

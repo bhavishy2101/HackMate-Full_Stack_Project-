@@ -57,7 +57,9 @@ export const FindTeammates = () => {
   // ── Manual Search state ────────────────────────────────────
   const [users, setUsers] = useState([]);
   const [pagination, setPagination] = useState({ page: 1, limit: 12, total: 0, totalPages: 1 });
-  const [skillFilter, setSkillFilter] = useState('');
+  const [skillFilter, setSkillFilter] = useState(
+    () => searchParams.get('skills') || searchParams.get('skill') || ''
+  );
   const [roleFilter, setRoleFilter] = useState('');
   const [availabilityFilter, setAvailabilityFilter] = useState('');
   const [cityFilter, setCityFilter] = useState('');

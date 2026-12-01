@@ -110,6 +110,26 @@ export const Dashboard = () => {
     }
   };
 
+  const handleToggleTeamStatus = async (team) => {
+    const teamId = team._id || team.id;
+    const nextStatus = team.status === 'Open' ? 'Closed' : 'Open';
+    try {
+      await teamsAPI.update(teamId, { status: nextStatus });
+      showSuccess(
+        nextStatus === 'Closed'
+          ? `Ended teammate search for "${team.name}".`
+          : `Reopened teammate search for "${team.name}".`
+      );
+      fetchDashboardData();
+    } catch (err) {
+      showError(extractApiError(err));
+    }
+  };
+
+  const createdTeams = myTeams.filter(
+    (t) => (t.leaderId?._id || t.leaderId) === user?._id
+  );
+
   if (loading) {
     return (
       <div className="space-y-6">
@@ -293,6 +313,126 @@ export const Dashboard = () => {
           </div>
         </section>
       )}
+
+      {/* ── Section 2A: My Created Teams (Leader Controls) ───── */}
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-display font-bold text-zinc-950 flex items-center gap-2">
+            <Users className="w-5 h-5 text-indigo-700" />
+            My Teams ({createdTeams.length})
+          </h2>
+          <Link
+            to="/create-team"
+            className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-indigo-700 hover:text-indigo-900 transition-colors"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            Create New Team
+          </Link>
+        </div>
+
+        {createdTeams.length === 0 ? (
+          <EmptyState
+            icon={<Users className="w-6 h-6 text-zinc-400" />}
+            title="You haven't created a team yet"
+            description="Create a team for an upcoming hackathon to recruit teammates with matching skills."
+            actionLabel="Create a Team"
+            actionLink="/create-team"
+          />
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {createdTeams.map((team) => {
+              const teamId = team._id || team.id;
+              const hackathonTitle = team.hackathonId?.title || 'Hackathon Event';
+              const memberCount = team.memberIds?.length || 1;
+              const maxSize = team.maxSize || 4;
+              const skills = team.requiredSkills || [];
+              const isOpen = team.status === 'Open';
+              const skillsQuery = encodeURIComponent(skills.slice(0, 3).join(', '));
+
+              return (
+                <div
+                  key={teamId}
+                  className="pro-card rounded-xl p-5 space-y-4 flex flex-col justify-between"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <Link
+                          to={`/teams/${teamId}`}
+                          className="font-display font-bold text-base text-zinc-950 hover:text-indigo-700 transition-colors"
+                        >
+                          {team.name}
+                        </Link>
+                        <p className="text-xs font-mono text-zinc-500 mt-0.5">{hackathonTitle}</p>
+                      </div>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold ${
+                          isOpen
+                            ? 'bg-indigo-700 text-white'
+                            : 'bg-zinc-200 text-zinc-700'
+                        }`}
+                      >
+                        {team.status || 'Open'}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-600 font-mono">
+                      <span>
+                        Members: <strong className="text-zinc-950">{memberCount}/{maxSize}</strong>
+                      </span>
+                      {team.openPositions?.length > 0 && (
+                        <span>
+                          · Open Roles: <strong className="text-zinc-950">{team.openPositions.filter((p) => !p.isFilled).length}</strong>
+                        </span>
+                      )}
+                    </div>
+
+                    {skills.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {skills.slice(0, 4).map((skill, idx) => (
+                          <span
+                            key={`${teamId}-skill-${idx}`}
+                            className="px-2 py-0.5 rounded text-[11px] font-mono bg-indigo-50 text-indigo-700 border border-indigo-200"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="pt-3 border-t border-zinc-200 flex flex-wrap items-center gap-2">
+                    <Link
+                      to={`/teams/${teamId}`}
+                      className="px-3 py-1.5 rounded-lg border border-zinc-300 bg-white hover:bg-zinc-100 text-xs font-semibold text-zinc-800 transition-colors"
+                    >
+                      View Details
+                    </Link>
+
+                    {isOpen && (
+                      <Link
+                        to={skills.length > 0 ? `/find-teammates?skills=${skillsQuery}` : '/find-teammates'}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold transition-colors"
+                      >
+                        Find Teammates
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => handleToggleTeamStatus(team)}
+                      className="ml-auto px-3 py-1.5 rounded-lg border border-zinc-300 bg-zinc-50 hover:bg-zinc-200 text-xs font-mono font-semibold text-zinc-800 transition-colors"
+                    >
+                      {isOpen ? 'End Search' : 'Reopen Search'}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
 
       {/* ── Section 2: My Teams ──────────────────────────────── */}
       <section className="space-y-4">
