@@ -16,7 +16,24 @@ export const LandingPage = () => {
   useDocumentTitle('HackMate | Find Your Team. Build Something Amazing.');
   const [featuredHackathons, setFeaturedHackathons] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [scrollY, setScrollY] = useState(0);
   useScrollReveal([loading]);
+
+  useEffect(() => {
+    let rafId = null;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        setScrollY(window.scrollY || 0);
+        rafId = null;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const fetchFeatured = async () => {
@@ -94,6 +111,16 @@ export const LandingPage = () => {
           </div>
         </div>
       </section>
+
+      {/* ── Dedicated Non-Overlapping Scroll-Sliding HACKATHON Band ── */}
+      <div className="overflow-hidden py-3 border-y border-indigo-100 select-none" aria-hidden="true">
+        <div
+          className="whitespace-nowrap font-talina font-extrabold uppercase tracking-tight text-indigo-900/15 text-4xl sm:text-6xl leading-none transition-transform duration-150 ease-out will-change-transform"
+          style={{ transform: `translate3d(${Math.max(-220, 80 - scrollY * 0.25)}px, 0, 0)` }}
+        >
+          HACKATHON &nbsp;·&nbsp; HACKATHON &nbsp;·&nbsp; HACKATHON &nbsp;·&nbsp; HACKATHON
+        </div>
+      </div>
 
       {/* ── 2. Scroll-Reveal Talina Kinetic Statement ─────────── */}
       <section className="scroll-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-6">
