@@ -73,15 +73,15 @@ const BackgroundMotionCanvas = () => {
         if (n.y < -20)  n.y = canvas.height + 20;
         if (n.y > canvas.height + 20) n.y = -20;
 
-        // Proximity to cursor → illumination
+        // Proximity to cursor → bright blue illumination
         const nearCursor = dist < 170;
         const glow  = nearCursor ? Math.max(0, (170 - dist) / 170) : 0;
         const alpha = nearCursor
           ? 0.45 + glow * 0.45
           : n.alpha * 1.15;
         const color = nearCursor
-          ? `rgba(9, 9, 11, ${alpha})`
-          : `rgba(113, 113, 122, ${alpha})`;
+          ? `rgba(37, 99, 235, ${alpha})`
+          : `rgba(100, 116, 139, ${alpha})`;
 
         // Draw token text
         ctx.font = `${n.size}px 'JetBrains Mono', monospace`;
@@ -93,7 +93,7 @@ const BackgroundMotionCanvas = () => {
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(9, 9, 11, ${glow * 0.22})`;
+          ctx.strokeStyle = `rgba(37, 99, 235, ${glow * 0.25})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -108,7 +108,7 @@ const BackgroundMotionCanvas = () => {
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(212, 212, 216, ${(135 - ed) / 135 * 0.65})`;
+            ctx.strokeStyle = `rgba(191, 219, 254, ${(135 - ed) / 135 * 0.7})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }

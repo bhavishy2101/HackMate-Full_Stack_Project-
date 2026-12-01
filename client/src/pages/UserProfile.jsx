@@ -178,7 +178,7 @@ export const UserProfile = () => {
             {isOwnProfile ? (
               <Link
                 to="/edit-profile"
-                className="px-5 py-2.5 bg-zinc-950 hover:bg-zinc-800 text-white font-bold text-xs rounded-md shadow-sm transition-colors flex items-center gap-1.5"
+                className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-md shadow-sm transition-colors flex items-center gap-1.5"
               >
                 <Settings className="w-3.5 h-3.5" />
                 <span>Edit My Profile</span>
@@ -201,7 +201,7 @@ export const UserProfile = () => {
                       setInviteMessage(`Hi ${profile.name}, we'd love for you to join our hackathon team!`);
                       setInviteModalOpen(true);
                     }}
-                    className="px-4 py-2.5 bg-zinc-950 hover:bg-zinc-800 text-white font-bold text-xs rounded-md shadow-sm transition-colors flex items-center gap-1"
+                    className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-md shadow-sm transition-colors flex items-center gap-1"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Invite to Team</span>

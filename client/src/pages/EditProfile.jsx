@@ -347,7 +347,7 @@ export const EditProfile = () => {
             <button
               type="button"
               onClick={() => setDeleteModalOpen(true)}
-              className="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-xs rounded-md transition-colors whitespace-nowrap self-start sm:self-auto"
+              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-md transition-colors whitespace-nowrap self-start sm:self-auto"
             >
               Delete Account
             </button>
@@ -377,7 +377,7 @@ export const EditProfile = () => {
               <button
                 type="button"
                 onClick={handleDeleteAccount}
-                className="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-xs rounded-md"
+                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-md"
               >
                 Yes, Delete
               </button>

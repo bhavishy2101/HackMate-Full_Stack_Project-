@@ -11,7 +11,7 @@ import {
   Legend,
 } from 'recharts';
 
-const COLORS = ['#09090B', '#71717A', '#D4D4D8', '#3F3F46'];
+const COLORS = ['#2563EB', '#09090B', '#60A5FA', '#1D4ED8'];
 
 export const HackathonsModeChart = ({ stats = [] }) => {
   let online = 0;

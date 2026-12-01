@@ -52,32 +52,32 @@ const Navbar = () => {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `h-full px-3.5 text-xs font-medium border-b-2 flex items-center gap-1.5 transition-colors duration-150 ${
+    `h-full px-3.5 text-xs font-semibold border-b-2 flex items-center gap-1.5 transition-colors duration-150 ${
       isActive
-        ? 'border-zinc-950 text-zinc-950'
-        : 'border-transparent text-zinc-500 hover:text-zinc-950'
+        ? 'border-blue-600 text-blue-600'
+        : 'border-transparent text-slate-700 hover:text-blue-600'
     }`;
 
   const mobileNavLinkClass = ({ isActive }) =>
     `block px-3 py-2 rounded-md text-sm font-medium transition-colors ${
       isActive
-        ? 'text-zinc-950 bg-zinc-100'
-        : 'text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100'
+        ? 'text-blue-600 bg-blue-50'
+        : 'text-slate-700 hover:text-blue-600 hover:bg-blue-50/60'
     }`;
 
   return (
-    <nav className="relative sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-zinc-200">
+    <nav className="relative sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-blue-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14">
 
           {/* ── Brand ─────────────────────────────────────────── */}
           <Link to="/" className="flex items-center gap-3 group" data-cursor="HOME">
-            <div className="w-8 h-8 rounded-lg bg-zinc-950 text-white flex items-center justify-center font-mono font-bold text-sm tracking-tighter group-hover:bg-zinc-800 transition-all duration-200 group-hover:scale-105">
+            <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-mono font-bold text-sm tracking-tighter group-hover:bg-blue-700 transition-all duration-200 group-hover:scale-105 shadow-sm shadow-blue-600/25">
               HM
             </div>
             <div className="flex items-center gap-2">
-              <span className="font-display font-bold text-base tracking-tight text-zinc-950">HackMate</span>
-              <span className="hidden sm:inline-block text-[11px] font-mono text-zinc-500 border border-zinc-200 bg-white px-1.5 py-0.5 rounded">v1.0</span>
+              <span className="font-display font-bold text-base tracking-tight text-slate-950">HackMate</span>
+              <span className="hidden sm:inline-block text-[11px] font-mono text-blue-700 border border-blue-200 bg-blue-50 px-1.5 py-0.5 rounded">v1.0</span>
             </div>
           </Link>
 

@@ -23,7 +23,7 @@ export const AdminLayout = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-dot-matrix">
-        <div className="w-10 h-10 rounded-lg border-2 border-zinc-200 border-t-zinc-950 animate-spin mb-4" />
+        <div className="w-10 h-10 rounded-lg border-2 border-zinc-200 border-t-blue-600 animate-spin mb-4" />
         <p className="text-sm font-mono text-zinc-500">Checking admin privileges...</p>
       </div>
     );

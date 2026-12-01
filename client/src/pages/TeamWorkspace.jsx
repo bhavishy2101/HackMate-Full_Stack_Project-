@@ -203,7 +203,7 @@ export const TeamWorkspace = () => {
               <button
                 type="button"
                 onClick={() => navigate('/messages')}
-                className="px-4 py-2 bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-xs rounded-md shadow-sm transition-colors inline-flex items-center gap-1.5"
+                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-md shadow-sm transition-colors inline-flex items-center gap-1.5"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Open Team Chat</span>
@@ -223,7 +223,7 @@ export const TeamWorkspace = () => {
                   setAppliedRole(unfilled ? unfilled.role : 'Team Member');
                   setApplyModalOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-xs rounded-md shadow-sm transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-md shadow-sm transition-colors"
               >
                 <span>Apply to Join Team</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -415,7 +415,7 @@ export const TeamWorkspace = () => {
                         <button
                           type="button"
                           onClick={() => handleApplicationReview(app._id, 'Accepted')}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-xs rounded shadow-sm transition-colors"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded shadow-sm transition-colors"
                         >
                           <Check className="w-3.5 h-3.5" />
                           Accept
@@ -508,7 +508,7 @@ export const TeamWorkspace = () => {
                               candidate.preferredRoles?.[0] || 'Team Member'
                             )
                           }
-                          className="px-3 py-1.5 bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-xs rounded shadow-sm transition-colors"
+                          className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded shadow-sm transition-colors"
                         >
                           Send Invitation
                         </button>

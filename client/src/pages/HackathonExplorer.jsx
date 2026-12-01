@@ -129,18 +129,21 @@ export const HackathonExplorer = () => {
   return (
     <div className="space-y-6">
       {/* ── Page Header ──────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-blue-100">
         <div>
-          <h1 className="text-xl sm:text-2xl font-display font-bold text-zinc-950 tracking-tight">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[10px] font-mono font-bold text-blue-700 uppercase tracking-wider mb-1.5">
+            Live Campus &amp; Online Events
+          </div>
+          <h1 className="text-xl sm:text-2xl font-display font-bold text-slate-950 tracking-tight">
             Explore Hackathons
           </h1>
-          <p className="text-xs sm:text-sm text-zinc-400 mt-0.5">
-            Discover upcoming hackathons, find recruiting teams, and mark your interest
+          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Discover upcoming college &amp; online hackathons, find recruiting teams, and mark your interest
           </p>
         </div>
         <Link
           to="/submit-hackathon"
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-xs rounded-md transition-colors"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-lg shadow-sm shadow-blue-600/20 transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>Submit an Event</span>
@@ -148,7 +151,7 @@ export const HackathonExplorer = () => {
       </div>
 
       {/* ── Search & Filters Bar ─────────────────────────────── */}
-      <div className="pro-card p-4 sm:p-5 rounded-lg space-y-3">
+      <div className="pro-card p-4 sm:p-5 rounded-2xl space-y-3 border border-slate-200 bg-white shadow-sm">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           {/* Keyword Search */}
           <div className="relative lg:col-span-2">
@@ -157,16 +160,16 @@ export const HackathonExplorer = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search title, tech tags, organizer..."
-              className="w-full rounded-md border border-zinc-200 bg-zinc-50 text-zinc-950 placeholder-zinc-400 font-mono py-2 pl-9 pr-3 text-xs focus:border-zinc-600 outline-none"
+              className="w-full rounded-lg border border-slate-200 bg-white text-slate-950 placeholder-slate-400 font-mono py-2 pl-9 pr-3 text-xs focus:border-blue-600 outline-none transition-colors"
             />
-            <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-2.5" />
+            <Search className="w-3.5 h-3.5 text-blue-600 absolute left-3 top-2.5" />
           </div>
 
           {/* Mode Selector */}
           <select
             value={mode}
             onChange={(e) => setMode(e.target.value)}
-            className="rounded-md border border-zinc-200 py-2 px-3 text-xs text-zinc-800 focus:border-zinc-600 outline-none bg-zinc-50 font-mono"
+            className="rounded-lg border border-slate-200 py-2 px-3 text-xs text-slate-900 focus:border-blue-600 outline-none bg-white font-mono"
           >
             <option value="">All Modes</option>
             <option value="Online">Online</option>
@@ -178,7 +181,7 @@ export const HackathonExplorer = () => {
           <select
             value={eventStatus}
             onChange={(e) => setEventStatus(e.target.value)}
-            className="rounded-md border border-zinc-200 py-2 px-3 text-xs text-zinc-800 focus:border-zinc-600 outline-none bg-zinc-50 font-mono"
+            className="rounded-lg border border-slate-200 py-2 px-3 text-xs text-slate-900 focus:border-blue-600 outline-none bg-white font-mono"
           >
             <option value="">All Statuses</option>
             <option value="Upcoming">Upcoming</option>
@@ -193,14 +196,14 @@ export const HackathonExplorer = () => {
               value={city}
               onChange={(e) => setCity(e.target.value)}
               placeholder="Filter by city (e.g. Mumbai)"
-              className="w-full rounded-md border border-zinc-200 bg-zinc-50 text-zinc-950 placeholder-zinc-400 font-mono py-2 pl-9 pr-3 text-xs focus:border-zinc-600 outline-none"
+              className="w-full rounded-lg border border-slate-200 bg-white text-slate-950 placeholder-slate-400 font-mono py-2 pl-9 pr-3 text-xs focus:border-blue-600 outline-none transition-colors"
             />
-            <MapPin className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-2.5" />
+            <MapPin className="w-3.5 h-3.5 text-blue-600 absolute left-3 top-2.5" />
           </div>
         </div>
 
         {/* Saved / Interested Toggle + Clear Filters */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-200">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-100">
           <button
             type="button"
             onClick={() => {
@@ -211,16 +214,22 @@ export const HackathonExplorer = () => {
               }
               setOnlyInterested((prev) => !prev);
             }}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono font-semibold border transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors ${
               onlyInterested
-                ? 'bg-zinc-100 border-zinc-300 text-zinc-950'
-                : 'bg-zinc-50 border-zinc-200 text-zinc-400 hover:text-zinc-900 hover:border-zinc-400'
+                ? 'bg-blue-600 border-blue-600 text-white shadow-sm'
+                : 'bg-blue-50/60 border-blue-200 text-slate-900 hover:bg-blue-50 hover:border-blue-400'
             }`}
           >
-            <Bookmark className={`w-3.5 h-3.5 ${onlyInterested ? 'fill-current text-zinc-950' : ''}`} />
+            <Bookmark className={`w-3.5 h-3.5 ${onlyInterested ? 'fill-current text-white' : 'text-blue-600'}`} />
             <span>Saved / Interested</span>
             {user && (
-              <span className="px-1.5 py-0.5 rounded bg-white text-[10px] text-zinc-700 border border-zinc-200">
+              <span
+                className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                  onlyInterested
+                    ? 'bg-white/20 text-white'
+                    : 'bg-white text-blue-700 border border-blue-200'
+                }`}
+              >
                 {interestedIds.length}
               </span>
             )}
@@ -230,7 +239,7 @@ export const HackathonExplorer = () => {
             <button
               type="button"
               onClick={clearFilters}
-              className="inline-flex items-center gap-1 text-xs font-mono text-zinc-950 hover:text-zinc-700 font-semibold"
+              className="inline-flex items-center gap-1 text-xs font-mono text-blue-600 hover:text-blue-800 font-semibold"
             >
               <X className="w-3 h-3" />
               Clear All Filters

@@ -20,10 +20,10 @@ export const RecruitmentFunnelChart = ({ applications = [], totalMembers = 0 }) 
   };
 
   const data = [
-    { stage: 'Pending Review', count: getCount('Pending'), color: '#71717A' },
-    { stage: 'Accepted Applications', count: getCount('Accepted'), color: '#09090B' },
-    { stage: 'Rejected Applications', count: getCount('Rejected'), color: '#D4D4D8' },
-    { stage: 'Total Placed Members', count: totalMembers, color: '#27272A' },
+    { stage: 'Pending Review', count: getCount('Pending'), color: '#60A5FA' },
+    { stage: 'Accepted Applications', count: getCount('Accepted'), color: '#2563EB' },
+    { stage: 'Rejected Applications', count: getCount('Rejected'), color: '#09090B' },
+    { stage: 'Total Placed Members', count: totalMembers, color: '#1D4ED8' },
   ];
 
   return (

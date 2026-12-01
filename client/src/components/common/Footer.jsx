@@ -14,18 +14,18 @@ const Footer = () => {
           {/* ── Brand Column ─────────────────────────────────── */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-lg bg-zinc-950 text-white flex items-center justify-center font-mono font-bold text-sm tracking-tighter group-hover:bg-zinc-800 transition-all duration-200">
+              <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-mono font-bold text-sm tracking-tighter group-hover:bg-blue-700 transition-all duration-200">
                 HM
               </div>
-              <span className="font-display font-bold text-base tracking-tight text-zinc-950">
+              <span className="font-display font-bold text-base tracking-tight text-slate-950">
                 HackMate
               </span>
             </Link>
-            <p className="text-sm text-zinc-500 leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed">
               Find your dream hackathon team, fill critical skill gaps, discover prestigious events, and build something amazing together.
             </p>
-            <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
-              <span className="w-1.5 h-1.5 rounded-full bg-zinc-950 flex-shrink-0" />
+            <div className="flex items-center gap-2 text-xs font-mono text-blue-700 font-medium">
+              <span className="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0" />
               Platform Active &amp; Moderated
             </div>
           </div>

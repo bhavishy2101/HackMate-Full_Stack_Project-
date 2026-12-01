@@ -76,13 +76,13 @@ export const SkillsDemandChart = ({ inDemand = [], available = [] }) => {
           <Bar
             name="Teams Requiring Skill"
             dataKey="inDemand"
-            fill="#09090B"
+            fill="#2563EB"
             radius={[4, 4, 0, 0]}
           />
           <Bar
             name="Developers with Skill"
             dataKey="available"
-            fill="#A1A1AA"
+            fill="#09090B"
             radius={[4, 4, 0, 0]}
           />
         </BarChart>
