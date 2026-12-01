@@ -34,18 +34,8 @@ const userSchema = new mongoose.Schema(
     // NEVER returned in API responses - select:false hides it from queries
     passwordHash: {
       type:     String,
-      required: function () { return this.authProvider !== 'google'; },
+      required: true,
       select:   false,          // Hidden unless explicitly selected with '+passwordHash'
-    },
-    authProvider: {
-      type:    String,
-      enum:    ['local', 'google'],
-      default: 'local',
-    },
-    googleId: {
-      type:   String,
-      sparse: true,
-      index:  true,
     },
     role: {
       type:    String,

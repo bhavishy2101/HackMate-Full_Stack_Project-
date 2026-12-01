@@ -166,43 +166,6 @@ export const authAPI = {
     return ok({ user: saved });
   },
 
-  // POST /auth/google - sign in or auto-register via Google profile
-  googleAuth: async ({ email, name, avatarUrl, googleId }) => {
-    await delay(300);
-    if (!email) {
-      mockError('Google email is required.', 400);
-    }
-    const normalizedEmail = email.trim().toLowerCase();
-    let user = users.find((u) => u.email.toLowerCase() === normalizedEmail);
-    if (!user) {
-      user = {
-        _id:          newId('user'),
-        name:         (name || normalizedEmail.split('@')[0]).trim(),
-        email:        normalizedEmail,
-        password:     null,
-        authProvider: 'google',
-        googleId:     googleId || `google_${Date.now()}`,
-        role:         'participant',
-        avatarUrl:    avatarUrl || '',
-        bio:          'Signed in with Google',
-        skills:       [{ name: 'React', level: 'Intermediate' }, { name: 'JavaScript', level: 'Intermediate' }],
-        preferredRoles: ['Full Stack'],
-        experienceLevel: 'Beginner',
-        availability: 'Available',
-        lookingForTeam: true,
-        college:      '',
-        courseOrRole: 'Hackathon Builder',
-        links:        { github: '', linkedin: '', portfolio: '' },
-        interestedHackathons: [],
-        createdAt:    new Date().toISOString(),
-      };
-      users.push(user);
-      saveCustomUser(user);
-    }
-    const saved = setMockCurrentUser(user);
-    return ok({ user: saved });
-  },
-
   // POST /auth/logout - clear localStorage session
   logout: async () => {
     await delay(100);

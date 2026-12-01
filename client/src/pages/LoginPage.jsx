@@ -16,13 +16,12 @@ import { useToast } from '../context/ToastContext';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import ValidatedInput from '../components/forms/ValidatedInput';
 import ErrorBanner from '../components/common/ErrorBanner';
-import GoogleAuthButton from '../components/common/GoogleAuthButton';
 import { extractApiError } from '../utils/helpers';
 
 export const LoginPage = () => {
   useDocumentTitle('Sign In | HackMate');
 
-  const { login, googleLogin } = useAuth();
+  const { login } = useAuth();
   const { showSuccess } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -44,14 +43,6 @@ export const LoginPage = () => {
     if (!password) errors.password = 'Password is required';
     setFieldErrors(errors);
     return Object.keys(errors).length === 0;
-  };
-
-  const handleGoogleAuth = async (googlePayload) => {
-    setGeneralError('');
-    setIsRateLimited(false);
-    await googleLogin(googlePayload);
-    showSuccess('Signed in with Google');
-    navigate(from, { replace: true });
   };
 
   const handleSubmit = async (e) => {
@@ -144,20 +135,6 @@ export const LoginPage = () => {
             className={isRateLimited ? 'border-amber-800 bg-amber-500/10 text-amber-400' : ''}
           />
         )}
-
-        {/* Google Sign-In */}
-        <GoogleAuthButton
-          mode="signin"
-          onAuth={handleGoogleAuth}
-          onError={(err) => setGeneralError(extractApiError(err))}
-          disabled={isSubmitting}
-        />
-
-        <div className="relative flex items-center my-5">
-          <div className="flex-grow border-t border-zinc-800" />
-          <span className="px-3 text-[11px] font-mono text-zinc-500">or continue with email</span>
-          <div className="flex-grow border-t border-zinc-800" />
-        </div>
 
         {/* Login Form */}
         <form onSubmit={handleSubmit} className="space-y-4">

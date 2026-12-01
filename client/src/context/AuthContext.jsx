@@ -87,14 +87,6 @@ export const AuthProvider = ({ children }) => {
     return res.data;
   };
 
-  // ── Google Sign-In / Sign-Up ──────────────────────────────
-  const googleLogin = async (googlePayload) => {
-    const res = await authAPI.googleAuth(googlePayload);
-    persistToken(res);
-    setUser(res.data.data.user);
-    return res.data;
-  };
-
   // ── Logout ────────────────────────────────────────────────
   const logout = async () => {
     localStorage.removeItem('hackmate_auth_token');
@@ -103,7 +95,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, googleLogin, logout, checkAuth }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, checkAuth }}>
       {children}
     </AuthContext.Provider>
   );
