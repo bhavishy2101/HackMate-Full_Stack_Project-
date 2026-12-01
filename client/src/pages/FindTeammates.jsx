@@ -106,7 +106,12 @@ export const FindTeammates = () => {
     setError('');
     try {
       const res = await matchingAPI.getUsersForTeam(selectedTeamId);
-      setSmartMatches(res.data?.data?.matches || []);
+      const rawMatches = res.data?.data?.matches || [];
+      setSmartMatches(
+        currentUserId
+          ? rawMatches.filter((m) => (m.user?._id || m.user?.id) !== currentUserId)
+          : rawMatches
+      );
     } catch (err) {
       setError(extractApiError(err));
     } finally {
@@ -128,7 +133,12 @@ export const FindTeammates = () => {
         ...(cityFilter && { city: cityFilter }),
       };
       const res = await usersAPI.getAll(params);
-      setUsers(res.data?.data?.users || []);
+      const rawUsers = res.data?.data?.users || [];
+      setUsers(
+        currentUserId
+          ? rawUsers.filter((u) => (u._id || u.id) !== currentUserId)
+          : rawUsers
+      );
       setPagination(res.data?.data?.pagination || { page: 1, limit: 12, total: 0, totalPages: 1 });
     } catch (err) {
       setError(extractApiError(err));
