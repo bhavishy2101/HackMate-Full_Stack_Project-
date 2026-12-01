@@ -61,9 +61,26 @@ export const NotificationProvider = ({ children }) => {
 
     socket.on('new_notification', handleNewNotification);
     socket.on('receive_message', handleReceiveMessage);
+
+    // Join all user conversation rooms globally so unread message dot updates on any page
+    const joinAllConversations = async () => {
+      try {
+        const res = await chatAPI.getConversations();
+        const convs = res?.data?.data?.conversations || [];
+        convs.forEach((c) => {
+          if (c?._id) socket.emit('join_conversation', c._id);
+        });
+      } catch {
+        // Ignore if not authenticated
+      }
+    };
+    joinAllConversations();
+    socket.on('connect', joinAllConversations);
+
     return () => {
       socket.off('new_notification', handleNewNotification);
       socket.off('receive_message', handleReceiveMessage);
+      socket.off('connect', joinAllConversations);
     };
   }, [socket, user?._id]);
 
