@@ -8,6 +8,7 @@ const allowedOrigins = [
   ...(process.env.NODE_ENV !== 'production'
     ? ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:3000']
     : []),
+  'https://hackk-mate.vercel.app',
   process.env.CLIENT_URL,
 ].filter(Boolean);
 
