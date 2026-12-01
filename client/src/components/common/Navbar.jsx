@@ -8,6 +8,7 @@ import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { Bell, MessageSquare, ChevronDown, LogOut, User, Settings, Shield, Menu, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useNotifications } from '../../context/NotificationContext';
+import Logo from './Logo';
 import { getInitials } from '../../utils/helpers';
 
 const Navbar = () => {
@@ -72,9 +73,7 @@ const Navbar = () => {
 
           {/* ── Brand ─────────────────────────────────────────── */}
           <Link to="/" className="flex items-center gap-2.5 group" data-cursor="HOME">
-            <div className="w-8 h-8 rounded-full bg-white text-[#312E81] flex items-center justify-center font-talina font-extrabold text-sm tracking-tighter group-hover:scale-105 transition-transform duration-200">
-              HM
-            </div>
+            <Logo className="w-8 h-8 group-hover:scale-105 transition-transform duration-200" />
             <span className="font-display font-bold text-base tracking-tight text-white">HackMate</span>
           </Link>
 
