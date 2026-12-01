@@ -101,10 +101,25 @@ export const MessagesPage = () => {
   useEffect(() => {
     if (!socket) return;
 
+    const joinRooms = () => {
+      if (activeConv?._id) {
+        socket.emit('join_conversation', activeConv._id);
+      }
+      conversations.forEach((c) => {
+        if (c?._id) socket.emit('join_conversation', c._id);
+      });
+    };
+
+    joinRooms();
+    socket.on('connect', joinRooms);
+
     // Receive message
     const handleReceiveMessage = (message) => {
-      if (activeConv && message.conversationId === activeConv._id) {
-        setMessages((prev) => [...prev, message]);
+      if (activeConv && String(message.conversationId) === String(activeConv._id)) {
+        setMessages((prev) => {
+          if (message._id && prev.some((m) => m._id === message._id)) return prev;
+          return [...prev, message];
+        });
         setTimeout(scrollToBottom, 50);
       }
 
@@ -149,11 +164,12 @@ export const MessagesPage = () => {
     socket.on('user_stop_typing', handleUserStopTyping);
 
     return () => {
+      socket.off('connect', joinRooms);
       socket.off('receive_message', handleReceiveMessage);
       socket.off('user_typing', handleUserTyping);
       socket.off('user_stop_typing', handleUserStopTyping);
     };
-  }, [socket, activeConv, user]);
+  }, [socket, activeConv, conversations, user]);
 
   // Handle typing event dispatch
   const handleInputChange = (e) => {
