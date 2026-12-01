@@ -152,7 +152,7 @@ export const TeamWorkspace = () => {
         <div className="text-center mt-6">
           <Link
             to="/recruitment"
-            className="inline-flex items-center gap-1.5 text-orange-400 font-semibold hover:underline text-xs"
+            className="inline-flex items-center gap-1.5 text-zinc-950 font-semibold hover:underline text-xs"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Return to Recruitment Board
@@ -165,8 +165,8 @@ export const TeamWorkspace = () => {
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       {/* ── Top Header ───────────────────────────────────────── */}
-      <div className="bg-surface-900 rounded-lg border border-zinc-800 p-6 sm:p-8 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-zinc-800">
+      <div className="bg-white rounded-lg border border-zinc-200 p-6 sm:p-8 shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-zinc-200">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span
@@ -179,7 +179,7 @@ export const TeamWorkspace = () => {
               {team.hackathonId && (
                 <Link
                   to={`/hackathons/${team.hackathonId._id || team.hackathonId}`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-orange-400 hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-950 hover:underline"
                 >
                   <Target className="w-3.5 h-3.5" />
                   <span>{team.hackathonId.title || 'Hackathon Details'}</span>
@@ -187,12 +187,12 @@ export const TeamWorkspace = () => {
               )}
             </div>
 
-            <h1 className="text-xl sm:text-3xl font-bold text-zinc-100 tracking-tight">
+            <h1 className="text-xl sm:text-3xl font-bold text-zinc-950 tracking-tight">
               {team.name}
             </h1>
             <p className="text-xs sm:text-sm text-zinc-400 mt-1">
               Led by{' '}
-              <strong className="text-zinc-200">{team.leaderId?.name || 'Leader'}</strong> •{' '}
+              <strong className="text-zinc-800">{team.leaderId?.name || 'Leader'}</strong> •{' '}
               {team.memberIds?.length || 1} of {team.maxSize} members filled
             </p>
           </div>
@@ -203,7 +203,7 @@ export const TeamWorkspace = () => {
               <button
                 type="button"
                 onClick={() => navigate('/messages')}
-                className="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold text-xs rounded-md shadow-sm transition-colors inline-flex items-center gap-1.5"
+                className="px-4 py-2 bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-xs rounded-md shadow-sm transition-colors inline-flex items-center gap-1.5"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Open Team Chat</span>
@@ -223,7 +223,7 @@ export const TeamWorkspace = () => {
                   setAppliedRole(unfilled ? unfilled.role : 'Team Member');
                   setApplyModalOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold text-xs rounded-md shadow-sm transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-xs rounded-md shadow-sm transition-colors"
               >
                 <span>Apply to Join Team</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -238,7 +238,7 @@ export const TeamWorkspace = () => {
             <h3 className="text-xs font-semibold tracking-normal text-zinc-500 mb-1">
               Project Vision & Pitch
             </h3>
-            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed whitespace-pre-line">
+            <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed whitespace-pre-line">
               {team.description}
             </p>
           </div>
@@ -252,7 +252,7 @@ export const TeamWorkspace = () => {
                 {team.requiredSkills.map((s, i) => (
                   <span
                     key={i}
-                    className="px-2.5 py-1 bg-zinc-900 text-zinc-300 rounded text-xs font-medium border border-zinc-800"
+                    className="px-2.5 py-1 bg-white text-zinc-700 rounded text-xs font-medium border border-zinc-200"
                   >
                     {s}
                   </span>
@@ -266,10 +266,10 @@ export const TeamWorkspace = () => {
       {/* ── Team Roster & Open Positions ─────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Confirmed Roster */}
-        <div className="bg-surface-900 rounded-lg border border-zinc-800 p-5 shadow-sm space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
-            <h2 className="text-sm font-bold text-zinc-100 flex items-center gap-2">
-              <Users className="w-4 h-4 text-orange-400" />
+        <div className="bg-white rounded-lg border border-zinc-200 p-5 shadow-sm space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-zinc-200">
+            <h2 className="text-sm font-bold text-zinc-950 flex items-center gap-2">
+              <Users className="w-4 h-4 text-zinc-950" />
               Confirmed Members ({team.memberIds?.length || 1}/{team.maxSize})
             </h2>
           </div>
@@ -278,7 +278,7 @@ export const TeamWorkspace = () => {
             {team.memberIds?.map((member) => (
               <div
                 key={member._id}
-                className="flex items-center justify-between p-3 rounded-md bg-zinc-950 border border-zinc-800"
+                className="flex items-center justify-between p-3 rounded-md bg-zinc-50 border border-zinc-200"
               >
                 <div className="flex items-center gap-3">
                   {member.avatarUrl ? (
@@ -288,14 +288,14 @@ export const TeamWorkspace = () => {
                       className="w-9 h-9 rounded object-cover"
                     />
                   ) : (
-                    <div className="w-9 h-9 rounded bg-orange-500 text-white font-bold text-xs flex items-center justify-center">
+                    <div className="w-9 h-9 rounded bg-zinc-950 text-white font-bold text-xs flex items-center justify-center">
                       {getInitials(member.name)}
                     </div>
                   )}
                   <div>
                     <Link
                       to={`/profile/${member._id}`}
-                      className="font-bold text-xs text-zinc-100 hover:text-orange-400 transition-colors block"
+                      className="font-bold text-xs text-zinc-950 hover:text-zinc-700 transition-colors block"
                     >
                       {member.name}
                     </Link>
@@ -309,7 +309,7 @@ export const TeamWorkspace = () => {
 
                 <Link
                   to={`/profile/${member._id}`}
-                  className="text-xs text-orange-400 font-semibold hover:underline"
+                  className="text-xs text-zinc-950 font-semibold hover:underline"
                 >
                   Profile
                 </Link>
@@ -319,10 +319,10 @@ export const TeamWorkspace = () => {
         </div>
 
         {/* Open Role Slots */}
-        <div className="bg-surface-900 rounded-lg border border-zinc-800 p-5 shadow-sm space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
-            <h2 className="text-sm font-bold text-zinc-100 flex items-center gap-2">
-              <Target className="w-4 h-4 text-orange-400" />
+        <div className="bg-white rounded-lg border border-zinc-200 p-5 shadow-sm space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-zinc-200">
+            <h2 className="text-sm font-bold text-zinc-950 flex items-center gap-2">
+              <Target className="w-4 h-4 text-zinc-950" />
               Open Positions ({team.openPositions?.filter((p) => !p.isFilled).length})
             </h2>
           </div>
@@ -333,17 +333,17 @@ export const TeamWorkspace = () => {
                 key={idx}
                 className={`p-3 rounded-md border transition-all ${
                   pos.isFilled
-                    ? 'bg-zinc-950 border-zinc-800 opacity-60'
-                    : 'bg-orange-500/5 border-orange-500/30'
+                    ? 'bg-zinc-50 border-zinc-200 opacity-60'
+                    : 'bg-zinc-100 border-zinc-300'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <h4 className="font-semibold text-xs text-zinc-100">{pos.role}</h4>
+                  <h4 className="font-semibold text-xs text-zinc-950">{pos.role}</h4>
                   <span
                     className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded ${
                       pos.isFilled
-                        ? 'bg-zinc-800 text-zinc-400'
-                        : 'bg-orange-500/20 text-orange-400 border border-orange-500/30'
+                        ? 'bg-zinc-100 text-zinc-400'
+                        : 'bg-zinc-100 text-zinc-950 border border-zinc-300'
                     }`}
                   >
                     {pos.isFilled ? 'Filled' : 'Recruiting'}
@@ -351,7 +351,7 @@ export const TeamWorkspace = () => {
                 </div>
                 {pos.skillRequired && (
                   <p className="text-[11px] text-zinc-400 mt-1">
-                    Ideal Skills: <strong className="text-zinc-200">{pos.skillRequired}</strong>
+                    Ideal Skills: <strong className="text-zinc-800">{pos.skillRequired}</strong>
                   </p>
                 )}
               </div>
@@ -364,9 +364,9 @@ export const TeamWorkspace = () => {
       {isLeader && (
         <div className="space-y-6 pt-2">
           {/* Pending Applications Review */}
-          <div className="bg-surface-900 rounded-lg border border-zinc-800 p-6 shadow-sm">
-            <h2 className="text-sm font-bold text-zinc-100 mb-4 flex items-center gap-2">
-              <Mail className="w-4 h-4 text-orange-400" />
+          <div className="bg-white rounded-lg border border-zinc-200 p-6 shadow-sm">
+            <h2 className="text-sm font-bold text-zinc-950 mb-4 flex items-center gap-2">
+              <Mail className="w-4 h-4 text-zinc-950" />
               Pending Applications for "{team.name}" ({applications.length})
             </h2>
 
@@ -379,17 +379,17 @@ export const TeamWorkspace = () => {
                 {applications.map((app) => (
                   <div
                     key={app._id}
-                    className="p-4 rounded-md border border-zinc-800 bg-zinc-950 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                    className="p-4 rounded-md border border-zinc-200 bg-zinc-50 flex flex-col md:flex-row md:items-center justify-between gap-4"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <Link
                           to={`/profile/${app.applicantId?._id}`}
-                          className="font-bold text-sm text-zinc-100 hover:text-orange-400"
+                          className="font-bold text-sm text-zinc-950 hover:text-zinc-700"
                         >
                           {app.applicantId?.name}
                         </Link>
-                        <span className="text-xs px-2 py-0.5 rounded bg-orange-500/10 text-orange-400 font-semibold border border-orange-500/20">
+                        <span className="text-xs px-2 py-0.5 rounded bg-zinc-100 text-zinc-950 font-semibold border border-zinc-300">
                           Role: {app.positionApplied}
                         </span>
                       </div>
@@ -401,7 +401,7 @@ export const TeamWorkspace = () => {
                           return (
                             <span
                               key={i}
-                              className="text-[10px] bg-surface-900 border border-zinc-800 px-1.5 py-0.5 rounded text-zinc-400 font-medium"
+                              className="text-[10px] bg-white border border-zinc-200 px-1.5 py-0.5 rounded text-zinc-400 font-medium"
                             >
                               {skillStr}{levelStr}
                             </span>
@@ -415,7 +415,7 @@ export const TeamWorkspace = () => {
                         <button
                           type="button"
                           onClick={() => handleApplicationReview(app._id, 'Accepted')}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-orange-500 hover:bg-orange-600 text-white font-semibold text-xs rounded shadow-sm transition-colors"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-xs rounded shadow-sm transition-colors"
                         >
                           <Check className="w-3.5 h-3.5" />
                           Accept
@@ -423,7 +423,7 @@ export const TeamWorkspace = () => {
                         <button
                           type="button"
                           onClick={() => handleApplicationReview(app._id, 'Rejected')}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-semibold text-xs rounded border border-zinc-700 transition-colors"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-semibold text-xs rounded border border-zinc-300 transition-colors"
                         >
                           <X className="w-3.5 h-3.5" />
                           Decline
@@ -445,13 +445,13 @@ export const TeamWorkspace = () => {
           </div>
 
           {/* Smart Match Candidate Recommendations */}
-          <div className="bg-surface-900 rounded-lg border border-zinc-800 p-6 shadow-sm">
+          <div className="bg-white rounded-lg border border-zinc-200 p-6 shadow-sm">
             <div className="mb-4">
-              <span className="text-[11px] font-semibold text-orange-400 tracking-normal">
+              <span className="text-[11px] font-semibold text-zinc-950 tracking-normal">
                 Recommendation Engine
               </span>
-              <h2 className="text-base font-bold text-zinc-100 mt-0.5 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-orange-400" />
+              <h2 className="text-base font-bold text-zinc-950 mt-0.5 flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-zinc-950" />
                 Top Candidates for Missing Skills
               </h2>
               <p className="text-xs text-zinc-400 mt-1">
@@ -471,13 +471,13 @@ export const TeamWorkspace = () => {
                   return (
                     <div
                       key={candidate._id}
-                      className="p-4 rounded-md border border-zinc-800 bg-zinc-950/60 shadow-sm flex flex-col justify-between space-y-3"
+                      className="p-4 rounded-md border border-zinc-200 bg-zinc-50 shadow-sm flex flex-col justify-between space-y-3"
                     >
                       <div>
                         <div className="flex items-center justify-between mb-2">
                           <Link
                             to={`/profile/${candidate._id}`}
-                            className="font-bold text-sm text-zinc-100 hover:text-orange-400"
+                            className="font-bold text-sm text-zinc-950 hover:text-zinc-700"
                           >
                             {candidate.name}
                           </Link>
@@ -493,7 +493,7 @@ export const TeamWorkspace = () => {
                         />
                       </div>
 
-                      <div className="flex items-center justify-between pt-2 border-t border-zinc-800">
+                      <div className="flex items-center justify-between pt-2 border-t border-zinc-200">
                         <Link
                           to={`/profile/${candidate._id}`}
                           className="text-xs text-zinc-400 font-semibold hover:underline"
@@ -508,7 +508,7 @@ export const TeamWorkspace = () => {
                               candidate.preferredRoles?.[0] || 'Team Member'
                             )
                           }
-                          className="px-3 py-1.5 bg-orange-500 hover:bg-orange-600 text-white font-semibold text-xs rounded shadow-sm transition-colors"
+                          className="px-3 py-1.5 bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-xs rounded shadow-sm transition-colors"
                         >
                           Send Invitation
                         </button>
@@ -528,17 +528,17 @@ export const TeamWorkspace = () => {
           <div className="pro-card rounded-xl max-w-lg w-full p-6 shadow-2xl">
             <div className="flex items-start justify-between mb-4">
               <div>
-                <span className="text-[11px] font-mono font-semibold text-orange-400">
+                <span className="text-[11px] font-mono font-semibold text-zinc-950">
                   Join Team
                 </span>
-                <h3 className="text-lg font-display font-bold text-zinc-100 mt-0.5">
+                <h3 className="text-lg font-display font-bold text-zinc-950 mt-0.5">
                   Apply to {team.name}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setApplyModalOpen(false)}
-                className="text-zinc-500 hover:text-zinc-300 p-1"
+                className="text-zinc-500 hover:text-zinc-700 p-1"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -546,27 +546,27 @@ export const TeamWorkspace = () => {
 
             <form onSubmit={handleApplySubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
+                <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
                   Select Open Position
                 </label>
                 <select
                   value={appliedRole}
                   onChange={(e) => setAppliedRole(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 py-2 px-3 text-xs focus:border-zinc-600 outline-none bg-surface-950 font-mono text-zinc-200"
+                  className="w-full rounded-md border border-zinc-200 py-2 px-3 text-xs focus:border-zinc-600 outline-none bg-zinc-50 font-mono text-zinc-800"
                 >
                   {team.openPositions
                     ?.filter((p) => !p.isFilled)
                     .map((p, idx) => (
-                      <option key={idx} value={p.role} className="bg-zinc-900">
+                      <option key={idx} value={p.role} className="bg-white">
                         {p.role} {p.skillRequired ? `(Needs: ${p.skillRequired})` : ''}
                       </option>
                     ))}
-                  <option value="Team Member" className="bg-zinc-900">General Team Member</option>
+                  <option value="Team Member" className="bg-white">General Team Member</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
+                <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
                   Your Pitch &amp; Experience
                 </label>
                 <textarea
@@ -574,23 +574,23 @@ export const TeamWorkspace = () => {
                   value={pitchMessage}
                   onChange={(e) => setPitchMessage(e.target.value)}
                   placeholder="Tell the leader about your skills, past hackathons, and how you will help the team succeed..."
-                  className="w-full rounded-md border border-zinc-800 bg-surface-950 text-zinc-100 placeholder-zinc-600 p-2.5 text-xs focus:border-zinc-600 outline-none"
+                  className="w-full rounded-md border border-zinc-200 bg-zinc-50 text-zinc-950 placeholder-zinc-400 p-2.5 text-xs focus:border-zinc-600 outline-none"
                   required
                 />
               </div>
 
-              <div className="pt-3 border-t border-zinc-800 flex items-center justify-end gap-2.5">
+              <div className="pt-3 border-t border-zinc-200 flex items-center justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setApplyModalOpen(false)}
-                  className="px-3.5 py-1.5 rounded-md text-xs font-semibold text-zinc-300 hover:bg-zinc-800 border border-zinc-800"
+                  className="px-3.5 py-1.5 rounded-md text-xs font-semibold text-zinc-700 hover:bg-zinc-200 border border-zinc-200"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmittingApp}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-zinc-100 hover:bg-white disabled:bg-zinc-800 text-zinc-950 disabled:text-zinc-500 font-semibold text-xs rounded-md transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-zinc-100 hover:bg-white disabled:bg-zinc-100 text-zinc-950 disabled:text-zinc-500 font-semibold text-xs rounded-md transition-colors"
                 >
                   <Send className="w-3 h-3" />
                   <span>{isSubmittingApp ? 'Submitting...' : 'Send Application'}</span>

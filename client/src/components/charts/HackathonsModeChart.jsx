@@ -11,7 +11,7 @@ import {
   Legend,
 } from 'recharts';
 
-const COLORS = ['#F97316', '#E4E4E7', '#F59E0B', '#3F3F46'];
+const COLORS = ['#09090B', '#71717A', '#D4D4D8', '#3F3F46'];
 
 export const HackathonsModeChart = ({ stats = [] }) => {
   let online = 0;
@@ -50,7 +50,7 @@ export const HackathonsModeChart = ({ stats = [] }) => {
             outerRadius={95}
             paddingAngle={4}
             dataKey="value"
-            stroke="#111114"
+            stroke="#FFFFFF"
             strokeWidth={2}
           >
             {data.map((entry, index) => (
@@ -60,20 +60,21 @@ export const HackathonsModeChart = ({ stats = [] }) => {
           <Tooltip
             formatter={(value) => [`${value} Hackathons`, 'Count']}
             contentStyle={{
-              backgroundColor: '#111114',
+              backgroundColor: '#FFFFFF',
               borderRadius: '8px',
-              border: '1px solid #27272A',
-              color: '#F4F4F5',
+              border: '1px solid #E4E4E7',
+              color: '#09090B',
+              boxShadow: '0 8px 20px -6px rgba(9,9,11,0.12)',
               fontSize: '12px',
               fontFamily: 'JetBrains Mono, monospace',
             }}
-            itemStyle={{ color: '#F4F4F5' }}
+            itemStyle={{ color: '#09090B' }}
           />
           <Legend
             verticalAlign="bottom"
             height={36}
             formatter={(value, entry) => (
-              <span className="text-xs font-mono font-medium text-zinc-300">
+              <span className="text-xs font-mono font-medium text-zinc-700">
                 {value} ({entry.payload.value})
               </span>
             )}

@@ -56,17 +56,17 @@ export const TeammateCard = ({ user, matchData, onInvite, onMessage }) => {
               <img
                 src={displayAvatar}
                 alt={name}
-                className="w-11 h-11 rounded-lg object-cover border border-zinc-800 flex-shrink-0"
+                className="w-11 h-11 rounded-lg object-cover border border-zinc-200 flex-shrink-0"
                 loading="lazy"
               />
             ) : (
-              <div className="w-11 h-11 rounded-lg bg-zinc-800 text-zinc-100 font-bold text-sm flex items-center justify-center flex-shrink-0 border border-zinc-700">
+              <div className="w-11 h-11 rounded-lg bg-zinc-100 text-zinc-950 font-bold text-sm flex items-center justify-center flex-shrink-0 border border-zinc-300">
                 {getInitials(name)}
               </div>
             )}
             <div className="min-w-0">
               <Link to={`/profile/${_id}`}>
-                <h3 className="font-semibold text-zinc-100 text-sm truncate hover:text-orange-400 transition-colors">
+                <h3 className="font-semibold text-zinc-950 text-sm truncate hover:text-zinc-700 transition-colors">
                   {name}
                 </h3>
               </Link>
@@ -82,11 +82,11 @@ export const TeammateCard = ({ user, matchData, onInvite, onMessage }) => {
           {/* Match score or availability */}
           {matchScore !== null ? (
             <div className="flex-shrink-0 text-right">
-              <span className="font-mono text-lg font-bold text-orange-400">{matchScore}%</span>
+              <span className="font-mono text-lg font-bold text-zinc-950">{matchScore}%</span>
               <span className="block text-[9px] font-mono text-zinc-600 uppercase">Match</span>
             </div>
           ) : (
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-zinc-800 text-zinc-400 whitespace-nowrap flex-shrink-0">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-zinc-200 text-zinc-400 whitespace-nowrap flex-shrink-0">
               {displayAvail}
             </span>
           )}
@@ -105,7 +105,7 @@ export const TeammateCard = ({ user, matchData, onInvite, onMessage }) => {
 
         {/* Bio */}
         {bio && (
-          <p className="text-xs text-zinc-500 line-clamp-2 mb-3 leading-relaxed border-l-2 border-zinc-800 pl-2">
+          <p className="text-xs text-zinc-500 line-clamp-2 mb-3 leading-relaxed border-l-2 border-zinc-200 pl-2">
             {bio}
           </p>
         )}
@@ -113,17 +113,17 @@ export const TeammateCard = ({ user, matchData, onInvite, onMessage }) => {
         {/* Experience & Roles */}
         <div className="flex flex-wrap gap-1.5 mb-3">
           {exp && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono text-zinc-400 border border-zinc-800 bg-zinc-900">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono text-zinc-400 border border-zinc-200 bg-white">
               <Award className="w-2.5 h-2.5" /> {exp}
             </span>
           )}
           {roles.slice(0, 2).map((role, i) => (
-            <span key={i} className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono text-orange-400 border border-orange-800/60 bg-orange-500/10">
+            <span key={i} className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono text-zinc-950 border border-zinc-300 bg-zinc-100">
               <Briefcase className="w-2.5 h-2.5" /> {role}
             </span>
           ))}
           {!matchScore && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono text-zinc-500 border border-zinc-800 bg-zinc-900">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono text-zinc-500 border border-zinc-200 bg-white">
               {displayAvail}
             </span>
           )}
@@ -137,7 +137,7 @@ export const TeammateCard = ({ user, matchData, onInvite, onMessage }) => {
               const skillName  = typeof skill === 'string' ? skill : (skill?.name || '');
               const skillLevel = typeof skill === 'string' ? 'Intermediate' : (skill?.level || 'Intermediate');
               return (
-                <span key={i} className="px-1.5 py-0.5 rounded text-[10px] font-mono text-zinc-400 border border-zinc-800 bg-zinc-900" title={`${skillName} (${skillLevel})`}>
+                <span key={i} className="px-1.5 py-0.5 rounded text-[10px] font-mono text-zinc-400 border border-zinc-200 bg-white" title={`${skillName} (${skillLevel})`}>
                   {skillName}
                 </span>
               );
@@ -150,10 +150,10 @@ export const TeammateCard = ({ user, matchData, onInvite, onMessage }) => {
       </div>
 
       {/* ── Action Buttons ────────────────────────────────────── */}
-      <div className="pt-3 border-t border-zinc-800/80 grid grid-cols-2 gap-2">
+      <div className="pt-3 border-t border-zinc-200 grid grid-cols-2 gap-2">
         <Link
           to={`/profile/${_id}`}
-          className="text-center py-1.5 px-3 rounded-md text-xs font-medium text-zinc-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-colors"
+          className="text-center py-1.5 px-3 rounded-md text-xs font-medium text-zinc-700 bg-white hover:bg-zinc-200 border border-zinc-200 transition-colors"
           data-cursor="VIEW"
         >
           View Profile

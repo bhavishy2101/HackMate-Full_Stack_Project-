@@ -78,7 +78,7 @@ export const LoginPage = () => {
           <div className="w-10 h-10 rounded-lg bg-zinc-100 text-zinc-950 font-mono font-bold text-sm flex items-center justify-center mx-auto mb-3 tracking-tighter">
             HM
           </div>
-          <h1 className="text-xl sm:text-2xl font-display font-bold text-zinc-100">
+          <h1 className="text-xl sm:text-2xl font-display font-bold text-zinc-950">
             Welcome to HackMate
           </h1>
           <p className="text-xs sm:text-sm text-zinc-500 mt-1 font-mono">
@@ -87,10 +87,10 @@ export const LoginPage = () => {
         </div>
 
         {/* Auth Mode Switcher Tabs */}
-        <div className="flex bg-zinc-900 border border-zinc-800 p-1 rounded-md mb-6">
+        <div className="flex bg-white border border-zinc-200 p-1 rounded-md mb-6">
           <button
             type="button"
-            className="flex-1 py-2 px-3 rounded text-xs font-semibold bg-zinc-800 text-zinc-100 shadow-sm transition-all text-center inline-flex items-center justify-center gap-1.5"
+            className="flex-1 py-2 px-3 rounded text-xs font-semibold bg-zinc-100 text-zinc-950 shadow-sm transition-all text-center inline-flex items-center justify-center gap-1.5"
           >
             <LogIn className="w-3.5 h-3.5" />
             <span>Sign In</span>
@@ -98,7 +98,7 @@ export const LoginPage = () => {
           <Link
             to="/register"
             state={{ from: location.state?.from }}
-            className="flex-1 py-2 px-3 rounded text-xs font-medium text-zinc-500 hover:text-zinc-200 transition-all text-center inline-flex items-center justify-center gap-1.5"
+            className="flex-1 py-2 px-3 rounded text-xs font-medium text-zinc-500 hover:text-zinc-900 transition-all text-center inline-flex items-center justify-center gap-1.5"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>Sign Up</span>
@@ -107,10 +107,10 @@ export const LoginPage = () => {
 
         {/* Contextual Redirect Banner */}
         {isRedirected && (
-          <div className="mb-6 p-3.5 rounded-md bg-zinc-900 border border-zinc-800 flex items-start gap-3">
-            <ShieldAlert className="w-4 h-4 text-orange-400 flex-shrink-0 mt-0.5" />
+          <div className="mb-6 p-3.5 rounded-md bg-white border border-zinc-200 flex items-start gap-3">
+            <ShieldAlert className="w-4 h-4 text-zinc-950 flex-shrink-0 mt-0.5" />
             <div className="text-xs">
-              <strong className="text-zinc-100 font-semibold block mb-0.5">
+              <strong className="text-zinc-950 font-semibold block mb-0.5">
                 Authentication Required
               </strong>
               <span className="text-zinc-400 leading-relaxed">
@@ -118,7 +118,7 @@ export const LoginPage = () => {
                 <Link
                   to="/register"
                   state={{ from: location.state?.from }}
-                  className="font-bold text-orange-400 hover:text-orange-300 underline"
+                  className="font-bold text-zinc-950 hover:text-zinc-700 underline"
                 >
                   Sign Up
                 </Link>{' '}
@@ -132,7 +132,7 @@ export const LoginPage = () => {
         {generalError && (
           <ErrorBanner
             message={generalError}
-            className={isRateLimited ? 'border-amber-800 bg-amber-500/10 text-amber-400' : ''}
+            className={isRateLimited ? 'border-zinc-300 bg-zinc-100 text-zinc-800' : ''}
           />
         )}
 
@@ -165,7 +165,7 @@ export const LoginPage = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-zinc-100 hover:bg-white disabled:bg-zinc-800 text-zinc-950 disabled:text-zinc-500 font-semibold text-xs rounded-md shadow-sm transition-colors mt-2"
+            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-zinc-100 hover:bg-white disabled:bg-zinc-100 text-zinc-950 disabled:text-zinc-500 font-semibold text-xs rounded-md shadow-sm transition-colors mt-2"
           >
             {isSubmitting ? (
               <>
@@ -181,9 +181,9 @@ export const LoginPage = () => {
           </button>
         </form>
 
-        <div className="mt-6 text-center text-xs text-zinc-500 font-mono border-t border-zinc-800 pt-4">
+        <div className="mt-6 text-center text-xs text-zinc-500 font-mono border-t border-zinc-200 pt-4">
           Don't have an account yet?{' '}
-          <Link to="/register" state={{ from: location.state?.from }} className="font-semibold text-orange-400 hover:text-orange-300 transition-colors">
+          <Link to="/register" state={{ from: location.state?.from }} className="font-semibold text-zinc-950 hover:text-zinc-700 transition-colors">
             Create an Account
           </Link>
         </div>

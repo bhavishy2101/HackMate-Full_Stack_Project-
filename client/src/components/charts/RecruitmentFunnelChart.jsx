@@ -20,44 +20,45 @@ export const RecruitmentFunnelChart = ({ applications = [], totalMembers = 0 }) 
   };
 
   const data = [
-    { stage: 'Pending Review', count: getCount('Pending'), color: '#F59E0B' },
-    { stage: 'Accepted Applications', count: getCount('Accepted'), color: '#F97316' },
-    { stage: 'Rejected Applications', count: getCount('Rejected'), color: '#EF4444' },
-    { stage: 'Total Placed Members', count: totalMembers, color: '#F97316' },
+    { stage: 'Pending Review', count: getCount('Pending'), color: '#71717A' },
+    { stage: 'Accepted Applications', count: getCount('Accepted'), color: '#09090B' },
+    { stage: 'Rejected Applications', count: getCount('Rejected'), color: '#D4D4D8' },
+    { stage: 'Total Placed Members', count: totalMembers, color: '#27272A' },
   ];
 
   return (
     <div className="w-full h-80">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} layout="vertical" margin={{ top: 20, right: 30, left: 40, bottom: 5 }}>
-          <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#27272A" />
+          <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#E4E4E7" />
           <XAxis
             type="number"
-            tick={{ fontSize: 11, fill: '#A1A1AA', fontFamily: 'JetBrains Mono, monospace' }}
+            tick={{ fontSize: 11, fill: '#52525B', fontFamily: 'JetBrains Mono, monospace' }}
             allowDecimals={false}
-            axisLine={{ stroke: '#27272A' }}
-            tickLine={{ stroke: '#27272A' }}
+            axisLine={{ stroke: '#E4E4E7' }}
+            tickLine={{ stroke: '#E4E4E7' }}
           />
           <YAxis
             type="category"
             dataKey="stage"
-            tick={{ fontSize: 11, fill: '#D4D4D8', fontWeight: 500 }}
+            tick={{ fontSize: 11, fill: '#27272A', fontWeight: 500 }}
             width={145}
-            axisLine={{ stroke: '#27272A' }}
-            tickLine={{ stroke: '#27272A' }}
+            axisLine={{ stroke: '#E4E4E7' }}
+            tickLine={{ stroke: '#E4E4E7' }}
           />
           <Tooltip
-            cursor={{ fill: 'rgba(255,255,255,0.03)' }}
+            cursor={{ fill: 'rgba(9, 9, 11, 0.04)' }}
             formatter={(value) => [value, 'Count']}
             contentStyle={{
-              backgroundColor: '#111114',
+              backgroundColor: '#FFFFFF',
               borderRadius: '8px',
-              border: '1px solid #27272A',
-              color: '#F4F4F5',
+              border: '1px solid #E4E4E7',
+              color: '#09090B',
+              boxShadow: '0 8px 20px -6px rgba(9,9,11,0.12)',
               fontSize: '12px',
               fontFamily: 'JetBrains Mono, monospace',
             }}
-            itemStyle={{ color: '#F4F4F5' }}
+            itemStyle={{ color: '#09090B' }}
           />
           <Bar dataKey="count" radius={[0, 4, 4, 0]}>
             {data.map((entry, index) => (

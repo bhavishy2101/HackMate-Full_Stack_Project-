@@ -16,7 +16,7 @@ const ScoreSandbox = () => {
   const [vals, setVals] = useState({ s: 92, h: 100, r: 80, l: 75, a: 85 });
 
   const score = Math.round(vals.s * 0.40 + vals.h * 0.25 + vals.r * 0.15 + vals.l * 0.10 + vals.a * 0.10);
-  const scoreColor = score >= 80 ? 'text-orange-400' : score >= 60 ? 'text-orange-400' : 'text-zinc-400';
+  const scoreColor = score >= 80 ? 'text-zinc-950' : score >= 60 ? 'text-zinc-950' : 'text-zinc-400';
 
   const set = (k) => (e) => setVals((v) => ({ ...v, [k]: Number(e.target.value) }));
 
@@ -30,13 +30,13 @@ const ScoreSandbox = () => {
 
   return (
     <div className="pro-card tilt-card rounded-xl p-5 shadow-xl">
-      <div className="flex items-center justify-between pb-4 border-b border-zinc-800/80">
+      <div className="flex items-center justify-between pb-4 border-b border-zinc-200">
         <div>
           <div className="flex items-center gap-2 mb-0.5">
             <span className="text-xs font-mono text-zinc-400">Matching Weights</span>
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400">Sec 6.5</span>
+            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-400">Sec 6.5</span>
           </div>
-          <h2 className="font-display text-sm font-bold text-zinc-100">Compatibility Score Sandbox</h2>
+          <h2 className="font-display text-sm font-bold text-zinc-950">Compatibility Score Sandbox</h2>
         </div>
         <div className="text-right">
           <span className="text-[10px] font-mono text-zinc-500 block">Output Score</span>
@@ -44,17 +44,17 @@ const ScoreSandbox = () => {
         </div>
       </div>
 
-      <div className="my-3 px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-800 font-mono text-[11px] text-zinc-500 flex items-center justify-between">
+      <div className="my-3 px-3 py-2 rounded-lg bg-zinc-50 border border-zinc-200 font-mono text-[11px] text-zinc-500 flex items-center justify-between">
         <span>Score = 0.40S + 0.25H + 0.15R + 0.10L + 0.10A</span>
-        <span className="text-orange-500">● deterministic</span>
+        <span className="text-zinc-950">● deterministic</span>
       </div>
 
       <div className="space-y-3 text-xs">
         {sliders.filter(sl => sl.full).map(({ k, label, weight }) => (
           <div key={k}>
             <div className="flex justify-between mb-1">
-              <span className="text-zinc-300">{label} <span className="text-zinc-500 font-mono">({weight})</span></span>
-              <span className="font-mono text-zinc-100">{vals[k]}%</span>
+              <span className="text-zinc-700">{label} <span className="text-zinc-500 font-mono">({weight})</span></span>
+              <span className="font-mono text-zinc-950">{vals[k]}%</span>
             </div>
             <input type="range" min="0" max="100" value={vals[k]} onChange={set(k)} className="w-full" data-cursor="FILTER" />
           </div>
@@ -64,7 +64,7 @@ const ScoreSandbox = () => {
             <div key={k}>
               <div className="flex justify-between mb-1">
                 <span className="text-zinc-400">{label} <span className="font-mono text-zinc-600">({weight})</span></span>
-                <span className="font-mono text-zinc-200">{vals[k]}%</span>
+                <span className="font-mono text-zinc-800">{vals[k]}%</span>
               </div>
               <input type="range" min="0" max="100" value={vals[k]} onChange={set(k)} className="w-full" data-cursor="FILTER" />
             </div>
@@ -72,9 +72,9 @@ const ScoreSandbox = () => {
         </div>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-xs">
+      <div className="mt-4 pt-3 border-t border-zinc-200 flex items-center justify-between text-xs">
         <span className="text-zinc-500">Prioritizes missing skills over duplicates</span>
-        <Link to="/find-teammates" className="text-zinc-200 hover:text-orange-400 font-medium flex items-center gap-1 transition-colors" data-cursor="APPLY">
+        <Link to="/find-teammates" className="text-zinc-800 hover:text-zinc-700 font-medium flex items-center gap-1 transition-colors" data-cursor="APPLY">
           Apply to Directory <ArrowRight className="w-3 h-3" />
         </Link>
       </div>
@@ -109,12 +109,12 @@ export const LandingPage = () => {
 
         {/* Left Column */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-zinc-900/90 border border-zinc-800 text-zinc-400 text-xs font-mono">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white border border-zinc-200 text-zinc-400 text-xs font-mono">
+            <span className="w-1.5 h-1.5 rounded-full bg-zinc-950 animate-pulse" />
             Built for student developers &amp; hackathon squads
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-zinc-100 leading-[1.12]">
+          <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-zinc-950 leading-[1.12]">
             Find compatible teammates.<br />
             <span className="text-zinc-400">Ship winning hackathon projects.</span>
           </h1>
@@ -134,17 +134,17 @@ export const LandingPage = () => {
             </Link>
             <Link
               to="/hackathons"
-              className="magnetic-btn px-5 py-2.5 rounded-lg bg-surface-900 hover:bg-zinc-800 text-zinc-200 font-medium text-sm border border-zinc-800 flex items-center gap-2 transition-all"
+              className="magnetic-btn px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-zinc-800 font-medium text-sm border border-zinc-200 flex items-center gap-2 transition-all"
               data-cursor="EVENTS"
             >
               Explore Hackathons
             </Link>
             <Link
               to="/create-team"
-              className="px-4 py-2.5 rounded-lg text-zinc-400 hover:text-zinc-100 font-medium text-sm flex items-center gap-1.5 transition-colors"
+              className="px-4 py-2.5 rounded-lg text-zinc-400 hover:text-zinc-950 font-medium text-sm flex items-center gap-1.5 transition-colors"
               data-cursor="CREATE"
             >
-              <Plus className="w-4 h-4 text-orange-500" /> Post Open Role
+              <Plus className="w-4 h-4 text-zinc-950" /> Post Open Role
             </Link>
           </div>
 
@@ -152,7 +152,7 @@ export const LandingPage = () => {
           <div className="pro-card tilt-card rounded-xl p-4 max-w-xl overflow-hidden">
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
+                <span className="w-1.5 h-1.5 rounded-full bg-zinc-950" />
                 Live Skill-Complementarity Graph
               </span>
               <span className="text-[10px] font-mono text-zinc-600">Hover nodes to inspect</span>
@@ -160,8 +160,8 @@ export const LandingPage = () => {
             <svg viewBox="0 0 520 128" className="w-full h-auto overflow-visible">
               {/* Flow Connectors */}
               <line x1="90" y1="64" x2="260" y2="64" stroke="#3F3F46" strokeWidth="1.5" className="svg-flow-line" />
-              <line x1="260" y1="64" x2="430" y2="32" stroke="#F97316" strokeWidth="1.5" className="svg-flow-line" />
-              <line x1="260" y1="64" x2="430" y2="96" stroke="#F97316" strokeWidth="1.5" className="svg-flow-line" />
+              <line x1="260" y1="64" x2="430" y2="32" stroke="#09090B" strokeWidth="1.5" className="svg-flow-line" />
+              <line x1="260" y1="64" x2="430" y2="96" stroke="#09090B" strokeWidth="1.5" className="svg-flow-line" />
 
               {/* Left Node: Event */}
               <g className="cursor-pointer transition-transform hover:scale-105">
@@ -172,16 +172,16 @@ export const LandingPage = () => {
 
               {/* Center Hub */}
               <g>
-                <circle cx="260" cy="64" r="34" fill="#111114" stroke="#F97316" strokeWidth="1.5" strokeDasharray="4 3" className="animate-orbit" style={{ transformOrigin: '260px 64px' }} />
+                <circle cx="260" cy="64" r="34" fill="#111114" stroke="#09090B" strokeWidth="1.5" strokeDasharray="4 3" className="animate-orbit" style={{ transformOrigin: '260px 64px' }} />
                 <circle cx="260" cy="64" r="24" fill="#18181B" stroke="#3F3F46" strokeWidth="1" />
-                <text x="260" y="61" textAnchor="middle" fill="#F97316" fontFamily="JetBrains Mono" fontWeight="700" fontSize="10">0.40S+</text>
+                <text x="260" y="61" textAnchor="middle" fill="#09090B" fontFamily="JetBrains Mono" fontWeight="700" fontSize="10">0.40S+</text>
                 <text x="260" y="73" textAnchor="middle" fill="#A1A1AA" fontFamily="JetBrains Mono" fontSize="8">MATCH</text>
               </g>
 
               {/* Top Right: Frontend Builder */}
               <g className="cursor-pointer transition-transform hover:scale-105">
                 <rect x="380" y="10" width="130" height="44" rx="8" fill="#09090B" stroke="#27272A" strokeWidth="1.5" />
-                <circle cx="396" cy="32" r="4" fill="#F97316" />
+                <circle cx="396" cy="32" r="4" fill="#09090B" />
                 <text x="408" y="29" fill="#FAFAFA" fontFamily="Inter" fontWeight="600" fontSize="10">Aarav (React)</text>
                 <text x="408" y="42" fill="#71717A" fontFamily="JetBrains Mono" fontSize="9">Frontend Lead</text>
               </g>
@@ -189,7 +189,7 @@ export const LandingPage = () => {
               {/* Bottom Right: AI/ML */}
               <g className="cursor-pointer transition-transform hover:scale-105">
                 <rect x="380" y="74" width="130" height="44" rx="8" fill="#09090B" stroke="#27272A" strokeWidth="1.5" />
-                <circle cx="396" cy="96" r="4" fill="#F97316" />
+                <circle cx="396" cy="96" r="4" fill="#09090B" />
                 <text x="408" y="93" fill="#FAFAFA" fontFamily="Inter" fontWeight="600" fontSize="10">Priya (PyTorch)</text>
                 <text x="408" y="106" fill="#71717A" fontFamily="JetBrains Mono" fontSize="9">96.5% Match</text>
               </g>
@@ -197,14 +197,14 @@ export const LandingPage = () => {
           </div>
 
           {/* KPI Bar */}
-          <div className="grid grid-cols-3 gap-6 pt-4 border-t border-zinc-800/80 max-w-lg">
+          <div className="grid grid-cols-3 gap-6 pt-4 border-t border-zinc-200 max-w-lg">
             {[
               { val: '48', label: 'Verified Events' },
               { val: '1,240', label: 'Active Builders' },
               { val: '312', label: 'Teams Formed', accent: true },
             ].map(({ val, label, accent }) => (
               <div key={label}>
-                <div className={`font-mono text-xl font-bold ${accent ? 'text-orange-500' : 'text-zinc-100'}`}>{val}</div>
+                <div className={`font-mono text-xl font-bold ${accent ? 'text-zinc-950' : 'text-zinc-950'}`}>{val}</div>
                 <div className="text-xs text-zinc-500 mt-0.5">{label}</div>
               </div>
             ))}
@@ -219,9 +219,9 @@ export const LandingPage = () => {
 
       {/* ── 2. 4-Card User Workflow Matrix ──────────────────── */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div className="flex items-center justify-between border-b border-zinc-200 pb-3">
           <div>
-            <h2 className="font-display text-lg font-bold text-zinc-100">Core User Workflows</h2>
+            <h2 className="font-display text-lg font-bold text-zinc-950">Core User Workflows</h2>
             <p className="text-xs text-zinc-500">Interactive modules mapped directly from the functional specification</p>
           </div>
           <span className="text-xs font-mono text-zinc-500 hidden sm:inline">01 - 04</span>
@@ -259,12 +259,12 @@ export const LandingPage = () => {
               <div>
                 <div className="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
                   <span>{num} / {role.toUpperCase()}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-zinc-700 group-hover:text-orange-500 transition-colors" />
+                  <ArrowRight className="w-3.5 h-3.5 text-zinc-700 group-hover:text-zinc-700 transition-colors" />
                 </div>
-                <h3 className="font-display text-sm font-bold text-zinc-100 mb-1.5">{title}</h3>
+                <h3 className="font-display text-sm font-bold text-zinc-950 mb-1.5">{title}</h3>
                 <p className="text-xs text-zinc-400 leading-relaxed">{desc}</p>
               </div>
-              <div className="mt-4 pt-3 border-t border-zinc-800/60 text-[11px] font-mono text-zinc-500 group-hover:text-zinc-200 transition-colors">
+              <div className="mt-4 pt-3 border-t border-zinc-200 text-[11px] font-mono text-zinc-500 group-hover:text-zinc-900 transition-colors">
                 {cta} →
               </div>
             </Link>
@@ -274,12 +274,12 @@ export const LandingPage = () => {
 
       {/* ── 3. Featured Upcoming Hackathons ─────────────────── */}
       <section>
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-zinc-800 pb-5 mb-6">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-zinc-200 pb-5 mb-6">
           <div>
-            <span className="text-[10px] font-mono text-orange-400 uppercase tracking-wider block mb-1">Top Competitions</span>
-            <h2 className="font-display text-xl font-bold text-zinc-100">Featured Upcoming Hackathons</h2>
+            <span className="text-[10px] font-mono text-zinc-950 uppercase tracking-wider block mb-1">Top Competitions</span>
+            <h2 className="font-display text-xl font-bold text-zinc-950">Featured Upcoming Hackathons</h2>
           </div>
-          <Link to="/hackathons" className="text-xs font-medium text-zinc-400 hover:text-orange-400 flex items-center gap-1 transition-colors" data-cursor="EXPLORE">
+          <Link to="/hackathons" className="text-xs font-medium text-zinc-400 hover:text-zinc-700 flex items-center gap-1 transition-colors" data-cursor="EXPLORE">
             Browse all events <ArrowRight className="w-3 h-3" />
           </Link>
         </div>
@@ -305,11 +305,11 @@ export const LandingPage = () => {
       {/* ── 4. System Architecture Strip ──────────────────── */}
       <section>
         <div className="pro-card rounded-xl overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-zinc-800 flex items-center justify-between bg-surface-850">
-            <span className="text-xs font-mono font-semibold text-zinc-200 uppercase tracking-wider">System Architecture Specification</span>
+          <div className="px-5 py-3.5 border-b border-zinc-200 flex items-center justify-between bg-zinc-100">
+            <span className="text-xs font-mono font-semibold text-zinc-800 uppercase tracking-wider">System Architecture Specification</span>
             <span className="text-[11px] font-mono text-zinc-500">MERN + Socket.IO</span>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-zinc-800/80 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 text-xs">
             {[
               { layer: 'Client',    tech: 'React + Vite' },
               { layer: 'Styling',   tech: 'Tailwind CSS' },
@@ -320,7 +320,7 @@ export const LandingPage = () => {
             ].map(({ layer, tech }) => (
               <div key={layer} className="p-4">
                 <div className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider">{layer}</div>
-                <div className="font-semibold text-zinc-200 mt-1">{tech}</div>
+                <div className="font-semibold text-zinc-800 mt-1">{tech}</div>
               </div>
             ))}
           </div>
@@ -328,9 +328,9 @@ export const LandingPage = () => {
       </section>
 
       {/* ── 5. CTA Banner ───────────────────────────────────── */}
-      <section className="pro-card rounded-xl p-8 sm:p-14 text-center border-orange-800/40">
+      <section className="pro-card rounded-xl p-8 sm:p-14 text-center border-zinc-300">
         <div className="max-w-2xl mx-auto space-y-4">
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-100">
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">
             Ready to build your winning team?
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base">
@@ -340,7 +340,7 @@ export const LandingPage = () => {
             <Link to="/register" className="magnetic-btn w-full sm:w-auto px-8 py-3 rounded-lg text-zinc-950 bg-zinc-100 hover:bg-white font-semibold text-sm transition-colors" data-cursor="START">
               Get Started for Free
             </Link>
-            <Link to="/recruitment" className="magnetic-btn w-full sm:w-auto px-8 py-3 rounded-lg text-zinc-200 bg-zinc-900 hover:bg-zinc-800 font-medium text-sm border border-zinc-800 transition-colors" data-cursor="SQUADS">
+            <Link to="/recruitment" className="magnetic-btn w-full sm:w-auto px-8 py-3 rounded-lg text-zinc-800 bg-white hover:bg-zinc-200 font-medium text-sm border border-zinc-200 transition-colors" data-cursor="SQUADS">
               View Open Team Positions
             </Link>
           </div>

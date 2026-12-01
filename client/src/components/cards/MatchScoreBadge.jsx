@@ -12,10 +12,10 @@ export const MatchScoreBadge = ({ score = 0, breakdown, explanation = [], showDe
     : (explanation ? [String(explanation)] : []);
 
   const getTheme = (s) => {
-    if (s >= 80) return { color: 'text-orange-400', border: 'border-orange-800/60', bg: 'bg-orange-500/10', label: 'Strong Match' };
-    if (s >= 60) return { color: 'text-orange-400', border: 'border-orange-500/30', bg: 'bg-orange-500/10', label: 'Good Match' };
-    if (s >= 40) return { color: 'text-amber-400',   border: 'border-amber-800/60',   bg: 'bg-amber-500/10',  label: 'Moderate Match' };
-    return         { color: 'text-zinc-400',          border: 'border-zinc-700',       bg: 'bg-zinc-800/50',   label: 'Low Match' };
+    if (s >= 80) return { color: 'text-zinc-950', border: 'border-zinc-300', bg: 'bg-zinc-100', label: 'Strong Match' };
+    if (s >= 60) return { color: 'text-zinc-950', border: 'border-zinc-300', bg: 'bg-zinc-100', label: 'Good Match' };
+    if (s >= 40) return { color: 'text-zinc-800',   border: 'border-zinc-300',   bg: 'bg-zinc-100',  label: 'Moderate Match' };
+    return         { color: 'text-zinc-400',          border: 'border-zinc-300',       bg: 'bg-zinc-100',   label: 'Low Match' };
   };
 
   const theme = getTheme(score);
@@ -34,7 +34,7 @@ export const MatchScoreBadge = ({ score = 0, breakdown, explanation = [], showDe
           <button
             type="button"
             onClick={() => setExpanded(!expanded)}
-            className="text-[10px] font-mono text-zinc-500 hover:text-zinc-200 px-2 py-0.5 rounded border border-zinc-800 hover:border-zinc-600 transition-colors"
+            className="text-[10px] font-mono text-zinc-500 hover:text-zinc-900 px-2 py-0.5 rounded border border-zinc-200 hover:border-zinc-400 transition-colors"
           >
             {expanded ? 'Hide' : 'Factors'}
           </button>
@@ -42,11 +42,11 @@ export const MatchScoreBadge = ({ score = 0, breakdown, explanation = [], showDe
       </div>
 
       {expanded && (
-        <div className="mt-2.5 pt-2.5 border-t border-zinc-800/60 space-y-2 text-xs">
+        <div className="mt-2.5 pt-2.5 border-t border-zinc-200 space-y-2 text-xs">
           {explanationList.length > 0 && (
             <div className="flex flex-wrap gap-1">
               {explanationList.map((item, idx) => (
-                <span key={idx} className="inline-block px-1.5 py-0.5 rounded text-[10px] font-mono text-zinc-400 border border-zinc-800 bg-zinc-900">
+                <span key={idx} className="inline-block px-1.5 py-0.5 rounded text-[10px] font-mono text-zinc-400 border border-zinc-200 bg-white">
                   {item}
                 </span>
               ))}
@@ -54,10 +54,10 @@ export const MatchScoreBadge = ({ score = 0, breakdown, explanation = [], showDe
           )}
           {breakdown && (
             <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] font-mono text-zinc-400">
-              <div>Skills: <span className="text-zinc-200">{breakdown.skillScore}%</span></div>
-              <div>Hackathon: <span className="text-zinc-200">{breakdown.hackathonScore}%</span></div>
-              <div>Role Fit: <span className="text-zinc-200">{breakdown.roleScore}%</span></div>
-              <div>Location: <span className="text-zinc-200">{breakdown.locationScore}%</span></div>
+              <div>Skills: <span className="text-zinc-800">{breakdown.skillScore}%</span></div>
+              <div>Hackathon: <span className="text-zinc-800">{breakdown.hackathonScore}%</span></div>
+              <div>Role Fit: <span className="text-zinc-800">{breakdown.roleScore}%</span></div>
+              <div>Location: <span className="text-zinc-800">{breakdown.locationScore}%</span></div>
             </div>
           )}
         </div>

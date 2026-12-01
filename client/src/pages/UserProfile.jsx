@@ -116,7 +116,7 @@ export const UserProfile = () => {
       <div className="max-w-2xl mx-auto py-12">
         <ErrorBanner message={error || 'User not found'} />
         <div className="text-center mt-6">
-          <Link to="/find-teammates" className="text-orange-400 font-bold hover:underline">
+          <Link to="/find-teammates" className="text-zinc-950 font-bold hover:underline">
             ← Return to Teammate Search
           </Link>
         </div>
@@ -129,23 +129,23 @@ export const UserProfile = () => {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       {/* ── Main Profile Card ─────────────────────────────────── */}
-      <div className="bg-surface-900 rounded-lg border border-zinc-800/70 p-6 sm:p-10 shadow-sm space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 pb-6 border-b border-zinc-800/70">
+      <div className="bg-white rounded-lg border border-zinc-200 p-6 sm:p-10 shadow-sm space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 pb-6 border-b border-zinc-200">
           <div className="flex items-center gap-5">
             {profile.avatarUrl ? (
               <img
                 src={profile.avatarUrl}
                 alt={profile.name}
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg object-cover border border-zinc-700"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg object-cover border border-zinc-300"
               />
             ) : (
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg bg-zinc-800 border border-zinc-700 text-orange-400 font-mono font-bold text-2xl flex items-center justify-center">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg bg-zinc-100 border border-zinc-300 text-zinc-950 font-mono font-bold text-2xl flex items-center justify-center">
                 {getInitials(profile.name)}
               </div>
             )}
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-100 tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">
                   {profile.name}
                 </h1>
                 <span
@@ -178,7 +178,7 @@ export const UserProfile = () => {
             {isOwnProfile ? (
               <Link
                 to="/edit-profile"
-                className="px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-md shadow-sm transition-colors flex items-center gap-1.5"
+                className="px-5 py-2.5 bg-zinc-950 hover:bg-zinc-800 text-white font-bold text-xs rounded-md shadow-sm transition-colors flex items-center gap-1.5"
               >
                 <Settings className="w-3.5 h-3.5" />
                 <span>Edit My Profile</span>
@@ -188,7 +188,7 @@ export const UserProfile = () => {
                 <button
                   type="button"
                   onClick={handleStartChat}
-                  className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 font-semibold text-xs rounded-md border border-zinc-700 transition-colors flex items-center gap-1.5"
+                  className="px-4 py-2.5 bg-white hover:bg-zinc-200 text-zinc-800 font-semibold text-xs rounded-md border border-zinc-300 transition-colors flex items-center gap-1.5"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>Direct Message</span>
@@ -201,7 +201,7 @@ export const UserProfile = () => {
                       setInviteMessage(`Hi ${profile.name}, we'd love for you to join our hackathon team!`);
                       setInviteModalOpen(true);
                     }}
-                    className="px-4 py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-md shadow-sm transition-colors flex items-center gap-1"
+                    className="px-4 py-2.5 bg-zinc-950 hover:bg-zinc-800 text-white font-bold text-xs rounded-md shadow-sm transition-colors flex items-center gap-1"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Invite to Team</span>
@@ -218,7 +218,7 @@ export const UserProfile = () => {
             <h3 className="text-xs font-bold text-zinc-500 tracking-normal mb-1.5">
               About
             </h3>
-            <p className="text-sm text-zinc-300 leading-relaxed italic bg-zinc-950/70 p-4 rounded-md border border-zinc-800/70">
+            <p className="text-sm text-zinc-700 leading-relaxed italic bg-zinc-50 p-4 rounded-md border border-zinc-200">
               "{profile.bio}"
             </p>
           </div>
@@ -226,17 +226,17 @@ export const UserProfile = () => {
 
         {/* Experience Level & Roles */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <div className="p-4 rounded-md bg-zinc-950/70 border border-zinc-800/70 space-y-1">
+          <div className="p-4 rounded-md bg-zinc-50 border border-zinc-200 space-y-1">
             <span className="text-[10px] font-bold text-zinc-500 tracking-normal block">
               Hackathon Experience
             </span>
-            <span className="font-bold text-sm text-zinc-100 flex items-center gap-1.5">
-              <Award className="w-4 h-4 text-amber-500" />
+            <span className="font-bold text-sm text-zinc-950 flex items-center gap-1.5">
+              <Award className="w-4 h-4 text-zinc-800" />
               <span>{profile.experienceLevel || 'Beginner'}</span>
             </span>
           </div>
 
-          <div className="p-4 rounded-md bg-zinc-950/70 border border-zinc-800/70 space-y-1">
+          <div className="p-4 rounded-md bg-zinc-50 border border-zinc-200 space-y-1">
             <span className="text-[10px] font-bold text-zinc-500 tracking-normal block">
               Preferred Roles
             </span>
@@ -249,7 +249,7 @@ export const UserProfile = () => {
               ).map((r, i) => (
                 <span
                   key={i}
-                  className="px-2 py-0.5 rounded-md text-xs font-semibold bg-orange-500/10 text-orange-400"
+                  className="px-2 py-0.5 rounded-md text-xs font-semibold bg-zinc-100 text-zinc-950"
                 >
                   {r}
                 </span>
@@ -295,9 +295,9 @@ export const UserProfile = () => {
                 <Link
                   key={h._id}
                   to={`/hackathons/${h._id}`}
-                  className="p-3 rounded-md border border-zinc-800/70 bg-zinc-950/50 hover:bg-orange-500/10 hover:border-orange-500/20 transition-colors flex items-center justify-between"
+                  className="p-3 rounded-md border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 hover:border-zinc-200 transition-colors flex items-center justify-between"
                 >
-                  <span className="font-bold text-xs text-zinc-100 truncate">{h.title}</span>
+                  <span className="font-bold text-xs text-zinc-950 truncate">{h.title}</span>
                   <span className="text-[10px] text-zinc-400">{h.mode}</span>
                 </Link>
               ))}
@@ -306,7 +306,7 @@ export const UserProfile = () => {
         )}
 
         {/* External Verified Links */}
-        <div className="pt-4 border-t border-zinc-800/70 space-y-2">
+        <div className="pt-4 border-t border-zinc-200 space-y-2">
           <h3 className="text-xs font-bold text-zinc-500 tracking-normal">
             Verified Profiles & Portfolio
           </h3>
@@ -316,7 +316,7 @@ export const UserProfile = () => {
                 href={profile.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-2 rounded-md text-xs font-mono font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 transition-colors flex items-center gap-1.5"
+                className="px-3.5 py-2 rounded-md text-xs font-mono font-semibold bg-zinc-100 hover:bg-zinc-200 text-zinc-950 border border-zinc-300 transition-colors flex items-center gap-1.5"
               >
                 <span>GitHub ↗</span>
               </a>
@@ -336,7 +336,7 @@ export const UserProfile = () => {
                 href={profile.links.portfolio}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-2 rounded-md text-xs font-mono font-semibold bg-orange-500/10 text-orange-400 border border-orange-500/30 hover:bg-orange-500/20 transition-colors flex items-center gap-1.5"
+                className="px-3.5 py-2 rounded-md text-xs font-mono font-semibold bg-zinc-100 text-zinc-950 border border-zinc-300 hover:bg-zinc-100 transition-colors flex items-center gap-1.5"
               >
                 <span>Personal Portfolio ↗</span>
               </a>
@@ -348,13 +348,13 @@ export const UserProfile = () => {
       {/* ── Team Invitation Modal ────────────────────────────── */}
       {inviteModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-surface-900 rounded-lg max-w-md w-full p-6 sm:p-8 shadow-2xl border border-zinc-800/70 animate-slide-down">
+          <div className="bg-white rounded-lg max-w-md w-full p-6 sm:p-8 shadow-2xl border border-zinc-200 animate-slide-down">
             <div className="flex items-start justify-between mb-4">
               <div>
-                <span className="text-xs font-bold text-orange-400 tracking-normal">
+                <span className="text-xs font-bold text-zinc-950 tracking-normal">
                   Invite Candidate
                 </span>
-                <h3 className="text-xl font-extrabold text-zinc-100 mt-0.5">
+                <h3 className="text-xl font-extrabold text-zinc-950 mt-0.5">
                   Invite {profile.name}
                 </h3>
               </div>
@@ -370,16 +370,16 @@ export const UserProfile = () => {
 
             <form onSubmit={handleSendInviteSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">
+                <label className="block text-xs font-semibold text-zinc-700 mb-1">
                   Target Team
                 </label>
                 <select
                   value={selectedTeamId}
                   onChange={(e) => setSelectedTeamId(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 py-2.5 px-3 text-sm focus:border-zinc-600 outline-none bg-surface-950 text-zinc-100 font-mono"
+                  className="w-full rounded-md border border-zinc-200 py-2.5 px-3 text-sm focus:border-zinc-600 outline-none bg-zinc-50 text-zinc-950 font-mono"
                 >
                   {ledTeams.map((t) => (
-                    <option key={t._id} value={t._id} className="bg-zinc-900">
+                    <option key={t._id} value={t._id} className="bg-white">
                       {t.name}
                     </option>
                   ))}
@@ -387,7 +387,7 @@ export const UserProfile = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">
+                <label className="block text-xs font-semibold text-zinc-700 mb-1">
                   Offered Role Slot
                 </label>
                 <input
@@ -395,36 +395,36 @@ export const UserProfile = () => {
                   value={inviteRole}
                   onChange={(e) => setInviteRole(e.target.value)}
                   placeholder="e.g. Frontend Developer, AI Specialist"
-                  className="w-full rounded-md border border-zinc-800 bg-surface-950 text-zinc-100 placeholder-zinc-600 py-2.5 px-3 text-sm focus:border-zinc-600 outline-none font-mono"
+                  className="w-full rounded-md border border-zinc-200 bg-zinc-50 text-zinc-950 placeholder-zinc-400 py-2.5 px-3 text-sm focus:border-zinc-600 outline-none font-mono"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">
+                <label className="block text-xs font-semibold text-zinc-700 mb-1">
                   Invitation Message
                 </label>
                 <textarea
                   rows={3}
                   value={inviteMessage}
                   onChange={(e) => setInviteMessage(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-surface-950 text-zinc-100 placeholder-zinc-600 p-3 text-sm focus:border-zinc-600 outline-none"
+                  className="w-full rounded-md border border-zinc-200 bg-zinc-50 text-zinc-950 placeholder-zinc-400 p-3 text-sm focus:border-zinc-600 outline-none"
                   required
                 />
               </div>
 
-              <div className="pt-3 border-t border-zinc-800/70 flex items-center justify-end gap-3">
+              <div className="pt-3 border-t border-zinc-200 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setInviteModalOpen(false)}
-                  className="px-4 py-2 rounded-md text-xs font-semibold text-zinc-300 hover:bg-zinc-800 border border-zinc-800"
+                  className="px-4 py-2 rounded-md text-xs font-semibold text-zinc-700 hover:bg-zinc-200 border border-zinc-200"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSendingInvite}
-                  className="px-5 py-2 bg-zinc-100 hover:bg-white disabled:bg-zinc-800 text-zinc-950 disabled:text-zinc-500 font-semibold text-xs rounded-md transition-colors flex items-center gap-1.5"
+                  className="px-5 py-2 bg-zinc-100 hover:bg-white disabled:bg-zinc-100 text-zinc-950 disabled:text-zinc-500 font-semibold text-xs rounded-md transition-colors flex items-center gap-1.5"
                 >
                   <span>{isSendingInvite ? 'Sending...' : 'Send Invitation'}</span>
                   <Send className="w-3.5 h-3.5" />

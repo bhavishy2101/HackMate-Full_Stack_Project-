@@ -30,24 +30,24 @@ export const TeamCard = ({ team, onApply }) => {
             {hackathonId && (
               <Link
                 to={`/hackathons/${hackathonId._id || hackathonId}`}
-                className="inline-flex items-center gap-1 text-[10px] font-mono text-orange-400 hover:text-orange-300 transition-colors mb-1"
+                className="inline-flex items-center gap-1 text-[10px] font-mono text-zinc-950 hover:text-zinc-700 transition-colors mb-1"
               >
                 <Target className="w-2.5 h-2.5 flex-shrink-0" />
                 {hackathonId.title || 'Hackathon Event'}
               </Link>
             )}
             <Link to={`/teams/${_id}`}>
-              <h3 className="font-semibold text-zinc-100 text-sm hover:text-orange-400 transition-colors line-clamp-1">
+              <h3 className="font-semibold text-zinc-950 text-sm hover:text-zinc-700 transition-colors line-clamp-1">
                 {name}
               </h3>
             </Link>
           </div>
           <span className={`flex-shrink-0 px-2 py-0.5 rounded text-[10px] font-mono border ${
             isFull
-              ? 'bg-zinc-800 text-zinc-500 border-zinc-700'
+              ? 'bg-zinc-100 text-zinc-500 border-zinc-300'
               : isRecruiting
-                ? 'bg-orange-500/10 text-orange-400 border-orange-500/30'
-                : 'bg-zinc-800 text-zinc-500 border-zinc-700'
+                ? 'bg-zinc-100 text-zinc-950 border-zinc-300'
+                : 'bg-zinc-100 text-zinc-500 border-zinc-300'
           }`}>
             {status}
           </span>
@@ -59,11 +59,11 @@ export const TeamCard = ({ team, onApply }) => {
             {typeof leaderId === 'object' && leaderId.avatarUrl ? (
               <img src={leaderId.avatarUrl} alt={leaderId.name || 'Leader'} className="w-4 h-4 rounded object-cover" loading="lazy" />
             ) : (
-              <div className="w-4 h-4 rounded bg-zinc-800 text-zinc-400 text-[9px] font-bold flex items-center justify-center">
+              <div className="w-4 h-4 rounded bg-zinc-100 text-zinc-400 text-[9px] font-bold flex items-center justify-center">
                 {getInitials(typeof leaderId === 'object' ? leaderId.name : 'L')}
               </div>
             )}
-            <span>Led by <strong className="text-zinc-300">{typeof leaderId === 'object' ? leaderId.name : 'Leader'}</strong></span>
+            <span>Led by <strong className="text-zinc-700">{typeof leaderId === 'object' ? leaderId.name : 'Leader'}</strong></span>
           </div>
         )}
 
@@ -76,11 +76,11 @@ export const TeamCard = ({ team, onApply }) => {
             <div className="flex items-center gap-1">
               <Users className="w-2.5 h-2.5" /> Squad capacity
             </div>
-            <span className={isFull ? 'text-orange-400' : 'text-zinc-400'}>{currentCount} / {maxSize}</span>
+            <span className={isFull ? 'text-zinc-950' : 'text-zinc-400'}>{currentCount} / {maxSize}</span>
           </div>
-          <div className="w-full bg-zinc-800 rounded h-1 overflow-hidden">
+          <div className="w-full bg-zinc-100 rounded h-1 overflow-hidden">
             <div
-              className={`h-full rounded transition-all ${isFull ? 'bg-orange-500' : 'bg-orange-500'}`}
+              className={`h-full rounded transition-all ${isFull ? 'bg-zinc-950' : 'bg-zinc-950'}`}
               style={{ width: `${fillPct}%` }}
             />
           </div>
@@ -88,14 +88,14 @@ export const TeamCard = ({ team, onApply }) => {
 
         {/* ── Open Positions ──────────────────────────────────── */}
         {unfilledPositions.length > 0 && (
-          <div className="mb-3 p-2.5 rounded-lg border border-zinc-800 bg-zinc-900/50">
+          <div className="mb-3 p-2.5 rounded-lg border border-zinc-200 bg-white">
             <span className="text-[9px] font-mono text-zinc-500 uppercase tracking-wider block mb-1.5">
               Open Positions ({unfilledPositions.length})
             </span>
             <div className="flex flex-wrap gap-1.5">
               {unfilledPositions.map((pos, idx) => (
-                <span key={idx} className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono text-orange-400 border border-orange-500/30">
-                  <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
+                <span key={idx} className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono text-zinc-950 border border-zinc-300">
+                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-950" />
                   {pos.role}
                 </span>
               ))}
@@ -109,7 +109,7 @@ export const TeamCard = ({ team, onApply }) => {
             <span className="text-[9px] font-mono text-zinc-600 uppercase tracking-wider block mb-1">Required</span>
             <div className="flex flex-wrap gap-1">
               {requiredSkills.slice(0, 4).map((skill, idx) => (
-                <span key={idx} className="px-1.5 py-0.5 rounded text-[10px] font-mono text-zinc-500 border border-zinc-800 bg-zinc-900">
+                <span key={idx} className="px-1.5 py-0.5 rounded text-[10px] font-mono text-zinc-500 border border-zinc-200 bg-white">
                   {typeof skill === 'string' ? skill : skill.name}
                 </span>
               ))}
@@ -122,7 +122,7 @@ export const TeamCard = ({ team, onApply }) => {
       </div>
 
       {/* ── Actions ───────────────────────────────────────────── */}
-      <div className="pt-3 border-t border-zinc-800/80">
+      <div className="pt-3 border-t border-zinc-200">
         {isRecruiting && !isFull ? (
           <Link
             to={`/teams/${_id}`}
@@ -134,7 +134,7 @@ export const TeamCard = ({ team, onApply }) => {
         ) : (
           <Link
             to={`/teams/${_id}`}
-            className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-4 rounded-md text-xs font-medium text-zinc-400 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 hover:text-zinc-200 transition-colors"
+            className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-4 rounded-md text-xs font-medium text-zinc-400 bg-white border border-zinc-200 hover:border-zinc-400 hover:text-zinc-900 transition-colors"
             data-cursor="VIEW"
           >
             View Team {isFull && <span className="font-mono text-[9px]">(Full)</span>}

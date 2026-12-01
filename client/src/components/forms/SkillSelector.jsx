@@ -56,17 +56,17 @@ export const SkillSelector = ({ skills = [], onChange }) => {
             }
           }}
           placeholder="e.g. React, Python, Docker, Figma"
-          className="flex-1 rounded-md border border-zinc-800 bg-surface-950 text-zinc-100 placeholder-zinc-600 py-2 px-3.5 text-sm font-mono focus:border-zinc-600 outline-none"
+          className="flex-1 rounded-md border border-zinc-200 bg-zinc-50 text-zinc-950 placeholder-zinc-400 py-2 px-3.5 text-sm font-mono focus:border-zinc-600 outline-none"
         />
 
         <select
           value={level}
           onChange={(e) => setLevel(e.target.value)}
-          className="rounded-md border border-zinc-800 bg-surface-950 py-2 px-3 text-sm font-mono focus:border-zinc-600 outline-none text-zinc-200 font-medium"
+          className="rounded-md border border-zinc-200 bg-zinc-50 py-2 px-3 text-sm font-mono focus:border-zinc-600 outline-none text-zinc-800 font-medium"
         >
-          <option value="Beginner" className="bg-zinc-900">Beginner</option>
-          <option value="Intermediate" className="bg-zinc-900">Intermediate</option>
-          <option value="Advanced" className="bg-zinc-900">Advanced</option>
+          <option value="Beginner" className="bg-white">Beginner</option>
+          <option value="Intermediate" className="bg-white">Intermediate</option>
+          <option value="Advanced" className="bg-white">Advanced</option>
         </select>
 
         <button
@@ -79,10 +79,10 @@ export const SkillSelector = ({ skills = [], onChange }) => {
         </button>
       </div>
 
-      {error && <p className="text-xs text-rose-400 font-medium">{error}</p>}
+      {error && <p className="text-xs text-zinc-900 font-medium">{error}</p>}
 
       {/* Removable Skills Container */}
-      <div className="flex flex-wrap gap-2 pt-1 min-h-[42px] p-2.5 bg-surface-950/60 rounded-md border border-dashed border-zinc-800">
+      <div className="flex flex-wrap gap-2 pt-1 min-h-[42px] p-2.5 bg-zinc-50 rounded-md border border-dashed border-zinc-200">
         {skills.length === 0 ? (
           <span className="text-xs font-mono text-zinc-500 self-center">
             No skills added yet. Type a skill above and click Add.

@@ -14,11 +14,11 @@ export const EmptyState = ({
   onAction,
 }) => {
   return (
-    <div className="bg-zinc-900/50 rounded-md border border-zinc-800 p-8 sm:p-12 text-center max-w-lg mx-auto my-6">
-      <div className="w-12 h-12 bg-zinc-800 text-zinc-400 rounded-md flex items-center justify-center mx-auto mb-4 border border-zinc-700">
+    <div className="bg-white rounded-md border border-zinc-200 p-8 sm:p-12 text-center max-w-lg mx-auto my-6">
+      <div className="w-12 h-12 bg-zinc-100 text-zinc-400 rounded-md flex items-center justify-center mx-auto mb-4 border border-zinc-300">
         {icon || <Search className="w-5 h-5" />}
       </div>
-      <h3 className="text-sm font-bold text-zinc-100 mb-1.5">{title}</h3>
+      <h3 className="text-sm font-bold text-zinc-950 mb-1.5">{title}</h3>
       <p className="text-xs text-zinc-500 mb-6 leading-relaxed">{description}</p>
 
       {actionLabel && (

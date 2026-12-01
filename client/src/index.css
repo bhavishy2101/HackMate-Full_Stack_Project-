@@ -6,16 +6,18 @@
 /* ── Base Resets ─────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
-  background-color: #09090B;
-  color: #F4F4F5;
-  color-scheme: dark;
+  background-color: #FAFAFA;
+  color: #09090B;
+  color-scheme: light;
 }
 
 body {
   overflow-x: clip;
   max-width: 100vw;
-  background-color: #09090B;
-  color: #F4F4F5;
+  background-color: #FAFAFA;
+  color: #09090B;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #root {
@@ -31,36 +33,38 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090B;
+  background: #FAFAFA;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272A;
+  background: #D4D4D8;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3F3F46;
+  background: #71717A;
 }
 
 /* ── Focus Ring ───────────────────────────────────────── */
 *:focus-visible {
-  outline: 2px solid #F97316;
+  outline: 2px solid #09090B;
   outline-offset: 2px;
 }
 
-/* ── Primary Dark Canvas ─────────────────────────────── */
+/* ── Primary Light Monochrome Canvas ──────────────────── */
 .bg-dot-matrix {
-  background-color: #09090B;
+  background-color: #FAFAFA;
+  background-image: radial-gradient(#E4E4E7 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 /* ── Tactile Pro Card ─────────────────────────────────── */
 .pro-card {
   position: relative;
-  background-color: rgba(17, 17, 20, 0.88);
+  background-color: rgba(255, 255, 255, 0.92);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  border: 1px solid #222226;
+  border: 1px solid #E4E4E7;
   transition: border-color 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease;
 }
 
@@ -69,7 +73,7 @@ body {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(249, 115, 22, 0.09), transparent 60%);
+  background: radial-gradient(350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(9, 9, 11, 0.045), transparent 60%);
   opacity: 0;
   transition: opacity 0.25s ease;
   pointer-events: none;
@@ -80,9 +84,9 @@ body {
 }
 
 .pro-card:hover {
-  border-color: #3F3F46;
-  background-color: rgba(20, 20, 24, 0.94);
-  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.7);
+  border-color: #A1A1AA;
+  background-color: #FFFFFF;
+  box-shadow: 0 12px 28px -12px rgba(9, 9, 11, 0.12);
 }
 
 /* ── 3D Tilt Card ─────────────────────────────────────── */
@@ -113,7 +117,7 @@ body {
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #18181B 25%, #27272A 50%, #18181B 75%);
+  background: linear-gradient(90deg, #F4F4F5 25%, #E4E4E7 50%, #F4F4F5 75%);
   background-size: 1000px 100%;
   animation: shimmer 2s infinite;
   border-radius: 4px;
@@ -162,7 +166,7 @@ body {
   left: 0;
   width: 8px;
   height: 8px;
-  background: #F97316;
+  background: #09090B;
   border-radius: 9999px;
   pointer-events: none;
   z-index: 9999;
@@ -176,7 +180,7 @@ body {
   left: 0;
   width: 34px;
   height: 34px;
-  border: 1px solid rgba(249, 115, 22, 0.55);
+  border: 1px solid rgba(9, 9, 11, 0.45);
   border-radius: 10px;
   pointer-events: none;
   z-index: 9998;
@@ -209,8 +213,8 @@ input[type=range]::-webkit-slider-thumb {
   height: 14px;
   width: 14px;
   border-radius: 4px;
-  background: #FAFAFA;
-  border: 2px solid #F97316;
+  background: #FFFFFF;
+  border: 2px solid #09090B;
   cursor: pointer;
   margin-top: -5px;
   transition: transform 0.15s ease;
@@ -224,6 +228,6 @@ input[type=range]::-webkit-slider-runnable-track {
   width: 100%;
   height: 4px;
   cursor: pointer;
-  background: #27272A;
+  background: #D4D4D8;
   border-radius: 2px;
 }

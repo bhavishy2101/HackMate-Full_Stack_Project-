@@ -132,20 +132,20 @@ export const Dashboard = () => {
             <img
               src={user.avatarUrl}
               alt={user.name || 'User'}
-              className="w-14 h-14 rounded-lg object-cover border border-zinc-700"
+              className="w-14 h-14 rounded-lg object-cover border border-zinc-300"
             />
           ) : (
-            <div className="w-14 h-14 rounded-lg bg-zinc-800 text-orange-400 font-mono font-bold text-lg flex items-center justify-center border border-zinc-700">
+            <div className="w-14 h-14 rounded-lg bg-zinc-100 text-zinc-950 font-mono font-bold text-lg flex items-center justify-center border border-zinc-300">
               {getInitials(user?.name || 'User')}
             </div>
           )}
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-xl sm:text-2xl font-display font-bold tracking-tight text-zinc-100">
+              <h1 className="text-xl sm:text-2xl font-display font-bold tracking-tight text-zinc-950">
                 Welcome back, {user?.name || 'Participant'}
               </h1>
               {user?.availability && (
-                <span className="px-2 py-0.5 rounded text-xs font-mono font-medium bg-zinc-800 text-zinc-300 border border-zinc-700">
+                <span className="px-2 py-0.5 rounded text-xs font-mono font-medium bg-zinc-100 text-zinc-700 border border-zinc-300">
                   {user.availability}
                 </span>
               )}
@@ -161,7 +161,7 @@ export const Dashboard = () => {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/edit-profile"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-semibold rounded-md border border-zinc-800 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-zinc-200 text-zinc-800 text-xs font-semibold rounded-md border border-zinc-200 transition-colors"
           >
             <Settings className="w-3.5 h-3.5" />
             Edit Profile
@@ -175,7 +175,7 @@ export const Dashboard = () => {
           </Link>
           <Link
             to="/find-teammates"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 text-xs font-semibold rounded-md border border-orange-500/30 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-zinc-100 hover:bg-zinc-100 text-zinc-950 text-xs font-semibold rounded-md border border-zinc-300 transition-colors"
           >
             <Compass className="w-3.5 h-3.5" />
             Smart Matches
@@ -190,33 +190,33 @@ export const Dashboard = () => {
         <div className="pro-card p-4 rounded-lg">
           <div className="flex items-center justify-between text-zinc-500 mb-2">
             <span className="text-xs font-mono font-medium">My Teams</span>
-            <Shield className="w-4 h-4 text-orange-400" />
+            <Shield className="w-4 h-4 text-zinc-950" />
           </div>
-          <span className="text-2xl font-display font-bold text-zinc-100">{myTeams.length}</span>
+          <span className="text-2xl font-display font-bold text-zinc-950">{myTeams.length}</span>
         </div>
 
         <div className="pro-card p-4 rounded-lg">
           <div className="flex items-center justify-between text-zinc-500 mb-2">
             <span className="text-xs font-mono font-medium">Applications</span>
-            <FileText className="w-4 h-4 text-orange-400" />
+            <FileText className="w-4 h-4 text-zinc-950" />
           </div>
-          <span className="text-2xl font-display font-bold text-zinc-100">{sentApplications.length}</span>
+          <span className="text-2xl font-display font-bold text-zinc-950">{sentApplications.length}</span>
         </div>
 
         <div className="pro-card p-4 rounded-lg">
           <div className="flex items-center justify-between text-zinc-500 mb-2">
             <span className="text-xs font-mono font-medium">Team Invites</span>
-            <Mail className="w-4 h-4 text-orange-400" />
+            <Mail className="w-4 h-4 text-zinc-950" />
           </div>
-          <span className="text-2xl font-display font-bold text-zinc-100">{pendingInvitations.length}</span>
+          <span className="text-2xl font-display font-bold text-zinc-950">{pendingInvitations.length}</span>
         </div>
 
         <div className="pro-card p-4 rounded-lg">
           <div className="flex items-center justify-between text-zinc-500 mb-2">
             <span className="text-xs font-mono font-medium">Bookmarks</span>
-            <Bookmark className="w-4 h-4 text-amber-400" />
+            <Bookmark className="w-4 h-4 text-zinc-800" />
           </div>
-          <span className="text-2xl font-display font-bold text-zinc-100">
+          <span className="text-2xl font-display font-bold text-zinc-950">
             {user?.interestedHackathons?.length || 0}
           </span>
         </div>
@@ -225,19 +225,19 @@ export const Dashboard = () => {
       {/* ── Section 1: Top Smart-Matched Teams ───────────────── */}
       {smartTeams.length > 0 && (
         <section className="pro-card rounded-xl p-6 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-zinc-800/80">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-zinc-200">
             <div>
-              <div className="flex items-center gap-1.5 text-xs font-mono font-semibold text-orange-400">
+              <div className="flex items-center gap-1.5 text-xs font-mono font-semibold text-zinc-950">
                 <Zap className="w-3.5 h-3.5" />
                 Recommended for you
               </div>
-              <h2 className="text-lg font-display font-bold text-zinc-100 mt-1">
+              <h2 className="text-lg font-display font-bold text-zinc-950 mt-1">
                 Top Smart-Matched Teams Looking For Your Skills
               </h2>
             </div>
             <Link
               to="/recruitment"
-              className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-orange-400 hover:text-orange-300 transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-zinc-950 hover:text-zinc-700 transition-colors"
             >
               Browse all open teams
               <ArrowRight className="w-3.5 h-3.5" />
@@ -254,22 +254,22 @@ export const Dashboard = () => {
               return (
                 <div
                   key={teamId}
-                  className="rounded-lg border border-zinc-800 p-4 bg-surface-950/70 flex flex-col justify-between space-y-4 hover:border-zinc-700 transition-colors"
+                  className="rounded-lg border border-zinc-200 p-4 bg-zinc-50 flex flex-col justify-between space-y-4 hover:border-zinc-400 transition-colors"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <Link
                         to={`/teams/${teamId}`}
-                        className="font-bold text-sm text-zinc-100 hover:text-orange-400 line-clamp-1 transition-colors"
+                        className="font-bold text-sm text-zinc-950 hover:text-zinc-700 line-clamp-1 transition-colors"
                       >
                         {team.name}
                       </Link>
-                      <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-orange-500/10 text-orange-400 border border-orange-500/30">
+                      <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-zinc-100 text-zinc-950 border border-zinc-300">
                         Recruiting
                       </span>
                     </div>
 
-                    <p className="text-xs font-mono text-orange-400 line-clamp-1">
+                    <p className="text-xs font-mono text-zinc-950 line-clamp-1">
                       {hackathonTitle}
                     </p>
 
@@ -297,13 +297,13 @@ export const Dashboard = () => {
       {/* ── Section 2: My Teams ──────────────────────────────── */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-display font-bold text-zinc-100 flex items-center gap-2">
-            <Users className="w-5 h-5 text-orange-400" />
+          <h2 className="text-lg font-display font-bold text-zinc-950 flex items-center gap-2">
+            <Users className="w-5 h-5 text-zinc-950" />
             My Active Teams ({myTeams.length})
           </h2>
           <Link
             to="/create-team"
-            className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-orange-400 hover:text-orange-300 transition-colors"
+            className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-zinc-950 hover:text-zinc-700 transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             Create New Team
@@ -331,14 +331,14 @@ export const Dashboard = () => {
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Applications Sent */}
         <div className="pro-card rounded-xl p-5 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-zinc-800/80">
-            <h2 className="text-sm font-display font-bold text-zinc-100 flex items-center gap-2">
-              <FileText className="w-4 h-4 text-orange-400" />
+          <div className="flex items-center justify-between pb-3 border-b border-zinc-200">
+            <h2 className="text-sm font-display font-bold text-zinc-950 flex items-center gap-2">
+              <FileText className="w-4 h-4 text-zinc-950" />
               My Submitted Applications ({sentApplications.length})
             </h2>
             <Link
               to="/recruitment"
-              className="text-xs font-mono font-semibold text-orange-400 hover:text-orange-300 transition-colors"
+              className="text-xs font-mono font-semibold text-zinc-950 hover:text-zinc-700 transition-colors"
             >
               Find More Teams
             </Link>
@@ -358,21 +358,21 @@ export const Dashboard = () => {
                 return (
                   <div
                     key={app._id}
-                    className="p-3 rounded-md bg-surface-950/70 border border-zinc-800 flex items-center justify-between gap-3"
+                    className="p-3 rounded-md bg-zinc-50 border border-zinc-200 flex items-center justify-between gap-3"
                   >
                     <div>
                       {teamId ? (
                         <Link
                           to={`/teams/${teamId}`}
-                          className="font-bold text-xs text-zinc-100 hover:text-orange-400 transition-colors"
+                          className="font-bold text-xs text-zinc-950 hover:text-zinc-700 transition-colors"
                         >
                           {teamName}
                         </Link>
                       ) : (
-                        <span className="font-bold text-xs text-zinc-100">{teamName}</span>
+                        <span className="font-bold text-xs text-zinc-950">{teamName}</span>
                       )}
                       <p className="text-[11px] font-mono text-zinc-500 mt-0.5">
-                        Applied Role: <strong className="text-zinc-300">{role}</strong>
+                        Applied Role: <strong className="text-zinc-700">{role}</strong>
                       </p>
                     </div>
                     <span
@@ -391,9 +391,9 @@ export const Dashboard = () => {
 
         {/* Incoming Invitations */}
         <div className="pro-card rounded-xl p-5 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-zinc-800/80">
-            <h2 className="text-sm font-display font-bold text-zinc-100 flex items-center gap-2">
-              <Mail className="w-4 h-4 text-orange-400" />
+          <div className="flex items-center justify-between pb-3 border-b border-zinc-200">
+            <h2 className="text-sm font-display font-bold text-zinc-950 flex items-center gap-2">
+              <Mail className="w-4 h-4 text-zinc-950" />
               Incoming Team Invitations ({invitations.length})
             </h2>
           </div>
@@ -414,15 +414,15 @@ export const Dashboard = () => {
                 return (
                   <div
                     key={inv._id}
-                    className="p-3 rounded-md bg-surface-950/70 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="p-3 rounded-md bg-zinc-50 border border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div>
-                      <h3 className="font-bold text-xs text-zinc-100">{teamName}</h3>
+                      <h3 className="font-bold text-xs text-zinc-950">{teamName}</h3>
                       <p className="text-[11px] font-mono text-zinc-500 mt-0.5">
-                        Role: <strong className="text-zinc-300">{role}</strong> · Offered by {senderName}
+                        Role: <strong className="text-zinc-700">{role}</strong> · Offered by {senderName}
                       </p>
                       {inv.message && (
-                        <p className="text-[11px] text-zinc-400 italic mt-1.5 bg-zinc-900 p-2 rounded border border-zinc-800">
+                        <p className="text-[11px] text-zinc-400 italic mt-1.5 bg-white p-2 rounded border border-zinc-200">
                           "{inv.message}"
                         </p>
                       )}
@@ -434,7 +434,7 @@ export const Dashboard = () => {
                           type="button"
                           disabled={isProcessing}
                           onClick={() => handleRespondInvitation(inv._id, 'Accepted')}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-orange-500 hover:bg-orange-500 disabled:opacity-50 text-white font-semibold text-xs rounded-md transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-zinc-950 hover:bg-zinc-800 disabled:opacity-50 text-white font-semibold text-xs rounded-md transition-colors"
                         >
                           <Check className="w-3.5 h-3.5" />
                           Accept
@@ -443,7 +443,7 @@ export const Dashboard = () => {
                           type="button"
                           disabled={isProcessing}
                           onClick={() => handleRespondInvitation(inv._id, 'Declined')}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-zinc-800 hover:bg-zinc-700 disabled:opacity-50 text-zinc-300 font-semibold text-xs rounded-md border border-zinc-700 transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-zinc-100 hover:bg-zinc-200 disabled:opacity-50 text-zinc-700 font-semibold text-xs rounded-md border border-zinc-300 transition-colors"
                         >
                           <X className="w-3.5 h-3.5" />
                           Decline

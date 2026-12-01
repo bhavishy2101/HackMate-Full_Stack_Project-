@@ -77,11 +77,11 @@ const BackgroundMotionCanvas = () => {
         const nearCursor = dist < 170;
         const glow  = nearCursor ? Math.max(0, (170 - dist) / 170) : 0;
         const alpha = nearCursor
-          ? 0.4 + glow * 0.5
-          : n.alpha;
+          ? 0.45 + glow * 0.45
+          : n.alpha * 1.15;
         const color = nearCursor
-          ? `rgba(249, 115, 22, ${alpha})`
-          : `rgba(161, 161, 170, ${alpha})`;
+          ? `rgba(9, 9, 11, ${alpha})`
+          : `rgba(113, 113, 122, ${alpha})`;
 
         // Draw token text
         ctx.font = `${n.size}px 'JetBrains Mono', monospace`;
@@ -93,7 +93,7 @@ const BackgroundMotionCanvas = () => {
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(249, 115, 22, ${glow * 0.3})`;
+          ctx.strokeStyle = `rgba(9, 9, 11, ${glow * 0.22})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -108,7 +108,7 @@ const BackgroundMotionCanvas = () => {
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(63, 63, 70, ${(135 - ed) / 135 * 0.5})`;
+            ctx.strokeStyle = `rgba(212, 212, 216, ${(135 - ed) / 135 * 0.65})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }

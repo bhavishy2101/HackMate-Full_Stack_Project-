@@ -54,30 +54,30 @@ const Navbar = () => {
   const navLinkClass = ({ isActive }) =>
     `h-full px-3.5 text-xs font-medium border-b-2 flex items-center gap-1.5 transition-colors duration-150 ${
       isActive
-        ? 'border-orange-500 text-zinc-100'
-        : 'border-transparent text-zinc-400 hover:text-zinc-200'
+        ? 'border-zinc-950 text-zinc-950'
+        : 'border-transparent text-zinc-500 hover:text-zinc-950'
     }`;
 
   const mobileNavLinkClass = ({ isActive }) =>
     `block px-3 py-2 rounded-md text-sm font-medium transition-colors ${
       isActive
-        ? 'text-orange-400 bg-zinc-900'
-        : 'text-zinc-300 hover:text-zinc-100 hover:bg-zinc-900'
+        ? 'text-zinc-950 bg-zinc-100'
+        : 'text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100'
     }`;
 
   return (
-    <nav className="relative sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80">
+    <nav className="relative sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-zinc-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14">
 
           {/* ── Brand ─────────────────────────────────────────── */}
           <Link to="/" className="flex items-center gap-3 group" data-cursor="HOME">
-            <div className="w-8 h-8 rounded-lg bg-zinc-100 text-zinc-950 flex items-center justify-center font-mono font-bold text-sm tracking-tighter group-hover:bg-orange-500 group-hover:text-white transition-all duration-200 group-hover:scale-105">
+            <div className="w-8 h-8 rounded-lg bg-zinc-950 text-white flex items-center justify-center font-mono font-bold text-sm tracking-tighter group-hover:bg-zinc-800 transition-all duration-200 group-hover:scale-105">
               HM
             </div>
             <div className="flex items-center gap-2">
-              <span className="font-display font-bold text-base tracking-tight text-zinc-100">HackMate</span>
-              <span className="hidden sm:inline-block text-[11px] font-mono text-zinc-500 border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 rounded">v1.0</span>
+              <span className="font-display font-bold text-base tracking-tight text-zinc-950">HackMate</span>
+              <span className="hidden sm:inline-block text-[11px] font-mono text-zinc-500 border border-zinc-200 bg-white px-1.5 py-0.5 rounded">v1.0</span>
             </div>
           </Link>
 
@@ -112,27 +112,27 @@ const Navbar = () => {
                 {/* Notifications */}
                 <Link
                   to="/notifications"
-                  className="relative p-2 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-100 border border-zinc-800 transition-colors"
+                  className="relative p-2 rounded-md bg-white hover:bg-zinc-200 text-zinc-400 hover:text-zinc-950 border border-zinc-200 transition-colors"
                   title="Notifications"
                   data-cursor="ALERTS"
                 >
                   <Bell className="w-4 h-4" />
                   {unreadCount > 0 && (
-                    <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-orange-500" />
+                    <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-zinc-950" />
                   )}
                 </Link>
 
                 {/* Messages with unread indicator */}
                 <Link
                   to="/messages"
-                  className="relative p-2 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-100 border border-zinc-800 transition-colors"
+                  className="relative p-2 rounded-md bg-white hover:bg-zinc-200 text-zinc-400 hover:text-zinc-950 border border-zinc-200 transition-colors"
                   title="Messages"
                 >
                   <MessageSquare className="w-4 h-4" />
                   {unreadMessageCount > 0 && (
                     <>
-                      <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-orange-500 animate-ping" />
-                      <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-orange-500" />
+                      <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-zinc-950 animate-ping" />
+                      <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-zinc-950" />
                     </>
                   )}
                 </Link>
@@ -142,7 +142,7 @@ const Navbar = () => {
                   <button
                     type="button"
                     onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                    className="flex items-center gap-2 pl-2 pr-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-colors"
+                    className="flex items-center gap-2 pl-2 pr-2.5 py-1 rounded-md bg-white hover:bg-zinc-200 border border-zinc-200 transition-colors"
                     data-cursor="PROFILE"
                   >
                     {user.avatarUrl ? (
@@ -153,48 +153,48 @@ const Navbar = () => {
                         loading="lazy"
                       />
                     ) : (
-                      <div className="w-5 h-5 rounded bg-orange-500 text-white font-bold text-[10px] flex items-center justify-center">
+                      <div className="w-5 h-5 rounded bg-zinc-950 text-white font-bold text-[10px] flex items-center justify-center">
                         {getInitials(user.name)}
                       </div>
                     )}
-                    <span className="hidden lg:inline text-xs font-medium text-zinc-200 max-w-[100px] truncate">
+                    <span className="hidden lg:inline text-xs font-medium text-zinc-800 max-w-[100px] truncate">
                       {user.name}
                     </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-orange-500" title="Available" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-zinc-950" title="Available" />
                     <ChevronDown className={`w-3 h-3 text-zinc-500 transition-transform duration-150 ${userDropdownOpen ? 'rotate-180' : ''}`} />
                   </button>
 
                   {userDropdownOpen && (
-                    <div className="absolute right-0 mt-2 w-56 bg-zinc-900 rounded-lg shadow-2xl border border-zinc-800 py-1.5 z-50 animate-slide-down">
-                      <div className="px-4 py-2.5 border-b border-zinc-800">
-                        <p className="text-sm font-semibold text-zinc-100 truncate">{user.name}</p>
+                    <div className="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-2xl border border-zinc-200 py-1.5 z-50 animate-slide-down">
+                      <div className="px-4 py-2.5 border-b border-zinc-200">
+                        <p className="text-sm font-semibold text-zinc-950 truncate">{user.name}</p>
                         <p className="text-xs text-zinc-500 truncate">{user.email}</p>
-                        <span className="inline-block mt-1 px-1.5 py-0.5 text-[10px] font-mono rounded bg-zinc-800 text-zinc-400 capitalize">
+                        <span className="inline-block mt-1 px-1.5 py-0.5 text-[10px] font-mono rounded bg-zinc-100 text-zinc-400 capitalize">
                           {user.role}
                         </span>
                       </div>
-                      <Link to="/dashboard" className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100 transition-colors">
+                      <Link to="/dashboard" className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-200 hover:text-zinc-950 transition-colors">
                         <User className="w-3.5 h-3.5 text-zinc-500" /> Dashboard
                       </Link>
-                      <Link to={`/profile/${user._id}`} className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100 transition-colors">
+                      <Link to={`/profile/${user._id}`} className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-200 hover:text-zinc-950 transition-colors">
                         <User className="w-3.5 h-3.5 text-zinc-500" /> Public Profile
                       </Link>
-                      <Link to="/edit-profile" className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100 transition-colors">
+                      <Link to="/edit-profile" className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-200 hover:text-zinc-950 transition-colors">
                         <Settings className="w-3.5 h-3.5 text-zinc-500" /> Edit Profile
                       </Link>
-                      <Link to="/create-team" className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100 transition-colors">
+                      <Link to="/create-team" className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-200 hover:text-zinc-950 transition-colors">
                         <Shield className="w-3.5 h-3.5 text-zinc-500" /> Create Team
                       </Link>
                       {user.role === 'admin' && (
-                        <Link to="/admin" className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-orange-400 hover:bg-zinc-800 transition-colors border-t border-zinc-800 mt-1">
+                        <Link to="/admin" className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors border-t border-zinc-200 mt-1">
                           <Shield className="w-3.5 h-3.5" /> Admin Console
                         </Link>
                       )}
-                      <div className="border-t border-zinc-800 mt-1">
+                      <div className="border-t border-zinc-200 mt-1">
                         <button
                           type="button"
                           onClick={handleLogout}
-                          className="w-full flex items-center gap-2 px-4 py-2 text-sm text-rose-400 hover:bg-zinc-800 font-medium transition-colors"
+                          className="w-full flex items-center gap-2 px-4 py-2 text-sm text-zinc-900 hover:bg-zinc-200 font-medium transition-colors"
                         >
                           <LogOut className="w-3.5 h-3.5" /> Sign Out
                         </button>
@@ -205,7 +205,7 @@ const Navbar = () => {
               </>
             ) : (
               <>
-                <Link to="/login" className="px-3 py-1.5 text-xs font-semibold text-zinc-400 hover:text-zinc-100 transition-colors">
+                <Link to="/login" className="px-3 py-1.5 text-xs font-semibold text-zinc-400 hover:text-zinc-950 transition-colors">
                   Log In
                 </Link>
                 <Link
@@ -225,14 +225,14 @@ const Navbar = () => {
               <Link to="/notifications" className="relative p-2 text-zinc-400">
                 <Bell className="w-4 h-4" />
                 {unreadCount > 0 && (
-                  <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-orange-500" />
+                  <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-zinc-950" />
                 )}
               </Link>
             )}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 border border-zinc-800 transition-colors"
+              className="p-2 rounded-md text-zinc-400 hover:text-zinc-950 hover:bg-zinc-100 border border-zinc-200 transition-colors"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -243,7 +243,7 @@ const Navbar = () => {
 
       {/* ── Mobile Drawer ─────────────────────────────────────── */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-zinc-800 bg-surface-900 px-4 pt-3 pb-6 space-y-1 shadow-xl animate-slide-down">
+        <div className="md:hidden border-t border-zinc-200 bg-white px-4 pt-3 pb-6 space-y-1 shadow-xl animate-slide-down">
           <NavLink to="/hackathons"       className={mobileNavLinkClass}>Hackathons</NavLink>
           <NavLink to="/find-teammates"   className={mobileNavLinkClass}>Find Teammates</NavLink>
           <NavLink to="/recruitment"      className={mobileNavLinkClass}>Recruitment Board</NavLink>
@@ -259,19 +259,19 @@ const Navbar = () => {
               {user.role === 'admin' && (
                 <NavLink to="/admin" className={mobileNavLinkClass}>Admin Console</NavLink>
               )}
-              <div className="pt-3 border-t border-zinc-800">
+              <div className="pt-3 border-t border-zinc-200">
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="w-full text-left px-3 py-2 text-sm font-semibold text-rose-400 hover:bg-zinc-900 rounded-md"
+                  className="w-full text-left px-3 py-2 text-sm font-semibold text-zinc-900 hover:bg-zinc-100 rounded-md"
                 >
                   Sign Out
                 </button>
               </div>
             </>
           ) : (
-            <div className="pt-3 border-t border-zinc-800 flex flex-col gap-2">
-              <Link to="/login"    className="w-full text-center py-2.5 px-4 rounded-md text-sm font-semibold text-zinc-300 bg-zinc-800 hover:bg-zinc-700">Log In</Link>
+            <div className="pt-3 border-t border-zinc-200 flex flex-col gap-2">
+              <Link to="/login"    className="w-full text-center py-2.5 px-4 rounded-md text-sm font-semibold text-zinc-700 bg-zinc-100 hover:bg-zinc-200">Log In</Link>
               <Link to="/register" className="w-full text-center py-2.5 px-4 rounded-md text-sm font-semibold text-zinc-950 bg-zinc-100 hover:bg-white">Get Started</Link>
             </div>
           )}

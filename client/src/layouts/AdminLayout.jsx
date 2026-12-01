@@ -23,7 +23,7 @@ export const AdminLayout = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-dot-matrix">
-        <div className="w-10 h-10 rounded-lg border-2 border-zinc-800 border-t-orange-500 animate-spin mb-4" />
+        <div className="w-10 h-10 rounded-lg border-2 border-zinc-200 border-t-zinc-950 animate-spin mb-4" />
         <p className="text-sm font-mono text-zinc-500">Checking admin privileges...</p>
       </div>
     );
@@ -33,20 +33,20 @@ export const AdminLayout = () => {
   if (user.role !== 'admin') return <Navigate to="/dashboard" replace />;
 
   return (
-    <div className="min-h-screen flex flex-col bg-dot-matrix text-zinc-100 w-full max-w-[100vw] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-dot-matrix text-zinc-950 w-full max-w-[100vw] overflow-x-hidden">
       <CustomCursor />
       <BackgroundMotionCanvas />
       <Navbar />
 
       {/* Admin Subheader */}
-      <div className="relative z-10 bg-zinc-900 border-b border-zinc-800 py-2.5 px-4 sm:px-8">
+      <div className="relative z-10 bg-white border-b border-zinc-200 py-2.5 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-6 h-6 rounded bg-orange-500/15 border border-orange-800/60 flex items-center justify-center">
-              <Shield className="w-3.5 h-3.5 text-orange-400" />
+            <div className="w-6 h-6 rounded bg-zinc-100 border border-zinc-300 flex items-center justify-center">
+              <Shield className="w-3.5 h-3.5 text-zinc-950" />
             </div>
             <div>
-              <span className="text-[10px] font-mono text-orange-400 uppercase tracking-wider">Admin Console · Protected Route</span>
+              <span className="text-[10px] font-mono text-zinc-950 uppercase tracking-wider">Admin Console · Protected Route</span>
               <p className="text-[11px] text-zinc-500 font-mono">
                 Hackathon Moderation · Platform Analytics · Governance
               </p>
@@ -54,7 +54,7 @@ export const AdminLayout = () => {
           </div>
           <Link
             to="/dashboard"
-            className="text-xs font-mono text-zinc-400 hover:text-zinc-200 px-3 py-1.5 rounded-md border border-zinc-800 hover:border-zinc-700 bg-zinc-900 hover:bg-zinc-800 transition-colors"
+            className="text-xs font-mono text-zinc-400 hover:text-zinc-900 px-3 py-1.5 rounded-md border border-zinc-200 hover:border-zinc-400 bg-white hover:bg-zinc-200 transition-colors"
           >
             Participant View
           </Link>

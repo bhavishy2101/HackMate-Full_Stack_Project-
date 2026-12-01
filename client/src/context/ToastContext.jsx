@@ -20,7 +20,7 @@ export const ToastProvider = ({ children }) => {
         position="top-right"
         toastOptions={{
           className: 'text-sm font-medium',
-          success: { style: { background: '#F97316', color: '#fff' } },
+          success: { style: { background: '#09090B', color: '#fff' } },
           error:   { style: { background: '#ef4444', color: '#fff' } },
         }}
       />

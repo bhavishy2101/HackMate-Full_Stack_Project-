@@ -241,20 +241,20 @@ export const MessagesPage = () => {
   };
 
   return (
-    <div className="h-[calc(100vh-10rem)] min-h-[500px] bg-surface-900 rounded-lg border border-zinc-800/70 shadow-sm overflow-hidden flex flex-col md:flex-row">
+    <div className="h-[calc(100vh-10rem)] min-h-[500px] bg-white rounded-lg border border-zinc-200 shadow-sm overflow-hidden flex flex-col md:flex-row">
       {/* ── Left Pane: Conversation List ─────────────────────── */}
       <div
-        className={`w-full md:w-80 lg:w-96 border-r border-zinc-800/70 flex flex-col bg-zinc-950/50 ${
+        className={`w-full md:w-80 lg:w-96 border-r border-zinc-200 flex flex-col bg-zinc-50 ${
           showMobileChat ? 'hidden md:flex' : 'flex'
         }`}
       >
-        <div className="p-4 border-b border-zinc-800/70 bg-surface-900">
-          <h2 className="text-lg font-black text-zinc-100">Chats & Discussions</h2>
+        <div className="p-4 border-b border-zinc-200 bg-white">
+          <h2 className="text-lg font-black text-zinc-950">Chats & Discussions</h2>
           <p className="text-xs text-zinc-400 mt-0.5">Real-time team & 1-on-1 collaboration</p>
         </div>
 
         {/* Conversation List */}
-        <div className="flex-1 overflow-y-auto divide-y divide-zinc-800/60 p-2 space-y-1">
+        <div className="flex-1 overflow-y-auto divide-y divide-zinc-200 p-2 space-y-1">
           {loadingConvs ? (
             <p className="text-xs text-zinc-500 p-4">Loading conversations...</p>
           ) : conversations.length === 0 ? (
@@ -274,24 +274,24 @@ export const MessagesPage = () => {
                   onClick={() => selectConversation(conv)}
                   className={`w-full p-3 rounded-md flex items-center gap-3 text-left transition-all ${
                     isSelected
-                      ? 'bg-surface-900 shadow-sm border border-orange-500/20 font-semibold'
-                      : 'hover:bg-surface-900/80'
+                      ? 'bg-white shadow-sm border border-zinc-300 font-semibold'
+                      : 'hover:bg-zinc-100'
                   }`}
                 >
                   {/* Avatar / Presence Icon */}
                   <div className="relative flex-shrink-0">
                     {conv.isTeamChat ? (
-                      <div className="w-12 h-12 rounded-md bg-orange-500 text-white font-extrabold flex items-center justify-center shadow-sm">
+                      <div className="w-12 h-12 rounded-md bg-zinc-950 text-white font-extrabold flex items-center justify-center shadow-sm">
                         <Shield className="w-6 h-6" />
                       </div>
                     ) : partner?.avatarUrl ? (
                       <img
                         src={partner.avatarUrl}
                         alt={partner.name}
-                        className="w-12 h-12 rounded-md object-cover border border-zinc-800/70 shadow-sm"
+                        className="w-12 h-12 rounded-md object-cover border border-zinc-200 shadow-sm"
                       />
                     ) : (
-                      <div className="w-12 h-12 rounded-md bg-orange-500 text-white font-bold text-sm flex items-center justify-center shadow-sm">
+                      <div className="w-12 h-12 rounded-md bg-zinc-950 text-white font-bold text-sm flex items-center justify-center shadow-sm">
                         {getInitials(partner?.name || 'User')}
                       </div>
                     )}
@@ -299,7 +299,7 @@ export const MessagesPage = () => {
                     {!conv.isTeamChat && (
                       <span
                         className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-surface-900 ${
-                          online ? 'bg-orange-500' : 'bg-zinc-600'
+                          online ? 'bg-zinc-950' : 'bg-zinc-600'
                         }`}
                         title={online ? 'Online' : 'Offline'}
                       ></span>
@@ -309,7 +309,7 @@ export const MessagesPage = () => {
                   {/* Conv Details */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-sm text-zinc-100 truncate">
+                      <span className="font-bold text-sm text-zinc-950 truncate">
                         {conv.isTeamChat ? `Team: ${conv.teamId?.name}` : partner?.name || 'Chat'}
                       </span>
                       {conv.lastMessageAt && (
@@ -325,7 +325,7 @@ export const MessagesPage = () => {
 
                   {/* Unread Badge */}
                   {conv.unreadCount > 0 && (
-                    <span className="w-5 h-5 rounded-md bg-orange-500 text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0">
+                    <span className="w-5 h-5 rounded-md bg-zinc-950 text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0">
                       {conv.unreadCount}
                     </span>
                   )}
@@ -338,27 +338,27 @@ export const MessagesPage = () => {
 
       {/* ── Right Pane: Active Chat Window ───────────────────── */}
       <div
-        className={`flex-1 flex flex-col bg-surface-900 ${
+        className={`flex-1 flex flex-col bg-white ${
           showMobileChat ? 'flex' : 'hidden md:flex'
         }`}
       >
         {activeConv ? (
           <>
             {/* Chat Window Header */}
-            <div className="p-4 border-b border-zinc-800/70 flex items-center justify-between bg-surface-900 shadow-sm">
+            <div className="p-4 border-b border-zinc-200 flex items-center justify-between bg-white shadow-sm">
               <div className="flex items-center gap-3">
                 {/* Mobile Back Button */}
                 <button
                   type="button"
                   onClick={() => setShowMobileChat(false)}
-                  className="md:hidden p-1.5 rounded-md hover:bg-zinc-900 text-zinc-400 mr-1"
+                  className="md:hidden p-1.5 rounded-md hover:bg-zinc-100 text-zinc-400 mr-1"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </button>
 
                 <div className="relative">
                   {activeConv.isTeamChat ? (
-                    <div className="w-10 h-10 rounded-md bg-orange-500 text-white flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-md bg-zinc-950 text-white flex items-center justify-center">
                       <Shield className="w-5 h-5" />
                     </div>
                   ) : activePartner?.avatarUrl ? (
@@ -368,21 +368,21 @@ export const MessagesPage = () => {
                       className="w-10 h-10 rounded-md object-cover"
                     />
                   ) : (
-                    <div className="w-10 h-10 rounded-md bg-orange-500 text-white font-bold text-xs flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-md bg-zinc-950 text-white font-bold text-xs flex items-center justify-center">
                       {getInitials(activePartner?.name || 'User')}
                     </div>
                   )}
                   {!activeConv.isTeamChat && (
                     <span
                       className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-surface-900 ${
-                        isPartnerOnline ? 'bg-orange-500' : 'bg-zinc-600'
+                        isPartnerOnline ? 'bg-zinc-950' : 'bg-zinc-600'
                       }`}
                     ></span>
                   )}
                 </div>
 
                 <div>
-                  <h3 className="font-bold text-sm text-zinc-100 leading-tight">
+                  <h3 className="font-bold text-sm text-zinc-950 leading-tight">
                     {activeConv.isTeamChat
                       ? `Team: ${activeConv.teamId?.name}`
                       : activePartner?.name}
@@ -399,7 +399,7 @@ export const MessagesPage = () => {
             </div>
 
             {/* Messages Area */}
-            <div ref={messagesContainerRef} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-zinc-950/40">
+            <div ref={messagesContainerRef} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-zinc-50">
               {loadingMessages ? (
                 <p className="text-center text-xs text-zinc-500 py-8">Loading history...</p>
               ) : messages.length === 0 ? (
@@ -424,8 +424,8 @@ export const MessagesPage = () => {
                       <div
                         className={`max-w-xs sm:max-w-md px-4 py-2.5 rounded-md text-sm leading-relaxed ${
                           isMine
-                            ? 'bg-orange-500 text-white shadow-sm'
-                            : 'bg-surface-900 text-zinc-200 border border-zinc-800/70 shadow-sm'
+                            ? 'bg-zinc-950 text-white shadow-sm'
+                            : 'bg-white text-zinc-800 border border-zinc-200 shadow-sm'
                         }`}
                       >
                         {msg.content}
@@ -440,7 +440,7 @@ export const MessagesPage = () => {
 
               {/* Typing indicator */}
               {typingUsers.size > 0 && (
-                <div className="flex items-center gap-1.5 text-xs text-orange-400 italic">
+                <div className="flex items-center gap-1.5 text-xs text-zinc-950 italic">
                   <span className="">● ● ●</span>
                   <span>Someone is typing...</span>
                 </div>
@@ -450,19 +450,19 @@ export const MessagesPage = () => {
             {/* Chat Input Bar */}
             <form
               onSubmit={handleSendMessage}
-              className="p-3 sm:p-4 border-t border-zinc-800/70 bg-surface-900 flex items-center gap-2"
+              className="p-3 sm:p-4 border-t border-zinc-200 bg-white flex items-center gap-2"
             >
               <input
                 type="text"
                 value={newMessage}
                 onChange={handleInputChange}
                 placeholder="Type a message (Press Enter to send)..."
-                className="flex-1 rounded-md border border-zinc-800 bg-surface-950 text-zinc-100 placeholder-zinc-600 py-2.5 px-4 text-sm focus:border-zinc-600 outline-none"
+                className="flex-1 rounded-md border border-zinc-200 bg-zinc-50 text-zinc-950 placeholder-zinc-400 py-2.5 px-4 text-sm focus:border-zinc-600 outline-none"
               />
               <button
                 type="submit"
                 disabled={!newMessage.trim()}
-                className="px-5 py-2.5 bg-zinc-100 hover:bg-white disabled:bg-zinc-800 text-zinc-950 disabled:text-zinc-500 font-semibold text-xs rounded-md transition-colors flex items-center gap-1.5"
+                className="px-5 py-2.5 bg-zinc-100 hover:bg-white disabled:bg-zinc-100 text-zinc-950 disabled:text-zinc-500 font-semibold text-xs rounded-md transition-colors flex items-center gap-1.5"
               >
                 <span>Send</span>
                 <Send className="w-3.5 h-3.5" />
@@ -472,7 +472,7 @@ export const MessagesPage = () => {
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center text-center p-8 text-zinc-500">
             <MessageSquare className="w-12 h-12 text-zinc-600 mx-auto mb-2" />
-            <p className="text-sm font-semibold text-zinc-300">Select a conversation from the left to start chatting</p>
+            <p className="text-sm font-semibold text-zinc-700">Select a conversation from the left to start chatting</p>
           </div>
         )}
       </div>

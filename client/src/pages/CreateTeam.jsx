@@ -135,10 +135,10 @@ export const CreateTeam = () => {
     <div className="max-w-3xl mx-auto space-y-8">
       <div className="pro-card rounded-xl p-6 sm:p-10 space-y-6">
         <div>
-          <span className="text-xs font-mono font-semibold text-orange-400">
+          <span className="text-xs font-mono font-semibold text-zinc-950">
             Team Builder
           </span>
-          <h1 className="text-2xl sm:text-3xl font-display font-bold text-zinc-100 tracking-tight mt-1">
+          <h1 className="text-2xl sm:text-3xl font-display font-bold text-zinc-950 tracking-tight mt-1">
             Create a New Hackathon Team
           </h1>
           <p className="text-xs sm:text-sm text-zinc-400 mt-1">
@@ -160,7 +160,7 @@ export const CreateTeam = () => {
 
           <div>
             <label className="block text-xs font-semibold text-zinc-400 mb-1.5">
-              Target Hackathon <span className="text-rose-500">*</span>
+              Target Hackathon <span className="text-zinc-900">*</span>
             </label>
             {loadingHackathons ? (
               <p className="text-xs font-mono text-zinc-500">Loading approved events...</p>
@@ -169,11 +169,11 @@ export const CreateTeam = () => {
                 name="hackathonId"
                 value={formData.hackathonId}
                 onChange={handleChange}
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 text-zinc-100 py-2.5 px-3.5 text-sm font-mono focus:border-zinc-600 outline-none"
+                className="w-full rounded-md border border-zinc-200 bg-zinc-50 text-zinc-950 py-2.5 px-3.5 text-sm font-mono focus:border-zinc-600 outline-none"
                 required
               >
                 {hackathons.map((h) => (
-                  <option key={h._id} value={h._id} className="bg-zinc-900 text-zinc-100">
+                  <option key={h._id} value={h._id} className="bg-white text-zinc-950">
                     {h.title} ({h.mode}) - Ends registration {new Date(h.registrationDeadline).toLocaleDateString()}
                   </option>
                 ))}
@@ -221,9 +221,9 @@ export const CreateTeam = () => {
           />
 
           {/* ── Open Positions Slot Builder ───────────────────── */}
-          <div className="space-y-3 pt-4 border-t border-zinc-800/70">
+          <div className="space-y-3 pt-4 border-t border-zinc-200">
             <div>
-              <label className="block text-xs font-bold text-zinc-300 tracking-normal">
+              <label className="block text-xs font-bold text-zinc-700 tracking-normal">
                 Define Open Role Slots
               </label>
               <p className="text-xs text-zinc-400 mt-0.5">
@@ -238,19 +238,19 @@ export const CreateTeam = () => {
                 value={newRole}
                 onChange={(e) => setNewRole(e.target.value)}
                 placeholder="Role (e.g. UI/UX Designer, AI Specialist)"
-                className="flex-1 rounded-md border border-zinc-800 bg-zinc-950 text-zinc-100 placeholder-zinc-600 font-mono py-2 px-3 text-sm focus:border-zinc-600 outline-none"
+                className="flex-1 rounded-md border border-zinc-200 bg-zinc-50 text-zinc-950 placeholder-zinc-400 font-mono py-2 px-3 text-sm focus:border-zinc-600 outline-none"
               />
               <input
                 type="text"
                 value={newSkill}
                 onChange={(e) => setNewSkill(e.target.value)}
                 placeholder="Target skills (e.g. Figma, Mobile UI)"
-                className="flex-1 rounded-md border border-zinc-800 bg-zinc-950 text-zinc-100 placeholder-zinc-600 font-mono py-2 px-3 text-sm focus:border-zinc-600 outline-none"
+                className="flex-1 rounded-md border border-zinc-200 bg-zinc-50 text-zinc-950 placeholder-zinc-400 font-mono py-2 px-3 text-sm focus:border-zinc-600 outline-none"
               />
               <button
                 type="button"
                 onClick={handleAddPosition}
-                className="px-4 py-2 bg-orange-500/10 text-orange-400 hover:bg-orange-500/20 border border-orange-500/30 text-xs font-semibold rounded-md transition-colors whitespace-nowrap flex items-center gap-1"
+                className="px-4 py-2 bg-zinc-100 text-zinc-950 hover:bg-zinc-100 border border-zinc-300 text-xs font-semibold rounded-md transition-colors whitespace-nowrap flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Role Slot
@@ -262,10 +262,10 @@ export const CreateTeam = () => {
               {openPositions.map((pos, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between p-3 rounded-md bg-zinc-950 border border-zinc-800 text-xs"
+                  className="flex items-center justify-between p-3 rounded-md bg-zinc-50 border border-zinc-200 text-xs"
                 >
                   <div>
-                    <strong className="text-zinc-100 block font-semibold">{pos.role}</strong>
+                    <strong className="text-zinc-950 block font-semibold">{pos.role}</strong>
                     {pos.skillRequired && (
                       <span className="text-zinc-400 font-mono">Skills: {pos.skillRequired}</span>
                     )}
@@ -273,7 +273,7 @@ export const CreateTeam = () => {
                   <button
                     type="button"
                     onClick={() => handleRemovePosition(idx)}
-                    className="text-rose-400 hover:text-rose-300 p-1"
+                    className="text-zinc-900 hover:text-zinc-900 p-1"
                     title="Remove position"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -286,7 +286,7 @@ export const CreateTeam = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3 px-6 bg-zinc-100 hover:bg-white disabled:bg-zinc-800 text-zinc-950 disabled:text-zinc-500 font-semibold text-sm rounded-md transition-all flex items-center justify-center gap-2"
+            className="w-full py-3 px-6 bg-zinc-100 hover:bg-white disabled:bg-zinc-100 text-zinc-950 disabled:text-zinc-500 font-semibold text-sm rounded-md transition-all flex items-center justify-center gap-2"
           >
             {isSubmitting ? (
               <>

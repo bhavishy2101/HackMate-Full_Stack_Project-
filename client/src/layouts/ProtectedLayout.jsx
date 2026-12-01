@@ -23,7 +23,7 @@ export const ProtectedLayout = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-dot-matrix">
-        <div className="w-10 h-10 rounded-lg border-2 border-zinc-800 border-t-orange-500 animate-spin mb-4" />
+        <div className="w-10 h-10 rounded-lg border-2 border-zinc-200 border-t-zinc-950 animate-spin mb-4" />
         <p className="text-sm font-mono text-zinc-500">Verifying session...</p>
       </div>
     );
@@ -34,7 +34,7 @@ export const ProtectedLayout = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-dot-matrix text-zinc-100 w-full max-w-[100vw] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-dot-matrix text-zinc-950 w-full max-w-[100vw] overflow-x-hidden">
       <CustomCursor />
       <BackgroundMotionCanvas />
       <Navbar />

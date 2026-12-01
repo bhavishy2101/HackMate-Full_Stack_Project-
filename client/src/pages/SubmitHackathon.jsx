@@ -303,13 +303,13 @@ export const SubmitHackathon = () => {
       {/* ── Submission / Edit Form Card ──────────────────────── */}
       <div className="pro-card rounded-xl p-6 sm:p-10 space-y-6">
         {editingId ? (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-md bg-orange-500/10 border border-orange-500/20">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-md bg-zinc-100 border border-zinc-300">
             <div>
-              <span className="text-xs font-mono font-semibold text-orange-400 flex items-center gap-1.5">
+              <span className="text-xs font-mono font-semibold text-zinc-950 flex items-center gap-1.5">
                 <Edit2 className="w-3.5 h-3.5" />
                 <span>Editing Hackathon</span>
               </span>
-              <h1 className="text-xl sm:text-2xl font-display font-bold text-zinc-100 tracking-tight mt-0.5">
+              <h1 className="text-xl sm:text-2xl font-display font-bold text-zinc-950 tracking-tight mt-0.5">
                 Update "{formData.title || 'Selected Hackathon'}"
               </h1>
               <p className="text-xs text-zinc-400 mt-0.5">
@@ -319,17 +319,17 @@ export const SubmitHackathon = () => {
             <button
               type="button"
               onClick={handleCancelEdit}
-              className="px-4 py-2 rounded-md border border-zinc-700 text-xs font-semibold text-zinc-300 bg-zinc-900 hover:bg-zinc-800 cursor-pointer self-start sm:self-auto"
+              className="px-4 py-2 rounded-md border border-zinc-300 text-xs font-semibold text-zinc-700 bg-white hover:bg-zinc-200 cursor-pointer self-start sm:self-auto"
             >
               Cancel Edit
             </button>
           </div>
         ) : (
           <div>
-            <span className="text-xs font-mono font-semibold text-orange-400">
+            <span className="text-xs font-mono font-semibold text-zinc-950">
               Event Directory Contribution
             </span>
-            <h1 className="text-2xl sm:text-3xl font-display font-bold text-zinc-100 tracking-tight mt-1">
+            <h1 className="text-2xl sm:text-3xl font-display font-bold text-zinc-950 tracking-tight mt-1">
               Submit a Hackathon Listing
             </h1>
             <p className="text-xs sm:text-sm text-zinc-400 mt-1">
@@ -340,18 +340,18 @@ export const SubmitHackathon = () => {
 
         {/* Top Error Alert */}
         {formError && (
-          <div className="p-4 rounded-md bg-rose-500/10 border border-rose-800/60 text-rose-300 text-sm font-medium flex items-center justify-between gap-3 transition-all">
+          <div className="p-4 rounded-md bg-zinc-100 border border-zinc-300 text-zinc-900 text-sm font-medium flex items-center justify-between gap-3 transition-all">
             <div className="flex items-center gap-2.5">
-              <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
+              <AlertCircle className="w-5 h-5 text-zinc-900 shrink-0" />
               <div>
-                <p className="font-bold text-rose-300 text-xs">Please Review the Form</p>
-                <p className="text-xs text-rose-400/90 mt-0.5">{formError}</p>
+                <p className="font-bold text-zinc-900 text-xs">Please Review the Form</p>
+                <p className="text-xs text-zinc-900/90 mt-0.5">{formError}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setFormError('')}
-              className="text-rose-400 hover:text-rose-200 p-1 rounded-md"
+              className="text-zinc-900 hover:text-zinc-900 p-1 rounded-md"
               title="Dismiss"
             >
               <X className="w-4 h-4" />
@@ -415,7 +415,7 @@ export const SubmitHackathon = () => {
 
           {/* Location fields if Offline or Hybrid */}
           {formData.mode !== 'Online' && (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-md bg-zinc-950 border border-zinc-800/70">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-md bg-zinc-50 border border-zinc-200">
               <ValidatedInput
                 label="City"
                 name="city"
@@ -543,12 +543,12 @@ export const SubmitHackathon = () => {
 
           {/* Bottom inline error alert right next to the submit button */}
           {formError && (
-            <div className="p-4 rounded-md bg-rose-500/10 border border-rose-800/60 text-rose-300 text-sm font-medium flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-4 rounded-md bg-zinc-100 border border-zinc-300 text-zinc-900 text-sm font-medium flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
+                <AlertCircle className="w-5 h-5 text-zinc-900 shrink-0" />
                 <div>
-                  <p className="font-bold text-rose-300 text-xs">Cannot Submit Yet</p>
-                  <p className="text-xs text-rose-400/90 mt-0.5">{formError}</p>
+                  <p className="font-bold text-zinc-900 text-xs">Cannot Submit Yet</p>
+                  <p className="text-xs text-zinc-900/90 mt-0.5">{formError}</p>
                 </div>
               </div>
               <button
@@ -563,7 +563,7 @@ export const SubmitHackathon = () => {
                     }
                   }
                 }}
-                className="text-xs font-semibold text-orange-400 hover:text-orange-300 bg-zinc-900 border border-orange-500/30 px-3 py-1.5 rounded-md shrink-0 self-start sm:self-auto cursor-pointer"
+                className="text-xs font-semibold text-zinc-950 hover:text-zinc-700 bg-white border border-zinc-300 px-3 py-1.5 rounded-md shrink-0 self-start sm:self-auto cursor-pointer"
               >
                 Jump to first missing field
               </button>
@@ -574,7 +574,7 @@ export const SubmitHackathon = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 py-3 px-6 bg-zinc-100 hover:bg-white disabled:bg-zinc-800 text-zinc-950 disabled:text-zinc-500 font-semibold text-sm rounded-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 py-3 px-6 bg-zinc-100 hover:bg-white disabled:bg-zinc-100 text-zinc-950 disabled:text-zinc-500 font-semibold text-sm rounded-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               {isSubmitting ? (
                 <>
@@ -589,7 +589,7 @@ export const SubmitHackathon = () => {
               <button
                 type="button"
                 onClick={handleCancelEdit}
-                className="py-3 px-6 border border-zinc-700 text-zinc-300 hover:bg-zinc-800 font-semibold text-sm rounded-md transition-all cursor-pointer"
+                className="py-3 px-6 border border-zinc-300 text-zinc-700 hover:bg-zinc-200 font-semibold text-sm rounded-md transition-all cursor-pointer"
               >
                 Cancel
               </button>
@@ -601,13 +601,13 @@ export const SubmitHackathon = () => {
       {/* ── My Submissions History Table ─────────────────────── */}
       <div className="pro-card rounded-xl p-6 sm:p-8 space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-display font-bold text-zinc-100 flex items-center gap-2">
-            <FileText className="w-5 h-5 text-orange-400" />
+          <h2 className="text-xl font-display font-bold text-zinc-950 flex items-center gap-2">
+            <FileText className="w-5 h-5 text-zinc-950" />
             <span>My Hackathon Submissions ({mySubmissions.length})</span>
           </h2>
           <Link
             to="/hackathons"
-            className="text-xs font-mono font-semibold text-orange-400 hover:text-orange-300 underline flex items-center gap-1"
+            className="text-xs font-mono font-semibold text-zinc-950 hover:text-zinc-700 underline flex items-center gap-1"
           >
             <span>Explore All Events</span>
           </Link>
@@ -622,7 +622,7 @@ export const SubmitHackathon = () => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-zinc-950 text-zinc-400 font-mono font-semibold border-b border-zinc-800">
+              <thead className="bg-zinc-50 text-zinc-400 font-mono font-semibold border-b border-zinc-200">
                 <tr>
                   <th className="py-3 px-4">Title</th>
                   <th className="py-3 px-4">Mode</th>
@@ -631,18 +631,18 @@ export const SubmitHackathon = () => {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/80 text-zinc-300">
+              <tbody className="divide-y divide-zinc-200 text-zinc-700">
                 {mySubmissions.map((sub) => {
                   const isApproved = (sub.approvalStatus || '').toLowerCase() === 'approved';
                   return (
                     <tr
                       key={sub._id}
-                      className={`hover:bg-zinc-900/60 transition-colors ${
-                        editingId === sub._id ? 'bg-orange-500/10' : ''
+                      className={`hover:bg-zinc-100 transition-colors ${
+                        editingId === sub._id ? 'bg-zinc-100' : ''
                       }`}
                     >
                       <td className="py-3 px-4">
-                        <div className="font-semibold text-zinc-100 line-clamp-1">{sub.title}</div>
+                        <div className="font-semibold text-zinc-950 line-clamp-1">{sub.title}</div>
                         {sub.organizer && (
                           <div className="text-[11px] font-mono text-zinc-500 line-clamp-1">{sub.organizer}</div>
                         )}
@@ -661,12 +661,12 @@ export const SubmitHackathon = () => {
                           {isApproved ? (
                             <Link
                               to="/hackathons"
-                              className="text-[10px] font-mono text-orange-400 hover:text-orange-300 font-semibold flex items-center gap-0.5"
+                              className="text-[10px] font-mono text-zinc-950 hover:text-zinc-700 font-semibold flex items-center gap-0.5"
                             >
                               <span>Live in Explore</span>
                             </Link>
                           ) : (
-                            <span className="text-[10px] font-mono text-amber-400 font-medium">
+                            <span className="text-[10px] font-mono text-zinc-800 font-medium">
                               Visible to you in Explore
                             </span>
                           )}
@@ -677,7 +677,7 @@ export const SubmitHackathon = () => {
                           <button
                             type="button"
                             onClick={() => handleStartEdit(sub)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold text-orange-400 bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30 transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold text-zinc-950 bg-zinc-100 hover:bg-zinc-100 border border-zinc-300 transition-colors cursor-pointer"
                             title="Edit hackathon details"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -685,7 +685,7 @@ export const SubmitHackathon = () => {
                           </button>
                           <Link
                             to={`/hackathons/${sub._id}`}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold text-zinc-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold text-zinc-700 bg-white hover:bg-zinc-200 border border-zinc-200 transition-colors cursor-pointer"
                             title="View public event page"
                           >
                             <Eye className="w-3.5 h-3.5" />
@@ -696,8 +696,8 @@ export const SubmitHackathon = () => {
                             onClick={() => handleToggleApproval(sub._id)}
                             className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-mono font-semibold transition-colors cursor-pointer ${
                               isApproved
-                                ? 'text-amber-400 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30'
-                                : 'text-orange-400 bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30'
+                                ? 'text-zinc-800 bg-zinc-100 hover:bg-zinc-100 border border-zinc-300'
+                                : 'text-zinc-950 bg-zinc-100 hover:bg-zinc-100 border border-zinc-300'
                             }`}
                             title="Toggle approval status"
                           >
@@ -706,7 +706,7 @@ export const SubmitHackathon = () => {
                           <button
                             type="button"
                             onClick={() => handleDelete(sub._id, sub.title)}
-                            className="inline-flex items-center p-1.5 rounded-md text-xs font-semibold text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 transition-colors cursor-pointer"
+                            className="inline-flex items-center p-1.5 rounded-md text-xs font-semibold text-zinc-900 bg-zinc-100 hover:bg-zinc-100 border border-zinc-300 transition-colors cursor-pointer"
                             title="Delete hackathon"
                           >
                             <Trash2 className="w-3.5 h-3.5" />

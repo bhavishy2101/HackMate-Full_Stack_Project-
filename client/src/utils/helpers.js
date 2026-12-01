@@ -60,10 +60,10 @@ export const getInitials = (name = '') => {
  */
 export const getSkillLevelColor = (level) => {
   switch (level) {
-    case 'Advanced':     return 'bg-orange-500/10 text-orange-400 border border-orange-500/30';
-    case 'Intermediate': return 'bg-orange-500/10 text-orange-400 border border-orange-500/30';
-    case 'Beginner':     return 'bg-zinc-800 text-zinc-300 border border-zinc-700';
-    default:             return 'bg-zinc-800 text-zinc-300 border border-zinc-700';
+    case 'Advanced':     return 'bg-zinc-100 text-zinc-950 border border-zinc-300';
+    case 'Intermediate': return 'bg-zinc-100 text-zinc-950 border border-zinc-300';
+    case 'Beginner':     return 'bg-zinc-100 text-zinc-700 border border-zinc-300';
+    default:             return 'bg-zinc-100 text-zinc-700 border border-zinc-300';
   }
 };
 
@@ -71,34 +71,34 @@ export const getSkillLevelColor = (level) => {
  * getStatusColor - Returns Tailwind badge color for team/application status
  */
 export const getStatusColor = (status = '') => {
-  if (!status) return 'bg-zinc-800 text-zinc-300 border border-zinc-700';
+  if (!status) return 'bg-zinc-100 text-zinc-700 border border-zinc-300';
   const normalized = status.charAt(0).toUpperCase() + status.slice(1).toLowerCase();
   const colors = {
-    Recruiting:   'bg-orange-500/10 text-orange-400 border border-orange-500/30',
-    Full:         'bg-amber-500/10 text-amber-400 border border-amber-500/30',
-    Closed:       'bg-zinc-800 text-zinc-400 border border-zinc-700',
-    Pending:      'bg-amber-500/10 text-amber-400 border border-amber-500/30',
-    Accepted:     'bg-orange-500/10 text-orange-400 border border-orange-500/30',
-    Rejected:     'bg-rose-500/10 text-rose-400 border border-rose-500/30',
-    Declined:     'bg-rose-500/10 text-rose-400 border border-rose-500/30',
-    Approved:     'bg-orange-500/10 text-orange-400 border border-orange-500/30',
-    Upcoming:     'bg-orange-500/10 text-orange-400 border border-orange-500/30',
-    Ongoing:      'bg-orange-500/10 text-orange-400 border border-orange-500/30',
-    Completed:    'bg-zinc-800 text-zinc-400 border border-zinc-700',
-    Available:    'bg-orange-500/10 text-orange-400 border border-orange-500/30',
-    Busy:         'bg-amber-500/10 text-amber-400 border border-amber-500/30',
-    'In a team':  'bg-orange-500/10 text-orange-400 border border-orange-500/30',
+    Recruiting:   'bg-zinc-100 text-zinc-950 border border-zinc-300',
+    Full:         'bg-zinc-100 text-zinc-800 border border-zinc-300',
+    Closed:       'bg-zinc-100 text-zinc-400 border border-zinc-300',
+    Pending:      'bg-zinc-100 text-zinc-800 border border-zinc-300',
+    Accepted:     'bg-zinc-100 text-zinc-950 border border-zinc-300',
+    Rejected:     'bg-zinc-100 text-zinc-900 border border-zinc-300',
+    Declined:     'bg-zinc-100 text-zinc-900 border border-zinc-300',
+    Approved:     'bg-zinc-100 text-zinc-950 border border-zinc-300',
+    Upcoming:     'bg-zinc-100 text-zinc-950 border border-zinc-300',
+    Ongoing:      'bg-zinc-100 text-zinc-950 border border-zinc-300',
+    Completed:    'bg-zinc-100 text-zinc-400 border border-zinc-300',
+    Available:    'bg-zinc-100 text-zinc-950 border border-zinc-300',
+    Busy:         'bg-zinc-100 text-zinc-800 border border-zinc-300',
+    'In a team':  'bg-zinc-100 text-zinc-950 border border-zinc-300',
   };
-  return colors[normalized] || colors[status] || 'bg-zinc-800 text-zinc-300 border border-zinc-700';
+  return colors[normalized] || colors[status] || 'bg-zinc-100 text-zinc-700 border border-zinc-300';
 };
 
 /**
  * getMatchScoreColor - Returns color class based on match percentage
  */
 export const getMatchScoreColor = (score) => {
-  if (score >= 80) return 'text-orange-400';
-  if (score >= 60) return 'text-orange-400';
-  if (score >= 40) return 'text-amber-400';
+  if (score >= 80) return 'text-zinc-950';
+  if (score >= 60) return 'text-zinc-950';
+  if (score >= 40) return 'text-zinc-800';
   return 'text-zinc-500';
 };
 

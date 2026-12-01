@@ -63,7 +63,7 @@ export const FileUploadDropzone = ({
       </label>
 
       {localPreview ? (
-        <div className={`relative rounded-md overflow-hidden border border-zinc-800 bg-zinc-950 ${aspectRatio} max-h-56 w-full group`}>
+        <div className={`relative rounded-md overflow-hidden border border-zinc-200 bg-zinc-50 ${aspectRatio} max-h-56 w-full group`}>
           <img
             src={localPreview}
             alt="Upload preview"
@@ -84,7 +84,7 @@ export const FileUploadDropzone = ({
                 onFileRemove();
                 if (fileInputRef.current) fileInputRef.current.value = '';
               }}
-              className="inline-flex items-center gap-1 px-3 py-1.5 bg-rose-600 text-white rounded-md text-xs font-semibold hover:bg-rose-500 transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 bg-zinc-900 text-white rounded-md text-xs font-semibold hover:bg-zinc-800 transition-colors"
             >
               <X className="w-3.5 h-3.5" />
               Remove
@@ -100,14 +100,14 @@ export const FileUploadDropzone = ({
           onClick={() => fileInputRef.current?.click()}
           className={`border-2 border-dashed rounded-md p-6 text-center cursor-pointer transition-all ${
             dragActive
-              ? 'border-orange-500 bg-orange-500/10 scale-[0.99]'
-              : 'border-zinc-800 hover:border-zinc-600 bg-zinc-950/60 hover:bg-zinc-900'
+              ? 'border-zinc-300 bg-zinc-100 scale-[0.99]'
+              : 'border-zinc-200 hover:border-zinc-400 bg-zinc-50 hover:bg-zinc-100'
           }`}
         >
-          <div className="w-10 h-10 bg-zinc-800 text-orange-400 rounded-md flex items-center justify-center mx-auto mb-2 border border-zinc-700">
+          <div className="w-10 h-10 bg-zinc-100 text-zinc-950 rounded-md flex items-center justify-center mx-auto mb-2 border border-zinc-300">
             <Upload className="w-5 h-5" />
           </div>
-          <p className="text-xs font-semibold text-zinc-300">
+          <p className="text-xs font-semibold text-zinc-700">
             Click to upload or drag and drop
           </p>
           <p className="text-[11px] font-mono text-zinc-500 mt-1">{helper}</p>
@@ -124,7 +124,7 @@ export const FileUploadDropzone = ({
         className="hidden"
       />
 
-      {error && <p className="text-xs text-rose-400 font-medium">{error}</p>}
+      {error && <p className="text-xs text-zinc-900 font-medium">{error}</p>}
     </div>
   );
 };

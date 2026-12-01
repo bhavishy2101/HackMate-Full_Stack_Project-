@@ -22,15 +22,15 @@ export const ValidatedInput = ({
 }) => {
   const baseInputStyles = `w-full rounded-md border transition-all text-sm outline-none font-mono ${
     error
-      ? 'border-rose-700 focus:border-rose-500 bg-rose-500/5 text-zinc-100 placeholder-zinc-600'
-      : 'border-zinc-800 focus:border-zinc-600 bg-zinc-950 text-zinc-100 placeholder-zinc-600'
+      ? 'border-zinc-300 focus:border-zinc-950 bg-zinc-100 text-zinc-950 placeholder-zinc-400'
+      : 'border-zinc-200 focus:border-zinc-600 bg-zinc-50 text-zinc-950 placeholder-zinc-400'
   } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`;
 
   return (
     <div className={`space-y-1.5 ${className}`}>
       {label && (
         <label htmlFor={name} className="block text-xs font-semibold text-zinc-400">
-          {label} {required && <span className="text-rose-500">*</span>}
+          {label} {required && <span className="text-zinc-900">*</span>}
         </label>
       )}
 
@@ -61,10 +61,10 @@ export const ValidatedInput = ({
             onChange={onChange}
             onBlur={onBlur}
             disabled={disabled}
-            className={`${baseInputStyles} py-2.5 px-3.5 ${icon ? 'pl-10' : ''} bg-zinc-950`}
+            className={`${baseInputStyles} py-2.5 px-3.5 ${icon ? 'pl-10' : ''} bg-zinc-50`}
           >
             {options.map((opt) => (
-              <option key={opt.value ?? opt} value={opt.value ?? opt} className="bg-zinc-900 text-zinc-100">
+              <option key={opt.value ?? opt} value={opt.value ?? opt} className="bg-white text-zinc-950">
                 {opt.label ?? opt}
               </option>
             ))}
@@ -85,7 +85,7 @@ export const ValidatedInput = ({
       </div>
 
       {error ? (
-        <p className="text-xs text-rose-400 font-medium flex items-center gap-1">
+        <p className="text-xs text-zinc-900 font-medium flex items-center gap-1">
           <svg className="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
             <path
               fillRule="evenodd"

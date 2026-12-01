@@ -139,10 +139,10 @@ export const EditProfile = () => {
     <div className="max-w-3xl mx-auto space-y-8">
       <div className="pro-card rounded-xl p-6 sm:p-10 space-y-6">
         <div>
-          <span className="text-xs font-mono font-semibold text-orange-400">
+          <span className="text-xs font-mono font-semibold text-zinc-950">
             Account &amp; Teammate Card
           </span>
-          <h1 className="text-2xl sm:text-3xl font-display font-bold text-zinc-100 tracking-tight mt-1">
+          <h1 className="text-2xl sm:text-3xl font-display font-bold text-zinc-950 tracking-tight mt-1">
             Edit Profile &amp; Technical Skills
           </h1>
           <p className="text-xs sm:text-sm text-zinc-400 mt-1">
@@ -243,16 +243,16 @@ export const EditProfile = () => {
           </div>
 
           {/* Looking for Team checkbox */}
-          <div className="flex items-center gap-2 p-3 bg-zinc-950 rounded-md">
+          <div className="flex items-center gap-2 p-3 bg-zinc-50 rounded-md">
             <input
               id="lookingForTeam"
               name="lookingForTeam"
               type="checkbox"
               checked={formData.lookingForTeam}
               onChange={handleChange}
-              className="w-4 h-4 accent-orange-500 rounded border-zinc-700"
+              className="w-4 h-4 accent-orange-500 rounded border-zinc-300"
             />
-            <label htmlFor="lookingForTeam" className="text-xs font-semibold text-zinc-300 cursor-pointer">
+            <label htmlFor="lookingForTeam" className="text-xs font-semibold text-zinc-700 cursor-pointer">
               Actively looking for a hackathon team (Enables Smart Match recommendations)
             </label>
           </div>
@@ -262,7 +262,7 @@ export const EditProfile = () => {
 
           {/* Preferred Roles Checkboxes */}
           <div className="space-y-2">
-            <label className="block text-xs font-bold text-zinc-300 tracking-normal">
+            <label className="block text-xs font-bold text-zinc-700 tracking-normal">
               Preferred Team Roles (Select all that apply)
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -275,12 +275,12 @@ export const EditProfile = () => {
                     onClick={() => toggleRole(role)}
                     className={`py-2 px-3 rounded-md text-xs font-semibold border transition-all text-left flex items-center justify-between ${
                       isSelected
-                        ? 'bg-orange-500/10 border-orange-500/40 text-orange-400 shadow-sm'
-                        : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700'
+                        ? 'bg-zinc-100 border-zinc-300 text-zinc-950 shadow-sm'
+                        : 'bg-white border-zinc-200 text-zinc-400 hover:border-zinc-400'
                     }`}
                   >
                     <span>{role}</span>
-                    {isSelected && <Check className="w-3.5 h-3.5 text-orange-400" />}
+                    {isSelected && <Check className="w-3.5 h-3.5 text-zinc-950" />}
                   </button>
                 );
               })}
@@ -288,8 +288,8 @@ export const EditProfile = () => {
           </div>
 
           {/* Social Links */}
-          <div className="space-y-4 pt-4 border-t border-zinc-800/70">
-            <h3 className="text-xs font-bold text-zinc-300 tracking-normal">
+          <div className="space-y-4 pt-4 border-t border-zinc-200">
+            <h3 className="text-xs font-bold text-zinc-700 tracking-normal">
               Portfolio & Social Links
             </h3>
             <ValidatedInput
@@ -322,7 +322,7 @@ export const EditProfile = () => {
           <button
             type="submit"
             disabled={isSaving}
-            className="w-full py-3 px-6 bg-zinc-100 hover:bg-white disabled:bg-zinc-800 text-zinc-950 disabled:text-zinc-500 font-semibold text-sm rounded-md transition-all flex items-center justify-center gap-2 mt-8"
+            className="w-full py-3 px-6 bg-zinc-100 hover:bg-white disabled:bg-zinc-100 text-zinc-950 disabled:text-zinc-500 font-semibold text-sm rounded-md transition-all flex items-center justify-center gap-2 mt-8"
           >
             {isSaving ? (
               <>
@@ -336,18 +336,18 @@ export const EditProfile = () => {
         </form>
 
         {/* ── Danger Zone ────────────────────────────────────── */}
-        <div className="pt-8 mt-8 border-t border-zinc-800">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-md bg-rose-500/10 border border-rose-800/50">
+        <div className="pt-8 mt-8 border-t border-zinc-200">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-md bg-zinc-100 border border-zinc-300">
             <div>
-              <h4 className="font-bold text-sm text-rose-300">Delete Account</h4>
-              <p className="text-xs text-rose-400/80 mt-0.5">
+              <h4 className="font-bold text-sm text-zinc-900">Delete Account</h4>
+              <p className="text-xs text-zinc-900/80 mt-0.5">
                 Permanently delete your profile and remove yourself from team rosters.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setDeleteModalOpen(true)}
-              className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs rounded-md transition-colors whitespace-nowrap self-start sm:self-auto"
+              className="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-xs rounded-md transition-colors whitespace-nowrap self-start sm:self-auto"
             >
               Delete Account
             </button>
@@ -359,10 +359,10 @@ export const EditProfile = () => {
       {deleteModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
           <div className="pro-card rounded-xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
-            <div className="w-12 h-12 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-lg bg-zinc-100 border border-zinc-300 text-zinc-900 flex items-center justify-center mx-auto">
               <AlertTriangle className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-display font-bold text-zinc-100">Confirm Deletion</h3>
+            <h3 className="text-lg font-display font-bold text-zinc-950">Confirm Deletion</h3>
             <p className="text-xs text-zinc-400">
               Are you sure you want to delete your HackMate account? This action cannot be undone.
             </p>
@@ -370,14 +370,14 @@ export const EditProfile = () => {
               <button
                 type="button"
                 onClick={() => setDeleteModalOpen(false)}
-                className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-semibold text-xs rounded-md border border-zinc-700"
+                className="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-semibold text-xs rounded-md border border-zinc-300"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleDeleteAccount}
-                className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs rounded-md"
+                className="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-xs rounded-md"
               >
                 Yes, Delete
               </button>

@@ -42,46 +42,47 @@ export const SkillsDemandChart = ({ inDemand = [], available = [] }) => {
     <div className="w-full h-80">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={chartData} margin={{ top: 20, right: 30, left: 0, bottom: 25 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#27272A" />
+          <CartesianGrid strokeDasharray="3 3" stroke="#E4E4E7" />
           <XAxis
             dataKey="skill"
-            tick={{ fontSize: 11, fill: '#A1A1AA', fontFamily: 'JetBrains Mono, monospace' }}
+            tick={{ fontSize: 11, fill: '#52525B', fontFamily: 'JetBrains Mono, monospace' }}
             interval={0}
             angle={-25}
             textAnchor="end"
-            axisLine={{ stroke: '#27272A' }}
-            tickLine={{ stroke: '#27272A' }}
+            axisLine={{ stroke: '#E4E4E7' }}
+            tickLine={{ stroke: '#E4E4E7' }}
           />
           <YAxis
-            tick={{ fontSize: 11, fill: '#A1A1AA', fontFamily: 'JetBrains Mono, monospace' }}
+            tick={{ fontSize: 11, fill: '#52525B', fontFamily: 'JetBrains Mono, monospace' }}
             allowDecimals={false}
-            axisLine={{ stroke: '#27272A' }}
-            tickLine={{ stroke: '#27272A' }}
+            axisLine={{ stroke: '#E4E4E7' }}
+            tickLine={{ stroke: '#E4E4E7' }}
           />
           <Tooltip
-            cursor={{ fill: 'rgba(255,255,255,0.03)' }}
+            cursor={{ fill: 'rgba(9, 9, 11, 0.04)' }}
             contentStyle={{
-              backgroundColor: '#111114',
+              backgroundColor: '#FFFFFF',
               borderRadius: '8px',
-              border: '1px solid #27272A',
-              color: '#F4F4F5',
+              border: '1px solid #E4E4E7',
+              color: '#09090B',
+              boxShadow: '0 8px 20px -6px rgba(9,9,11,0.12)',
               fontSize: '12px',
               fontFamily: 'JetBrains Mono, monospace',
             }}
           />
           <Legend
-            wrapperStyle={{ paddingTop: '20px', fontSize: '12px', color: '#D4D4D8' }}
+            wrapperStyle={{ paddingTop: '20px', fontSize: '12px', color: '#3F3F46' }}
           />
           <Bar
             name="Teams Requiring Skill"
             dataKey="inDemand"
-            fill="#F97316"
+            fill="#09090B"
             radius={[4, 4, 0, 0]}
           />
           <Bar
             name="Developers with Skill"
             dataKey="available"
-            fill="#E4E4E7"
+            fill="#A1A1AA"
             radius={[4, 4, 0, 0]}
           />
         </BarChart>
