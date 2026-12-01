@@ -42,7 +42,7 @@ export const RegisterPage = () => {
   const [generalError, setGeneralError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const from = location.state?.from?.pathname || location.state?.from || '/dashboard';
+  const from = location.state?.from?.pathname || location.state?.from || '/';
   const isRedirected = Boolean(location.state?.from);
 
   const handleChange = (e) => {

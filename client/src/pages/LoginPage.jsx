@@ -37,7 +37,7 @@ export const LoginPage = () => {
   const [isRateLimited, setIsRateLimited] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const from = location.state?.from?.pathname || location.state?.from || '/dashboard';
+  const from = location.state?.from?.pathname || location.state?.from || '/';
   const isRedirected = Boolean(location.state?.from);
 
   const handleQuickDemo = (demoEmail, demoPassword) => {
