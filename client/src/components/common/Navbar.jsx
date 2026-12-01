@@ -89,9 +89,14 @@ const Navbar = () => {
               Recruitment Board
             </NavLink>
             {user && (
-              <NavLink to="/submit-hackathon" className={navLinkClass} data-cursor="NEW">
-                Submit Event
-              </NavLink>
+              <>
+                <NavLink to="/dashboard" className={navLinkClass} data-cursor="DASHBOARD">
+                  Dashboard
+                </NavLink>
+                <NavLink to="/submit-hackathon" className={navLinkClass} data-cursor="NEW">
+                  Submit Event
+                </NavLink>
+              </>
             )}
             {user?.role === 'admin' && (
               <NavLink to="/admin" className={navLinkClass} data-cursor="ADMIN">
@@ -227,7 +232,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-md text-zinc-400 hover:text-zinc-950 hover:bg-zinc-100 border border-zinc-200 transition-colors"
+              className="p-2 rounded-md text-white hover:bg-white/10 border border-white/25 transition-colors"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -238,7 +243,7 @@ const Navbar = () => {
 
       {/* ── Mobile Drawer ─────────────────────────────────────── */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-zinc-200 bg-white px-4 pt-3 pb-6 space-y-1 shadow-xl animate-slide-down">
+        <div className="md:hidden border-t border-white/15 bg-[#312E81] px-4 pt-3 pb-6 space-y-1 shadow-xl animate-slide-down">
           <NavLink to="/hackathons"       className={mobileNavLinkClass}>Hackathons</NavLink>
           <NavLink to="/find-teammates"   className={mobileNavLinkClass}>Find Teammates</NavLink>
           <NavLink to="/recruitment"      className={mobileNavLinkClass}>Recruitment Board</NavLink>
