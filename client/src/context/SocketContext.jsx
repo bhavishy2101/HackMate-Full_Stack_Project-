@@ -45,8 +45,10 @@ export const SocketProvider = ({ children }) => {
     // Dynamically import socket.io-client only in production mode
     // to avoid bundling it unnecessarily during demo.
     import('socket.io-client').then(({ io }) => {
+      const token = localStorage.getItem('hackmate_auth_token');
       const newSocket = io(import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000', {
         withCredentials: true,
+        auth: token ? { token } : undefined,
         transports: ['websocket', 'polling'],
       });
 
