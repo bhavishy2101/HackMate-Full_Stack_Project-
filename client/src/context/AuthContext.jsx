@@ -56,16 +56,25 @@ export const AuthProvider = ({ children }) => {
     checkAuth();
 
     // Listen for session-expiry events fired by the axios interceptor (real mode)
-    const handleExpiry = () => setUser(null);
+    const handleExpiry = () => {
+      localStorage.removeItem('hackmate_auth_token');
+      setUser(null);
+    };
     window.addEventListener('auth:expired', handleExpiry);
     return () => window.removeEventListener('auth:expired', handleExpiry);
   }, [checkAuth]);
 
+  const persistToken = (res) => {
+    const token = res?.data?.data?.token;
+    if (token) {
+      localStorage.setItem('hackmate_auth_token', token);
+    }
+  };
+
   // ── Login ─────────────────────────────────────────────────
   const login = async (credentials) => {
-    // authAPI.login in mock mode: validates against MOCK_USERS,
-    // stores the user in localStorage, and returns { data: { data: { user } } }
     const res = await authAPI.login(credentials);
+    persistToken(res);
     setUser(res.data.data.user);
     return res.data;
   };
@@ -73,6 +82,7 @@ export const AuthProvider = ({ children }) => {
   // ── Register ──────────────────────────────────────────────
   const register = async (userData) => {
     const res = await authAPI.register(userData);
+    persistToken(res);
     setUser(res.data.data.user);
     return res.data;
   };
@@ -80,14 +90,14 @@ export const AuthProvider = ({ children }) => {
   // ── Google Sign-In / Sign-Up ──────────────────────────────
   const googleLogin = async (googlePayload) => {
     const res = await authAPI.googleAuth(googlePayload);
+    persistToken(res);
     setUser(res.data.data.user);
     return res.data;
   };
 
   // ── Logout ────────────────────────────────────────────────
   const logout = async () => {
-    // In mock mode: authAPI.logout clears localStorage
-    // In production: authAPI.logout asks the server to clear the cookie
+    localStorage.removeItem('hackmate_auth_token');
     await authAPI.logout();
     setUser(null);
   };

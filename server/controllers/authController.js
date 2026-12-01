@@ -36,7 +36,7 @@ const sendTokenCookie = (user, statusCode, res) => {
   res.status(statusCode).json({
     success: true,
     message: statusCode === 201 ? 'Account created successfully!' : 'Login successful!',
-    data:    { user },
+    data:    { user, token },
   });
 };
 
