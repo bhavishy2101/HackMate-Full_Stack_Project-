@@ -33,7 +33,24 @@ export const HackathonExplorer = () => {
   const [pagination, setPagination] = useState({ page: 1, limit: 9, total: 0, totalPages: 1 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [scrollY, setScrollY] = useState(0);
   useScrollReveal([loading, hackathons.length]);
+
+  useEffect(() => {
+    let rafId = null;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        setScrollY(window.scrollY || 0);
+        rafId = null;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
 
   // Filters
   const [searchQuery, setSearchQuery] = useState('');
@@ -244,6 +261,16 @@ export const HackathonExplorer = () => {
               Clear All Filters
             </button>
           )}
+        </div>
+      </div>
+
+      {/* ── Dedicated Non-Overlapping Scroll-Sliding HACKATHON Band ── */}
+      <div className="overflow-hidden py-2.5 border-y border-indigo-100 select-none" aria-hidden="true">
+        <div
+          className="whitespace-nowrap font-talina font-extrabold uppercase tracking-tight text-indigo-900/15 text-3xl sm:text-5xl leading-none transition-transform duration-150 ease-out will-change-transform"
+          style={{ transform: `translate3d(${Math.max(-220, 80 - scrollY * 0.25)}px, 0, 0)` }}
+        >
+          HACKATHON &nbsp;·&nbsp; HACKATHON &nbsp;·&nbsp; HACKATHON &nbsp;·&nbsp; HACKATHON
         </div>
       </div>
 
