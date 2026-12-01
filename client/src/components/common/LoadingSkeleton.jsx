@@ -1,5 +1,5 @@
 // ============================================================
-// LOADING SKELETON COMPONENT — Dark Zinc Design System
+// LOADING SKELETON COMPONENT - Dark Zinc Design System
 // Uses .skeleton class from index.css (dark shimmer)
 // ============================================================
 import React from 'react';

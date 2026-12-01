@@ -661,7 +661,7 @@ export const SubmitHackathon = () => {
                           {isApproved ? (
                             <Link
                               to="/hackathons"
-                              className="text-[10px] font-mono text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-0.5"
+                              className="text-[10px] font-mono text-orange-400 hover:text-orange-300 font-semibold flex items-center gap-0.5"
                             >
                               <span>Live in Explore</span>
                             </Link>
@@ -697,7 +697,7 @@ export const SubmitHackathon = () => {
                             className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-mono font-semibold transition-colors cursor-pointer ${
                               isApproved
                                 ? 'text-amber-400 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30'
-                                : 'text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30'
+                                : 'text-orange-400 bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30'
                             }`}
                             title="Toggle approval status"
                           >

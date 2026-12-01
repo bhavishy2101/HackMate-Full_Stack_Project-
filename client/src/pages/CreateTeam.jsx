@@ -174,7 +174,7 @@ export const CreateTeam = () => {
               >
                 {hackathons.map((h) => (
                   <option key={h._id} value={h._id} className="bg-zinc-900 text-zinc-100">
-                    {h.title} ({h.mode}) — Ends registration {new Date(h.registrationDeadline).toLocaleDateString()}
+                    {h.title} ({h.mode}) - Ends registration {new Date(h.registrationDeadline).toLocaleDateString()}
                   </option>
                 ))}
               </select>

@@ -1,5 +1,5 @@
 // ============================================================
-// NOTIFICATIONS PAGE COMPONENT — Dark Zinc Design System
+// NOTIFICATIONS PAGE COMPONENT - Dark Zinc Design System
 // ============================================================
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -11,14 +11,14 @@ import { formatRelativeTime } from '../utils/helpers';
 export const NotificationsPage = () => {
   useDocumentTitle('Notifications | HackMate');
 
-  const { notifications, unreadCount, markAllRead } = useNotifications();
+  const { notifications, unreadCount, markAsRead, markAllRead } = useNotifications();
 
   const getNotificationIcon = (type) => {
     switch (type) {
       case 'INVITATION':
         return <Mail className="w-5 h-5 text-orange-400" />;
       case 'APPLICATION_STATUS':
-        return <Target className="w-5 h-5 text-emerald-400" />;
+        return <Target className="w-5 h-5 text-orange-400" />;
       case 'NEW_APPLICATION':
         return <Inbox className="w-5 h-5 text-orange-400" />;
       case 'HACKATHON_MODERATION':
@@ -65,16 +65,15 @@ export const NotificationsPage = () => {
           </p>
         </div>
       ) : (
-        <div className="pro-card rounded-xl divide-y divide-zinc-800/80 overflow-hidden">
+        <div className="bg-zinc-900/90 border border-zinc-800 rounded-xl divide-y divide-zinc-800/80 overflow-hidden">
           {notifications.map((notif) => (
             <div
               key={notif._id}
-              className={`p-4 sm:p-5 flex items-start justify-between gap-4 transition-colors ${
-                !notif.read ? 'bg-orange-500/5' : 'hover:bg-zinc-900/50'
-              }`}
+              onClick={() => !notif.read && markAsRead(notif._id)}
+              className="p-4 sm:p-5 flex items-start justify-between gap-4 transition-colors hover:bg-zinc-900/40 cursor-pointer"
             >
               <div className="flex items-start gap-3.5 min-w-0">
-                <div className="w-10 h-10 rounded-md bg-zinc-900 border border-zinc-800 flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-md bg-zinc-950 border border-zinc-800 flex items-center justify-center flex-shrink-0">
                   {getNotificationIcon(notif.type)}
                 </div>
                 <div className="min-w-0">
@@ -90,6 +89,7 @@ export const NotificationsPage = () => {
               {notif.link && (
                 <Link
                   to={notif.link}
+                  onClick={() => !notif.read && markAsRead(notif._id)}
                   className="px-3.5 py-1.5 bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-xs rounded-md transition-colors flex-shrink-0 self-center"
                 >
                   View

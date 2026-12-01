@@ -1,5 +1,5 @@
 // ============================================================
-// REGISTER PAGE — Dark Zinc Design System
+// REGISTER PAGE - Dark Zinc Design System
 // ============================================================
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
@@ -41,7 +41,7 @@ export const RegisterPage = () => {
   const [generalError, setGeneralError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const from = location.state?.from?.pathname || location.state?.from || '/dashboard';
+  const from = location.state?.from?.pathname || location.state?.from || '/';
   const isRedirected = Boolean(location.state?.from);
 
   const handleChange = (e) => {
@@ -49,19 +49,6 @@ export const RegisterPage = () => {
     if (fieldErrors[e.target.name]) {
       setFieldErrors((prev) => ({ ...prev, [e.target.name]: '' }));
     }
-  };
-
-  const handleDemoFill = () => {
-    const randomNum = Math.floor(100 + Math.random() * 900);
-    setFormData({
-      name: 'Rohan Sharma',
-      email: `rohan${randomNum}@hackmate.dev`,
-      password: 'User@123',
-      college: 'BITS Pilani',
-      courseOrRole: 'Full-Stack Developer',
-    });
-    setFieldErrors({});
-    setGeneralError('');
   };
 
   const validate = () => {
@@ -141,21 +128,6 @@ export const RegisterPage = () => {
             </div>
           </div>
         )}
-
-        {/* 1-Click Demo Fill */}
-        <div className="mb-6 flex items-center justify-between p-3 bg-zinc-900 rounded-md border border-zinc-800">
-          <span className="text-xs font-mono text-zinc-500">
-            Testing HackMate?
-          </span>
-          <button
-            type="button"
-            onClick={handleDemoFill}
-            className="inline-flex items-center gap-1 text-xs text-zinc-200 hover:text-zinc-100 font-semibold bg-zinc-800 hover:bg-zinc-700 px-2.5 py-1 rounded border border-zinc-700 shadow-sm transition-colors"
-          >
-            <Zap className="w-3 h-3 text-orange-400" />
-            Auto-fill sample user
-          </button>
-        </div>
 
         {generalError && <ErrorBanner message={generalError} />}
 

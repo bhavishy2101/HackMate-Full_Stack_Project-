@@ -1,5 +1,5 @@
 // ============================================================
-// TEAM CARD — Dark-zinc pro-card design
+// TEAM CARD - Dark-zinc pro-card design
 // Monospace hackathon eyebrow, capacity pill, member chips,
 // open positions bordered box, full-width CTA
 // ============================================================
@@ -46,7 +46,7 @@ export const TeamCard = ({ team, onApply }) => {
             isFull
               ? 'bg-zinc-800 text-zinc-500 border-zinc-700'
               : isRecruiting
-                ? 'bg-emerald-500/10 text-emerald-400 border-emerald-800/60'
+                ? 'bg-orange-500/10 text-orange-400 border-orange-500/30'
                 : 'bg-zinc-800 text-zinc-500 border-zinc-700'
           }`}>
             {status}
@@ -80,7 +80,7 @@ export const TeamCard = ({ team, onApply }) => {
           </div>
           <div className="w-full bg-zinc-800 rounded h-1 overflow-hidden">
             <div
-              className={`h-full rounded transition-all ${isFull ? 'bg-orange-500' : 'bg-emerald-500'}`}
+              className={`h-full rounded transition-all ${isFull ? 'bg-orange-500' : 'bg-orange-500'}`}
               style={{ width: `${fillPct}%` }}
             />
           </div>
@@ -94,8 +94,8 @@ export const TeamCard = ({ team, onApply }) => {
             </span>
             <div className="flex flex-wrap gap-1.5">
               {unfilledPositions.map((pos, idx) => (
-                <span key={idx} className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono text-emerald-400 border border-emerald-800/60">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span key={idx} className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono text-orange-400 border border-orange-500/30">
+                  <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
                   {pos.role}
                 </span>
               ))}

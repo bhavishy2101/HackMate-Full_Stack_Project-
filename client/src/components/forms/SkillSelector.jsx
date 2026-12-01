@@ -1,5 +1,5 @@
 // ============================================================
-// SKILL SELECTOR COMPONENT — Dark Zinc Design System
+// SKILL SELECTOR COMPONENT - Dark Zinc Design System
 // ============================================================
 import React, { useState } from 'react';
 import { Plus, X } from 'lucide-react';

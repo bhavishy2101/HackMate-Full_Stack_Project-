@@ -1,9 +1,9 @@
 // ============================================================
-// NAVBAR — Dark-zinc Linear/Vercel aesthetic
+// NAVBAR - Dark-zinc Linear/Vercel aesthetic
 // h-14 sticky header, monospace HM logo, orange underline tabs,
-// emerald pulse on Messages, role-based admin badge
+// orange pulse on Messages, role-based admin badge
 // ============================================================
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { Bell, MessageSquare, ChevronDown, LogOut, User, Settings, Shield, Menu, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -12,9 +12,10 @@ import { getInitials } from '../../utils/helpers';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
-  const { unreadCount } = useNotifications();
+  const { unreadCount, unreadMessageCount } = useNotifications();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -22,6 +23,24 @@ const Navbar = () => {
     setMobileMenuOpen(false);
     setUserDropdownOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!userDropdownOpen) return;
+    const handleOutsideClick = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setUserDropdownOpen(false);
+      }
+    };
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') setUserDropdownOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [userDropdownOpen]);
 
   const handleLogout = async () => {
     try {
@@ -103,20 +122,23 @@ const Navbar = () => {
                   )}
                 </Link>
 
-                {/* Messages with emerald pulse */}
+                {/* Messages with unread indicator */}
                 <Link
                   to="/messages"
                   className="relative p-2 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-100 border border-zinc-800 transition-colors"
                   title="Messages"
-                  data-cursor="CHAT"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-                  <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  {unreadMessageCount > 0 && (
+                    <>
+                      <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-orange-500 animate-ping" />
+                      <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-orange-500" />
+                    </>
+                  )}
                 </Link>
 
                 {/* User Dropdown */}
-                <div className="relative">
+                <div className="relative" ref={dropdownRef}>
                   <button
                     type="button"
                     onClick={() => setUserDropdownOpen(!userDropdownOpen)}
@@ -138,8 +160,8 @@ const Navbar = () => {
                     <span className="hidden lg:inline text-xs font-medium text-zinc-200 max-w-[100px] truncate">
                       {user.name}
                     </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" title="Available" />
-                    <ChevronDown className="w-3 h-3 text-zinc-500" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange-500" title="Available" />
+                    <ChevronDown className={`w-3 h-3 text-zinc-500 transition-transform duration-150 ${userDropdownOpen ? 'rotate-180' : ''}`} />
                   </button>
 
                   {userDropdownOpen && (

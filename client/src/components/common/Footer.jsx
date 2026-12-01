@@ -1,5 +1,5 @@
 // ============================================================
-// FOOTER COMPONENT — Dark Zinc Design System
+// FOOTER COMPONENT - Dark Zinc Design System
 // ============================================================
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -25,7 +25,7 @@ const Footer = () => {
               Find your dream hackathon team, fill critical skill gaps, discover prestigious events, and build something amazing together.
             </p>
             <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0" />
+              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 flex-shrink-0" />
               Platform Active &amp; Moderated
             </div>
           </div>

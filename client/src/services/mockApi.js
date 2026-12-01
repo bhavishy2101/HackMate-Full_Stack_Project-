@@ -1,5 +1,5 @@
 // ============================================================
-// MOCK API SERVICE — HackMate Demo Mode
+// MOCK API SERVICE - HackMate Demo Mode
 // ============================================================
 // This module re-implements every function from api.js but
 // returns data from the in-memory mockData.js store instead
@@ -122,7 +122,7 @@ const mockError = (message, status = 400) => {
 // AUTH API
 // ============================================================
 export const authAPI = {
-  // POST /auth/login — match email+password against MOCK_USERS and custom registered users
+  // POST /auth/login - match email+password against MOCK_USERS and custom registered users
   login: async ({ email, password }) => {
     await delay(350);
     // Look up in all users (seed + custom registered)
@@ -135,7 +135,7 @@ export const authAPI = {
     return ok({ user: saved });
   },
 
-  // POST /auth/register — create a new user and persist both to in-memory and localStorage
+  // POST /auth/register - create a new user and persist both to in-memory and localStorage
   register: async (data) => {
     await delay(350);
     // Validate uniqueness
@@ -166,14 +166,14 @@ export const authAPI = {
     return ok({ user: saved });
   },
 
-  // POST /auth/logout — clear localStorage session
+  // POST /auth/logout - clear localStorage session
   logout: async () => {
     await delay(100);
     setMockCurrentUser(null);
     return ok({});
   },
 
-  // GET /auth/me — return current user from localStorage
+  // GET /auth/me - return current user from localStorage
   getMe: async () => {
     await delay(100);
     const user = getMockCurrentUser();
@@ -189,7 +189,7 @@ export const authAPI = {
 // USERS API
 // ============================================================
 export const usersAPI = {
-  // GET /users — return all participants (excludes admin)
+  // GET /users - return all participants (excludes admin)
   getAll: async (params = {}) => {
     await delay(300);
     const {
@@ -312,7 +312,7 @@ export const usersAPI = {
     return ok({ user: safe });
   },
 
-  // PUT /users/profile — update current user's profile
+  // PUT /users/profile - update current user's profile
   updateProfile: async (data) => {
     await delay(350);
     const current = getMockCurrentUser();
@@ -320,7 +320,7 @@ export const usersAPI = {
     const idx = users.findIndex((u) => u._id === current._id);
     if (idx === -1) mockError('User not found', 404);
 
-    // For FormData support — extract fields we care about
+    // For FormData support - extract fields we care about
     const updateFields = {};
     if (data instanceof FormData) {
       for (const [key, val] of data.entries()) {
@@ -370,7 +370,7 @@ export const usersAPI = {
 // HACKATHONS API
 // ============================================================
 export const hackathonsAPI = {
-  // GET /hackathons — returns approved hackathons (participants) or all (admin)
+  // GET /hackathons - returns approved hackathons (participants) or all (admin)
   getAll: async (params = {}) => {
     await delay(300);
     const current = getMockCurrentUser();
@@ -511,7 +511,7 @@ export const hackathonsAPI = {
     return ok({ hackathon: normalized, interestedCount: normalized.interestedCount || 0 });
   },
 
-  // GET /hackathons/my-submissions — hackathons submitted by the current user
+  // GET /hackathons/my-submissions - hackathons submitted by the current user
   getMySubmissions: async () => {
     await delay(250);
     const current = getMockCurrentUser();
@@ -520,7 +520,7 @@ export const hackathonsAPI = {
     return ok({ hackathons: mine, total: mine.length });
   },
 
-  // POST /hackathons — submit a new hackathon (goes to pending)
+  // POST /hackathons - submit a new hackathon (goes to pending)
   create: async (data) => {
     await delay(400);
     const current = getMockCurrentUser();
@@ -577,7 +577,7 @@ export const hackathonsAPI = {
     return ok({ hackathon: newH, message: 'Hackathon submitted and published live to Explore Hackathons!' });
   },
 
-  // PUT /hackathons/:id — update hackathon details
+  // PUT /hackathons/:id - update hackathon details
   update: async (id, data) => {
     await delay(300);
     const idx = hackathons.findIndex((h) => h._id === id);
@@ -620,7 +620,7 @@ export const hackathonsAPI = {
     return ok({ hackathon: hackathons[idx], message: 'Hackathon details updated successfully!' });
   },
 
-  // PATCH /hackathons/:id/toggle-approval — quick moderation toggle for demo testing
+  // PATCH /hackathons/:id/toggle-approval - quick moderation toggle for demo testing
   toggleApproval: async (id) => {
     await delay(200);
     const idx = hackathons.findIndex((h) => h._id === id);
@@ -646,7 +646,7 @@ export const hackathonsAPI = {
     return ok({ message: 'Hackathon deleted' });
   },
 
-  // POST /hackathons/:id/interest — toggle interest flag
+  // POST /hackathons/:id/interest - toggle interest flag
   toggleInterest: async (id) => {
     await delay(200);
     const current = getMockCurrentUser();
@@ -729,7 +729,7 @@ export const teamsAPI = {
     return ok({ team: { ...team, applications: pendingApps } });
   },
 
-  // POST /teams — create a new team
+  // POST /teams - create a new team
   create: async (data) => {
     await delay(400);
     const current = getMockCurrentUser();
@@ -772,7 +772,7 @@ export const teamsAPI = {
     return ok({ message: 'Team deleted' });
   },
 
-  // POST /teams/:id/apply — submit an application
+  // POST /teams/:id/apply - submit an application
   apply: async (id, data) => {
     await delay(350);
     const current = getMockCurrentUser();
@@ -800,7 +800,7 @@ export const teamsAPI = {
       _id:         newId('notif'),
       recipientId: team.leaderId?._id || team.leaderId,
       type:        'application',
-      title:       `New Application — ${team.name}`,
+      title:       `New Application - ${team.name}`,
       message:     `${current.name} applied to join ${team.name}.`,
       read:        false,
       link:        `/teams/${team._id}`,
@@ -814,7 +814,7 @@ export const teamsAPI = {
 // APPLICATIONS API
 // ============================================================
 export const applicationsAPI = {
-  // GET /applications/my — returns sent and received apps for current user
+  // GET /applications/my - returns sent and received apps for current user
   getMy: async () => {
     await delay(250);
     const current = getMockCurrentUser();
@@ -831,7 +831,7 @@ export const applicationsAPI = {
     });
   },
 
-  // PATCH /applications/:id — leader accepts or rejects
+  // PATCH /applications/:id - leader accepts or rejects
   updateStatus: async (id, data) => {
     await delay(300);
     const current = getMockCurrentUser();
@@ -875,7 +875,7 @@ export const applicationsAPI = {
 // INVITATIONS API
 // ============================================================
 export const invitationsAPI = {
-  // POST /invitations — team leader sends invitation
+  // POST /invitations - team leader sends invitation
   send: async (data) => {
     await delay(300);
     const current = getMockCurrentUser();
@@ -908,7 +908,7 @@ export const invitationsAPI = {
     return ok({ invitation: newInv });
   },
 
-  // GET /invitations/my — returns received invitations for current user
+  // GET /invitations/my - returns received invitations for current user
   getMy: async () => {
     await delay(250);
     const current = getMockCurrentUser();
@@ -918,7 +918,7 @@ export const invitationsAPI = {
     return ok({ received, sent });
   },
 
-  // PATCH /invitations/:id — recipient accepts or declines
+  // PATCH /invitations/:id - recipient accepts or declines
   respond: async (id, data) => {
     await delay(300);
     const idx = invitations.findIndex((i) => i._id === id);
@@ -990,7 +990,7 @@ const computeMatchScore = (user, team) => {
 };
 
 export const matchingAPI = {
-  // GET /matching/users — best users for a team (used by FindTeammates page)
+  // GET /matching/users - best users for a team (used by FindTeammates page)
   getUsersForTeam: async (teamId) => {
     await delay(400);
     const current = getMockCurrentUser();
@@ -1038,7 +1038,7 @@ export const matchingAPI = {
     return ok({ matches });
   },
 
-  // GET /matching/teams — best teams for the current user (Dashboard widget)
+  // GET /matching/teams - best teams for the current user (Dashboard widget)
   getTeamsForUser: async () => {
     await delay(400);
     const current = getMockCurrentUser();
@@ -1090,7 +1090,7 @@ export const matchingAPI = {
 // CHAT API
 // ============================================================
 export const chatAPI = {
-  // GET /conversations — all conversations for current user
+  // GET /conversations - all conversations for current user
   getConversations: async () => {
     await delay(250);
     const current = getMockCurrentUser();
@@ -1102,7 +1102,7 @@ export const chatAPI = {
     return ok({ conversations: mine });
   },
 
-  // POST /conversations — get or create a conversation with a participant
+  // POST /conversations - get or create a conversation with a participant
   getOrCreate: async (participantId) => {
     await delay(300);
     const current = getMockCurrentUser();
@@ -1139,6 +1139,8 @@ export const chatAPI = {
   // GET /conversations/:id/messages
   getMessages: async (id, params = {}) => {
     await delay(200);
+    const conv = conversations.find((c) => c._id === id);
+    if (conv) conv.unreadCount = 0;
     const msgs = messages[id] || [];
     return ok({ messages: msgs, total: msgs.length });
   },
@@ -1159,6 +1161,15 @@ export const notificationsAPI = {
     return ok({ notifications: mine, unreadCount });
   },
 
+  // PATCH /notifications/:id/read
+  markRead: async (id) => {
+    await delay(100);
+    notifications = notifications.map((n) =>
+      n._id === id ? { ...n, read: true } : n
+    );
+    return ok({ message: 'Notification marked as read' });
+  },
+
   // PATCH /notifications/read-all
   markAllRead: async () => {
     await delay(150);
@@ -1175,7 +1186,7 @@ export const notificationsAPI = {
 // REPORTS API
 // ============================================================
 export const reportsAPI = {
-  // POST /reports — file a new report
+  // POST /reports - file a new report
   create: async (data) => {
     await delay(300);
     const current = getMockCurrentUser();
@@ -1273,7 +1284,7 @@ export const adminAPI = {
     return ok({ hackathons: populated, total: populated.length });
   },
 
-  // PATCH /admin/hackathons/:id/moderate — approve or reject
+  // PATCH /admin/hackathons/:id/moderate - approve or reject
   moderateHackathon: async (id, data) => {
     await delay(300);
     const idx = hackathons.findIndex((h) => h._id === id);
@@ -1301,7 +1312,7 @@ export const adminAPI = {
     return ok({ hackathon: hackathons[idx] });
   },
 
-  // GET /admin/users — all users with optional search/filter
+  // GET /admin/users - all users with optional search/filter
   getUsers: async (params = {}) => {
     await delay(300);
     const { search = '', role = '', page = 1, limit = 20 } = params;
@@ -1330,7 +1341,7 @@ export const adminAPI = {
     return ok({ reports: populated, total: populated.length });
   },
 
-  // PATCH /admin/reports/:id — resolve a report
+  // PATCH /admin/reports/:id - resolve a report
   resolveReport: async (id, data) => {
     await delay(300);
     const idx = reports.findIndex((r) => r._id === id);

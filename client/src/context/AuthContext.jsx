@@ -1,5 +1,5 @@
 // ============================================================
-// AUTH CONTEXT — Mock-aware
+// AUTH CONTEXT - Mock-aware
 // ============================================================
 // In MOCK MODE (VITE_USE_MOCK=true):
 //   • On mount, reads the current user from localStorage via
@@ -8,7 +8,7 @@
 //     which handles localStorage persistence internally.
 //
 // In PRODUCTION MODE (VITE_USE_MOCK=false):
-//   • Exactly the same behaviour as before — authAPI points to
+//   • Exactly the same behaviour as before - authAPI points to
 //     the real Axios functions and the httpOnly cookie is used.
 // ============================================================
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
@@ -56,16 +56,25 @@ export const AuthProvider = ({ children }) => {
     checkAuth();
 
     // Listen for session-expiry events fired by the axios interceptor (real mode)
-    const handleExpiry = () => setUser(null);
+    const handleExpiry = () => {
+      localStorage.removeItem('hackmate_auth_token');
+      setUser(null);
+    };
     window.addEventListener('auth:expired', handleExpiry);
     return () => window.removeEventListener('auth:expired', handleExpiry);
   }, [checkAuth]);
 
+  const persistToken = (res) => {
+    const token = res?.data?.data?.token;
+    if (token) {
+      localStorage.setItem('hackmate_auth_token', token);
+    }
+  };
+
   // ── Login ─────────────────────────────────────────────────
   const login = async (credentials) => {
-    // authAPI.login in mock mode: validates against MOCK_USERS,
-    // stores the user in localStorage, and returns { data: { data: { user } } }
     const res = await authAPI.login(credentials);
+    persistToken(res);
     setUser(res.data.data.user);
     return res.data;
   };
@@ -73,14 +82,14 @@ export const AuthProvider = ({ children }) => {
   // ── Register ──────────────────────────────────────────────
   const register = async (userData) => {
     const res = await authAPI.register(userData);
+    persistToken(res);
     setUser(res.data.data.user);
     return res.data;
   };
 
   // ── Logout ────────────────────────────────────────────────
   const logout = async () => {
-    // In mock mode: authAPI.logout clears localStorage
-    // In production: authAPI.logout asks the server to clear the cookie
+    localStorage.removeItem('hackmate_auth_token');
     await authAPI.logout();
     setUser(null);
   };

@@ -1,5 +1,5 @@
 // ============================================================
-// TEAMMATE CARD — Dark-zinc pro-card design
+// TEAMMATE CARD - Dark-zinc pro-card design
 // Sharp avatar, monospace match %, role chip, skill tags,
 // sub-scores, Invite + Message actions
 // ============================================================

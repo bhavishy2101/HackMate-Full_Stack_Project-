@@ -1,5 +1,5 @@
 // ============================================================
-// LANDING PAGE — Dark-zinc editorial split hero
+// LANDING PAGE - Dark-zinc editorial split hero
 // 7/5 column grid, SVG matching diagram, compatibility sandbox,
 // 4-card workflow matrix, system architecture strip
 // ============================================================
@@ -16,7 +16,7 @@ const ScoreSandbox = () => {
   const [vals, setVals] = useState({ s: 92, h: 100, r: 80, l: 75, a: 85 });
 
   const score = Math.round(vals.s * 0.40 + vals.h * 0.25 + vals.r * 0.15 + vals.l * 0.10 + vals.a * 0.10);
-  const scoreColor = score >= 80 ? 'text-orange-400' : score >= 60 ? 'text-emerald-400' : 'text-zinc-400';
+  const scoreColor = score >= 80 ? 'text-orange-400' : score >= 60 ? 'text-orange-400' : 'text-zinc-400';
 
   const set = (k) => (e) => setVals((v) => ({ ...v, [k]: Number(e.target.value) }));
 
@@ -46,7 +46,7 @@ const ScoreSandbox = () => {
 
       <div className="my-3 px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-800 font-mono text-[11px] text-zinc-500 flex items-center justify-between">
         <span>Score = 0.40S + 0.25H + 0.15R + 0.10L + 0.10A</span>
-        <span className="text-emerald-500">● deterministic</span>
+        <span className="text-orange-500">● deterministic</span>
       </div>
 
       <div className="space-y-3 text-xs">
@@ -152,7 +152,7 @@ export const LandingPage = () => {
           <div className="pro-card tilt-card rounded-xl p-4 max-w-xl overflow-hidden">
             <div className="flex items-center justify-between mb-2">
               <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
                 Live Skill-Complementarity Graph
               </span>
               <span className="text-[10px] font-mono text-zinc-600">Hover nodes to inspect</span>
@@ -161,7 +161,7 @@ export const LandingPage = () => {
               {/* Flow Connectors */}
               <line x1="90" y1="64" x2="260" y2="64" stroke="#3F3F46" strokeWidth="1.5" className="svg-flow-line" />
               <line x1="260" y1="64" x2="430" y2="32" stroke="#F97316" strokeWidth="1.5" className="svg-flow-line" />
-              <line x1="260" y1="64" x2="430" y2="96" stroke="#10B981" strokeWidth="1.5" className="svg-flow-line" />
+              <line x1="260" y1="64" x2="430" y2="96" stroke="#F97316" strokeWidth="1.5" className="svg-flow-line" />
 
               {/* Left Node: Event */}
               <g className="cursor-pointer transition-transform hover:scale-105">
@@ -189,7 +189,7 @@ export const LandingPage = () => {
               {/* Bottom Right: AI/ML */}
               <g className="cursor-pointer transition-transform hover:scale-105">
                 <rect x="380" y="74" width="130" height="44" rx="8" fill="#09090B" stroke="#27272A" strokeWidth="1.5" />
-                <circle cx="396" cy="96" r="4" fill="#10B981" />
+                <circle cx="396" cy="96" r="4" fill="#F97316" />
                 <text x="408" y="93" fill="#FAFAFA" fontFamily="Inter" fontWeight="600" fontSize="10">Priya (PyTorch)</text>
                 <text x="408" y="106" fill="#71717A" fontFamily="JetBrains Mono" fontSize="9">96.5% Match</text>
               </g>
@@ -224,7 +224,7 @@ export const LandingPage = () => {
             <h2 className="font-display text-lg font-bold text-zinc-100">Core User Workflows</h2>
             <p className="text-xs text-zinc-500">Interactive modules mapped directly from the functional specification</p>
           </div>
-          <span className="text-xs font-mono text-zinc-500 hidden sm:inline">01 — 04</span>
+          <span className="text-xs font-mono text-zinc-500 hidden sm:inline">01 - 04</span>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">

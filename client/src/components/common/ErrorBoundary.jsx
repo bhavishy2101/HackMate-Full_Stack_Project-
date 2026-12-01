@@ -1,5 +1,5 @@
 // ============================================================
-// ERROR BOUNDARY COMPONENT — Dark Zinc Design System
+// ERROR BOUNDARY COMPONENT - Dark Zinc Design System
 // ============================================================
 import React from 'react';
 import { AlertCircle, RefreshCw, Home } from 'lucide-react';

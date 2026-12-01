@@ -1,5 +1,5 @@
 // ============================================================
-// DASHBOARD PAGE COMPONENT — Dark Zinc Design System
+// DASHBOARD PAGE COMPONENT - Dark Zinc Design System
 // Personalized hub for signed-in participants.
 // ============================================================
 import React, { useState, useEffect, useCallback } from 'react';
@@ -206,7 +206,7 @@ export const Dashboard = () => {
         <div className="pro-card p-4 rounded-lg">
           <div className="flex items-center justify-between text-zinc-500 mb-2">
             <span className="text-xs font-mono font-medium">Team Invites</span>
-            <Mail className="w-4 h-4 text-emerald-400" />
+            <Mail className="w-4 h-4 text-orange-400" />
           </div>
           <span className="text-2xl font-display font-bold text-zinc-100">{pendingInvitations.length}</span>
         </div>
@@ -264,7 +264,7 @@ export const Dashboard = () => {
                       >
                         {team.name}
                       </Link>
-                      <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                      <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-orange-500/10 text-orange-400 border border-orange-500/30">
                         Recruiting
                       </span>
                     </div>
@@ -393,7 +393,7 @@ export const Dashboard = () => {
         <div className="pro-card rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-zinc-800/80">
             <h2 className="text-sm font-display font-bold text-zinc-100 flex items-center gap-2">
-              <Mail className="w-4 h-4 text-emerald-400" />
+              <Mail className="w-4 h-4 text-orange-400" />
               Incoming Team Invitations ({invitations.length})
             </h2>
           </div>
@@ -434,7 +434,7 @@ export const Dashboard = () => {
                           type="button"
                           disabled={isProcessing}
                           onClick={() => handleRespondInvitation(inv._id, 'Accepted')}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-semibold text-xs rounded-md transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-orange-500 hover:bg-orange-500 disabled:opacity-50 text-white font-semibold text-xs rounded-md transition-colors"
                         >
                           <Check className="w-3.5 h-3.5" />
                           Accept

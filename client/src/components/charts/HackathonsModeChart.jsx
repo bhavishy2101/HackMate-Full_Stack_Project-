@@ -1,5 +1,5 @@
 // ============================================================
-// HACKATHONS MODE CHART COMPONENT (Recharts) — Dark Zinc
+// HACKATHONS MODE CHART COMPONENT (Recharts) - Dark Zinc
 // ============================================================
 import React from 'react';
 import {
@@ -11,7 +11,7 @@ import {
   Legend,
 } from 'recharts';
 
-const COLORS = ['#F97316', '#10B981', '#F59E0B', '#3F3F46'];
+const COLORS = ['#F97316', '#E4E4E7', '#F59E0B', '#3F3F46'];
 
 export const HackathonsModeChart = ({ stats = [] }) => {
   let online = 0;

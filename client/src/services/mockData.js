@@ -1,5 +1,5 @@
 // ============================================================
-// MOCK DATA — HackMate Demo Mode
+// MOCK DATA - HackMate Demo Mode
 // ============================================================
 // This file holds all in-memory seed data that mirrors the
 // server's seed.js so the app can run entirely in the browser
@@ -9,16 +9,16 @@
 // real seed so presentation screenshots will be consistent.
 //
 // STRUCTURE:
-//   MOCK_USERS            — 6 users (admin, aarav, priya, rahul, kavya, arjun)
-//   MOCK_HACKATHONS       — 7 hackathons (4 approved + 3 pending)
-//   MOCK_TEAMS            — 3 teams
-//   MOCK_APPLICATIONS     — 2 pending applications
-//   MOCK_INVITATIONS      — 1 pending invitation
-//   MOCK_NOTIFICATIONS    — 5 notifications per user
-//   MOCK_CONVERSATIONS    — 2 conversations
-//   MOCK_MESSAGES         — pre-seeded chat messages
-//   MOCK_REPORTS          — 2 pending reports
-//   MOCK_ANALYTICS        — KPIs for admin dashboard
+//   MOCK_USERS            - 6 users (admin, aarav, priya, rahul, kavya, arjun)
+//   MOCK_HACKATHONS       - 7 hackathons (4 approved + 3 pending)
+//   MOCK_TEAMS            - 3 teams
+//   MOCK_APPLICATIONS     - 2 pending applications
+//   MOCK_INVITATIONS      - 1 pending invitation
+//   MOCK_NOTIFICATIONS    - 5 notifications per user
+//   MOCK_CONVERSATIONS    - 2 conversations
+//   MOCK_MESSAGES         - pre-seeded chat messages
+//   MOCK_REPORTS          - 2 pending reports
+//   MOCK_ANALYTICS        - KPIs for admin dashboard
 // ============================================================
 
 // ── Helpers ─────────────────────────────────────────────────
@@ -243,7 +243,7 @@ export const MOCK_HACKATHONS = [
     title:        'Smart India Hackathon 2025',
     organizer:    'Ministry of Education, India',
     college:      'AICTE & MoE',
-    description:  'The world\'s biggest open innovation model — connecting students with industry and government to solve real-world problems. 36-hour Grand Finale.',
+    description:  'The world\'s biggest open innovation model - connecting students with industry and government to solve real-world problems. 36-hour Grand Finale.',
     mode:         'Hybrid',
     status:       'approved',
     eventStatus:  'Upcoming',
@@ -487,13 +487,13 @@ export const MOCK_TEAMS = [
     projectIdea:      'AI sign-language interpreter with real-time video recognition',
     githubRepo:       'https://github.com/neural-ninjas/sih2025',
     createdAt:        daysAgo(20),
-    // Computed match score for Priya — 5-factor formula result ≈ 92%
+    // Computed match score for Priya - 5-factor formula result ≈ 92%
     matchScore:       92,
   },
   {
     _id:         'team_web3',
     name:        'Web3 Warriors',
-    description: 'Decentralized freelancing marketplace on Ethereum. We handle the smart contracts — looking for a React frontend dev.',
+    description: 'Decentralized freelancing marketplace on Ethereum. We handle the smart contracts - looking for a React frontend dev.',
     hackathonId: { _id: 'hack_ethindia', title: 'ETHIndia 2025' },
     leaderId:    { _id: 'user_arjun', name: 'Arjun Mehta', email: 'arjun@hackmate.dev', skills: ['Solidity', 'Ethereum', 'Web3.js'], avatar: null },
     memberIds:   [
@@ -620,7 +620,7 @@ export const MOCK_NOTIFICATIONS = [
     _id:         'notif_4',
     recipientId: 'user_aarav',
     type:        'application',
-    title:       'New Application — Neural Ninjas',
+    title:       'New Application - Neural Ninjas',
     message:     'Priya Nair applied to join Neural Ninjas. Review their profile and cover letter.',
     read:        false,
     link:        '/teams/team_neural',
@@ -630,7 +630,7 @@ export const MOCK_NOTIFICATIONS = [
     _id:         'notif_5',
     recipientId: 'user_aarav',
     type:        'application',
-    title:       'New Application — Neural Ninjas',
+    title:       'New Application - Neural Ninjas',
     message:     'Kavya Reddy applied to join Neural Ninjas. Review their profile.',
     read:        false,
     link:        '/teams/team_neural',
@@ -705,8 +705,8 @@ export const MOCK_CONVERSATIONS = [
 
 export const MOCK_MESSAGES = {
   conv_1: [
-    { _id: 'msg_1', conversationId: 'conv_1', senderId: { _id: 'user_aarav', name: 'Aarav Shah', avatar: null }, content: 'Hey Priya! Saw your profile — your TensorFlow skills are exactly what we need for the sign-language recognition model.', createdAt: daysAgo(3) },
-    { _id: 'msg_2', conversationId: 'conv_1', senderId: { _id: 'user_priya', name: 'Priya Nair', avatar: null }, content: 'Hi Aarav! Thanks for reaching out. SIH 2025 looks super exciting. I\'ve worked on hand gesture recognition before — could be very useful here!', createdAt: daysAgo(3) },
+    { _id: 'msg_1', conversationId: 'conv_1', senderId: { _id: 'user_aarav', name: 'Aarav Shah', avatar: null }, content: 'Hey Priya! Saw your profile - your TensorFlow skills are exactly what we need for the sign-language recognition model.', createdAt: daysAgo(3) },
+    { _id: 'msg_2', conversationId: 'conv_1', senderId: { _id: 'user_priya', name: 'Priya Nair', avatar: null }, content: 'Hi Aarav! Thanks for reaching out. SIH 2025 looks super exciting. I\'ve worked on hand gesture recognition before - could be very useful here!', createdAt: daysAgo(3) },
     { _id: 'msg_3', conversationId: 'conv_1', senderId: { _id: 'user_aarav', name: 'Aarav Shah', avatar: null }, content: 'That\'s perfect! We already have the backend and infra sorted with Rahul. We just need a strong ML lead and maybe a UI person.', createdAt: daysAgo(2) },
     { _id: 'msg_4', conversationId: 'conv_1', senderId: { _id: 'user_priya', name: 'Priya Nair', avatar: null }, content: 'Sounds great. I\'ll send my formal application via the team page. Looking forward to working with you on SIH!', createdAt: daysAgo(0) },
   ],

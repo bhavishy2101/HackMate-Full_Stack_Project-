@@ -1,5 +1,5 @@
 // ============================================================
-// HACKATHON CARD — Dark-zinc pro-card design
+// HACKATHON CARD - Dark-zinc pro-card design
 // monospace mode badge, orange deadline, icon meta grid,
 // domain tags, dual action bar
 // ============================================================
@@ -10,13 +10,13 @@ import { formatDate, optimizeCloudinaryUrl } from '../../utils/helpers';
 
 const MODE_STYLES = {
   Offline: 'text-zinc-400 border-zinc-700',
-  Online:  'text-emerald-400 border-emerald-800',
+  Online:  'text-orange-400 border-orange-500/30',
   Hybrid:  'text-orange-400 border-orange-800',
 };
 
 const STATUS_STYLES = {
   Upcoming:  'bg-zinc-800 text-zinc-200',
-  Ongoing:   'bg-emerald-900 text-emerald-300',
+  Ongoing:   'bg-orange-950/60 text-orange-300',
   Completed: 'bg-zinc-800 text-zinc-500',
 };
 
@@ -109,7 +109,7 @@ export const HackathonCard = ({ hackathon, isInterested = false, onToggleInteres
             <div className="flex items-center gap-2">
               <Clock className="w-3 h-3 flex-shrink-0" style={{ color: closingSoon ? '#F97316' : undefined }} />
               <span className={closingSoon ? 'text-orange-400 font-semibold font-mono' : 'text-zinc-400'}>
-                Deadline: {formatDate(registrationDeadline)}{closingSoon ? ' — Closing Soon' : ''}
+                Deadline: {formatDate(registrationDeadline)}{closingSoon ? ' - Closing Soon' : ''}
               </span>
             </div>
             {location?.city && (

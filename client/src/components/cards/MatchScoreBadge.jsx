@@ -1,5 +1,5 @@
 // ============================================================
-// MATCH SCORE BADGE — Dark-zinc redesign
+// MATCH SCORE BADGE - Dark-zinc redesign
 // Monospace percentage, orange accent for high scores,
 // collapsible breakdown with factor sub-scores
 // ============================================================
@@ -13,7 +13,7 @@ export const MatchScoreBadge = ({ score = 0, breakdown, explanation = [], showDe
 
   const getTheme = (s) => {
     if (s >= 80) return { color: 'text-orange-400', border: 'border-orange-800/60', bg: 'bg-orange-500/10', label: 'Strong Match' };
-    if (s >= 60) return { color: 'text-emerald-400', border: 'border-emerald-800/60', bg: 'bg-emerald-500/10', label: 'Good Match' };
+    if (s >= 60) return { color: 'text-orange-400', border: 'border-orange-500/30', bg: 'bg-orange-500/10', label: 'Good Match' };
     if (s >= 40) return { color: 'text-amber-400',   border: 'border-amber-800/60',   bg: 'bg-amber-500/10',  label: 'Moderate Match' };
     return         { color: 'text-zinc-400',          border: 'border-zinc-700',       bg: 'bg-zinc-800/50',   label: 'Low Match' };
   };

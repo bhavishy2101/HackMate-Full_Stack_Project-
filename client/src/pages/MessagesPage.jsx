@@ -16,6 +16,7 @@ import { chatAPI } from '../services/api';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
+import { useNotifications } from '../context/NotificationContext';
 import { getInitials, formatRelativeTime } from '../utils/helpers';
 
 export const MessagesPage = () => {
@@ -23,6 +24,7 @@ export const MessagesPage = () => {
 
   const { user } = useAuth();
   const { socket, isUserOnline } = useSocket();
+  const { setUnreadMessageCount } = useNotifications();
   const location = useLocation();
 
   const [conversations, setConversations] = useState([]);
@@ -34,12 +36,15 @@ export const MessagesPage = () => {
   const [typingUsers, setTypingUsers] = useState(new Set());
   const [showMobileChat, setShowMobileChat] = useState(false);
 
-  const messagesEndRef = useRef(null);
+  const messagesContainerRef = useRef(null);
   const typingTimeoutRef = useRef(null);
 
-  // Scroll to bottom helper
+  // Scroll only the messages container to bottom (never the outer window)
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const el = messagesContainerRef.current;
+    if (el) {
+      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    }
   };
 
   // Fetch all conversations for the user
@@ -78,10 +83,12 @@ export const MessagesPage = () => {
       const res = await chatAPI.getMessages(conv._id);
       setMessages(res.data.data.messages || []);
 
-      // Decrement/clear unread count locally
-      setConversations((prev) =>
-        prev.map((c) => (c._id === conv._id ? { ...c, unreadCount: 0 } : c))
-      );
+      // Decrement/clear unread count locally and sync navbar badge
+      setConversations((prev) => {
+        const updated = prev.map((c) => (c._id === conv._id ? { ...c, unreadCount: 0 } : c));
+        setUnreadMessageCount(updated.reduce((sum, c) => sum + (c.unreadCount || 0), 0));
+        return updated;
+      });
     } catch (err) {
       console.error('Error loading messages:', err);
     } finally {
@@ -292,7 +299,7 @@ export const MessagesPage = () => {
                     {!conv.isTeamChat && (
                       <span
                         className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-surface-900 ${
-                          online ? 'bg-emerald-500' : 'bg-zinc-600'
+                          online ? 'bg-orange-500' : 'bg-zinc-600'
                         }`}
                         title={online ? 'Online' : 'Offline'}
                       ></span>
@@ -368,7 +375,7 @@ export const MessagesPage = () => {
                   {!activeConv.isTeamChat && (
                     <span
                       className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-surface-900 ${
-                        isPartnerOnline ? 'bg-emerald-500' : 'bg-zinc-600'
+                        isPartnerOnline ? 'bg-orange-500' : 'bg-zinc-600'
                       }`}
                     ></span>
                   )}
@@ -392,7 +399,7 @@ export const MessagesPage = () => {
             </div>
 
             {/* Messages Area */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-zinc-950/40">
+            <div ref={messagesContainerRef} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-zinc-950/40">
               {loadingMessages ? (
                 <p className="text-center text-xs text-zinc-500 py-8">Loading history...</p>
               ) : messages.length === 0 ? (
@@ -438,8 +445,6 @@ export const MessagesPage = () => {
                   <span>Someone is typing...</span>
                 </div>
               )}
-
-              <div ref={messagesEndRef} />
             </div>
 
             {/* Chat Input Bar */}

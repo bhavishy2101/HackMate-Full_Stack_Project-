@@ -4,11 +4,11 @@
 // JWT is stored in an httpOnly cookie (secure, not accessible by JS).
 // Passwords are hashed with bcryptjs (10 salt rounds).
 // ============================================================
-const bcrypt       = require('bcryptjs');
-const jwt          = require('jsonwebtoken');
-const User         = require('../models/User');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const User = require('../models/User');
 const Notification = require('../models/Notification');
-const AppError     = require('../utils/AppError');
+const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 
 // ── Helper: Create and send JWT cookie ───────────────────────
@@ -20,11 +20,12 @@ const sendTokenCookie = (user, statusCode, res) => {
     { expiresIn: '7d' }
   );
 
+  const isProd = process.env.NODE_ENV === 'production';
   const cookieOptions = {
     httpOnly: true,          // Prevents XSS attacks (JS can't read this cookie)
-    secure:   process.env.NODE_ENV === 'production', // HTTPS only in production
-    sameSite: 'lax',         // Protects against CSRF
-    maxAge:   7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
+    secure: isProd,        // HTTPS only in production (required for sameSite: 'none')
+    sameSite: isProd ? 'none' : 'lax', // 'none' allows Vercel frontend -> Render API cookies
+    maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
   };
 
   res.cookie('token', token, cookieOptions);
@@ -35,7 +36,7 @@ const sendTokenCookie = (user, statusCode, res) => {
   res.status(statusCode).json({
     success: true,
     message: statusCode === 201 ? 'Account created successfully!' : 'Login successful!',
-    data:    { user },
+    data:    { user, token },
   });
 };
 
@@ -55,9 +56,9 @@ const register = asyncHandler(async (req, res, next) => {
 
   const newUser = await User.create({
     name,
-    email:     email.toLowerCase(),
+    email: email.toLowerCase(),
     passwordHash,
-    college:   college   || '',
+    college: college || '',
     courseOrRole: courseOrRole || '',
   });
 
@@ -86,10 +87,13 @@ const login = asyncHandler(async (req, res, next) => {
 
 // ── POST /api/auth/logout ─────────────────────────────────────
 const logout = asyncHandler(async (req, res) => {
+  const isProd = process.env.NODE_ENV === 'production';
   // Clear the cookie by setting it to expire immediately
   res.cookie('token', '', {
     httpOnly: true,
-    expires:  new Date(0), // Epoch - causes browser to delete the cookie
+    secure: isProd,
+    sameSite: isProd ? 'none' : 'lax',
+    expires: new Date(0), // Epoch - causes browser to delete the cookie
   });
   res.status(200).json({ success: true, message: 'Logged out successfully.' });
 });

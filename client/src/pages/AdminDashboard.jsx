@@ -1,5 +1,5 @@
 // ============================================================
-// ADMIN DASHBOARD COMPONENT — Dark Zinc Design System
+// ADMIN DASHBOARD COMPONENT - Dark Zinc Design System
 // ============================================================
 import React, { useState, useEffect } from 'react';
 import { BarChart3, ShieldCheck, Users, Check, X, CheckCircle, AlertTriangle, ExternalLink } from 'lucide-react';
@@ -105,7 +105,7 @@ export const AdminDashboard = () => {
             <span className="text-xs font-mono text-zinc-500 block mb-1">
               Approved Hackathons
             </span>
-            <span className="text-3xl font-display font-bold text-emerald-400">
+            <span className="text-3xl font-display font-bold text-orange-400">
               {analyticsData.kpis.totalHackathons}
             </span>
           </div>
@@ -241,7 +241,7 @@ export const AdminDashboard = () => {
 
           {pendingHackathons.length === 0 ? (
             <div className="py-12 text-center text-zinc-500">
-              <CheckCircle className="w-10 h-10 text-emerald-500 mx-auto mb-2" />
+              <CheckCircle className="w-10 h-10 text-orange-500 mx-auto mb-2" />
               <p className="font-semibold text-sm text-zinc-300">Moderation queue is clear</p>
               <p className="text-xs text-zinc-500 mt-1">
                 All submitted hackathons have been reviewed.
@@ -283,7 +283,7 @@ export const AdminDashboard = () => {
                     <button
                       type="button"
                       onClick={() => handleModerateHackathon(h._id, 'Approved')}
-                      className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs rounded-md transition-colors flex items-center gap-1.5"
+                      className="px-4 py-2 bg-orange-500 hover:bg-orange-500 text-white font-semibold text-xs rounded-md transition-colors flex items-center gap-1.5"
                     >
                       <Check className="w-3.5 h-3.5" />
                       Approve
@@ -341,7 +341,7 @@ export const AdminDashboard = () => {
                       <button
                         type="button"
                         onClick={() => handleResolveReport(r._id, 'Resolved')}
-                        className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-md transition-colors"
+                        className="px-3 py-1.5 bg-orange-500 hover:bg-orange-500 text-white text-xs font-semibold rounded-md transition-colors"
                       >
                         Resolve
                       </button>
@@ -381,7 +381,7 @@ export const AdminDashboard = () => {
                       <td className="py-2.5 px-3 font-semibold text-zinc-100">{u.name}</td>
                       <td className="py-2.5 px-3 font-mono text-zinc-400">{u.email}</td>
                       <td className="py-2.5 px-3 capitalize font-mono">{u.role}</td>
-                      <td className="py-2.5 px-3">{u.college || '—'}</td>
+                      <td className="py-2.5 px-3">{u.college || '-'}</td>
                       <td className="py-2.5 px-3 font-mono">{u.availability}</td>
                       <td className="py-2.5 px-3 font-mono text-zinc-400">{formatDate(u.createdAt)}</td>
                     </tr>

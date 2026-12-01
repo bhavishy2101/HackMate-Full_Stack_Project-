@@ -1,5 +1,5 @@
 // ============================================================
-// SKILLS DEMAND CHART COMPONENT (Recharts) — Dark Zinc
+// SKILLS DEMAND CHART COMPONENT (Recharts) - Dark Zinc
 // ============================================================
 import React from 'react';
 import {
@@ -81,7 +81,7 @@ export const SkillsDemandChart = ({ inDemand = [], available = [] }) => {
           <Bar
             name="Developers with Skill"
             dataKey="available"
-            fill="#10B981"
+            fill="#E4E4E7"
             radius={[4, 4, 0, 0]}
           />
         </BarChart>

@@ -2,7 +2,8 @@
 // useCardMotion HOOK
 // Global delegated mousemove listener that:
 // - Updates --mouse-x / --mouse-y CSS vars on .pro-card elements
-// - Applies 3D tilt to .tilt-card elements (±2.5deg max)
+// - Applies 3D tilt to .tilt-card elements (±2.5deg max) only when cursor is on/near the card,
+//   and smoothly resets to natural flat state when cursor moves away
 // - Applies subtle magnetic pull (0.18 factor) to .magnetic-btn CTAs
 // Mount in layout components to activate site-wide.
 // ============================================================
@@ -20,19 +21,26 @@ const useCardMotion = () => {
         card.style.setProperty('--mouse-y', `${mouseY}px`);
       });
 
-      // --- Tilt on .tilt-card ---
+      // --- Tilt on .tilt-card (only when cursor is on or very close to the card) ---
       document.querySelectorAll('.tilt-card').forEach((card) => {
-        const rect   = card.getBoundingClientRect();
-        const cx     = rect.left + rect.width  / 2;
-        const cy     = rect.top  + rect.height / 2;
-        const dx     = e.clientX - cx;
-        const dy     = e.clientY - cy;
-        // Check if cursor is within a reasonable zone of the card
-        const zone   = Math.max(rect.width, rect.height) * 1.2;
-        if (Math.abs(dx) < zone && Math.abs(dy) < zone) {
-          const rotX = (dy / (rect.height / 2)) * -2.5;
-          const rotY = (dx / (rect.width  / 2)) *  2.5;
-          card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        const rect = card.getBoundingClientRect();
+        const pad  = 12; // tight 12px proximity buffer around the card edges
+        const isNear =
+          e.clientX >= rect.left   - pad &&
+          e.clientX <= rect.right  + pad &&
+          e.clientY >= rect.top    - pad &&
+          e.clientY <= rect.bottom + pad;
+
+        if (isNear && rect.width > 0 && rect.height > 0) {
+          const cx = rect.left + rect.width  / 2;
+          const cy = rect.top  + rect.height / 2;
+          const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (rect.width  / 2)));
+          const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (rect.height / 2)));
+          const rotX = ny * -2.5;
+          const rotY = nx *  2.5;
+          card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        } else if (card.style.transform) {
+          card.style.transform = '';
         }
       });
 
@@ -44,17 +52,17 @@ const useCardMotion = () => {
         const dx    = e.clientX - cx;
         const dy    = e.clientY - cy;
         const dist  = Math.sqrt(dx * dx + dy * dy);
-        const reach = 90;
+        const reach = 75;
         if (dist < reach) {
           const factor = 0.18;
           btn.style.transform = `translate(${dx * factor}px, ${dy * factor}px)`;
-        } else {
+        } else if (btn.style.transform) {
           btn.style.transform = '';
         }
       });
     };
 
-    const resetOnLeave = () => {
+    const resetAll = () => {
       document.querySelectorAll('.tilt-card').forEach((card) => {
         card.style.transform = '';
       });
@@ -64,11 +72,13 @@ const useCardMotion = () => {
     };
 
     document.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('mouseleave', resetOnLeave);
+    document.addEventListener('mouseleave', resetAll);
+    window.addEventListener('blur', resetAll);
 
     return () => {
       document.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseleave', resetOnLeave);
+      document.removeEventListener('mouseleave', resetAll);
+      window.removeEventListener('blur', resetAll);
     };
   }, []);
 };

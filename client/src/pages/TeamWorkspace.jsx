@@ -334,7 +334,7 @@ export const TeamWorkspace = () => {
                 className={`p-3 rounded-md border transition-all ${
                   pos.isFilled
                     ? 'bg-zinc-950 border-zinc-800 opacity-60'
-                    : 'bg-emerald-500/5 border-emerald-500/30'
+                    : 'bg-orange-500/5 border-orange-500/30'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -343,7 +343,7 @@ export const TeamWorkspace = () => {
                     className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded ${
                       pos.isFilled
                         ? 'bg-zinc-800 text-zinc-400'
-                        : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                        : 'bg-orange-500/20 text-orange-400 border border-orange-500/30'
                     }`}
                   >
                     {pos.isFilled ? 'Filled' : 'Recruiting'}
@@ -415,7 +415,7 @@ export const TeamWorkspace = () => {
                         <button
                           type="button"
                           onClick={() => handleApplicationReview(app._id, 'Accepted')}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded shadow-sm transition-colors"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-orange-500 hover:bg-orange-600 text-white font-semibold text-xs rounded shadow-sm transition-colors"
                         >
                           <Check className="w-3.5 h-3.5" />
                           Accept

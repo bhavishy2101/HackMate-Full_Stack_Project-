@@ -1,5 +1,5 @@
 // ============================================================
-// LOGIN PAGE — Dark Zinc Design System
+// LOGIN PAGE - Dark Zinc Design System
 // ============================================================
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
@@ -7,9 +7,6 @@ import {
   LogIn,
   UserPlus,
   ShieldAlert,
-  Shield,
-  Users,
-  Code,
   ArrowRight,
   Mail,
   Lock,
@@ -36,16 +33,8 @@ export const LoginPage = () => {
   const [isRateLimited, setIsRateLimited] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const from = location.state?.from?.pathname || location.state?.from || '/dashboard';
+  const from = location.state?.from?.pathname || location.state?.from || '/';
   const isRedirected = Boolean(location.state?.from);
-
-  const handleQuickDemo = (demoEmail, demoPassword) => {
-    setEmail(demoEmail);
-    setPassword(demoPassword);
-    setFieldErrors({});
-    setGeneralError('');
-    setIsRateLimited(false);
-  };
 
   const validate = () => {
     const errors = {};
@@ -138,42 +127,6 @@ export const LoginPage = () => {
             </div>
           </div>
         )}
-
-        {/* 1-Click Demo Credentials */}
-        <div className="mb-6 p-3.5 bg-zinc-900 border border-zinc-800 rounded-md">
-          <p className="text-xs font-mono text-zinc-500 mb-2 tracking-wider">
-            Demo Accounts — One-click fill
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <button
-              type="button"
-              onClick={() => handleQuickDemo('admin@hackmate.dev', 'Admin@123')}
-              className="inline-flex items-center justify-center gap-1 py-1.5 px-2 bg-zinc-800 text-orange-400 hover:bg-zinc-700 text-[11px] font-mono font-semibold rounded border border-zinc-700 transition-colors truncate"
-              title="Admin: Full Dashboard + Moderation"
-            >
-              <Shield className="w-3 h-3 flex-shrink-0" />
-              <span>Admin</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleQuickDemo('aarav@hackmate.dev', 'User@123')}
-              className="inline-flex items-center justify-center gap-1 py-1.5 px-2 bg-zinc-800 text-zinc-200 hover:bg-zinc-700 text-[11px] font-mono font-semibold rounded border border-zinc-700 transition-colors truncate"
-              title="Team Leader: Neural Ninjas"
-            >
-              <Users className="w-3 h-3 flex-shrink-0" />
-              <span>Team Leader</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleQuickDemo('priya@hackmate.dev', 'User@123')}
-              className="inline-flex items-center justify-center gap-1 py-1.5 px-2 bg-zinc-800 text-emerald-400 hover:bg-zinc-700 text-[11px] font-mono font-semibold rounded border border-zinc-700 transition-colors truncate"
-              title="Solo Participant: AI/ML Developer"
-            >
-              <Code className="w-3 h-3 flex-shrink-0" />
-              <span>Developer</span>
-            </button>
-          </div>
-        </div>
 
         {/* General / Rate-Limit Error Banner */}
         {generalError && (

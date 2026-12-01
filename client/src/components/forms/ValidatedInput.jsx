@@ -1,5 +1,5 @@
 // ============================================================
-// VALIDATED INPUT COMPONENT — Dark Zinc Design System
+// VALIDATED INPUT COMPONENT - Dark Zinc Design System
 // ============================================================
 import React from 'react';
 

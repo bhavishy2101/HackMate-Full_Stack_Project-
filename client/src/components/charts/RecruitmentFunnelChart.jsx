@@ -1,5 +1,5 @@
 // ============================================================
-// RECRUITMENT FUNNEL CHART COMPONENT (Recharts) — Dark Zinc
+// RECRUITMENT FUNNEL CHART COMPONENT (Recharts) - Dark Zinc
 // ============================================================
 import React from 'react';
 import {
@@ -21,7 +21,7 @@ export const RecruitmentFunnelChart = ({ applications = [], totalMembers = 0 }) 
 
   const data = [
     { stage: 'Pending Review', count: getCount('Pending'), color: '#F59E0B' },
-    { stage: 'Accepted Applications', count: getCount('Accepted'), color: '#10B981' },
+    { stage: 'Accepted Applications', count: getCount('Accepted'), color: '#F97316' },
     { stage: 'Rejected Applications', count: getCount('Rejected'), color: '#EF4444' },
     { stage: 'Total Placed Members', count: totalMembers, color: '#F97316' },
   ];
