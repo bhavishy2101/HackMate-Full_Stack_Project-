@@ -20,19 +20,6 @@ export const PublicLayout = () => {
       <CustomCursor />
       <BackgroundMotionCanvas />
 
-      {/* Floating parallax architectural badges */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden hidden lg:block">
-        <div data-parallax="0.03" className="absolute top-28 left-[4%] px-2.5 py-1 rounded border border-zinc-200 bg-zinc-50 font-mono text-[10px] text-zinc-500 animate-float-slow">
-          {'<MatchEngine score="0.94" />'}
-        </div>
-        <div data-parallax="-0.04" className="absolute top-[42%] right-[3%] px-2.5 py-1 rounded border border-zinc-200 bg-zinc-50 font-mono text-[10px] text-zinc-950/70 animate-float-reverse">
-          WS://socket.io/squad-sync
-        </div>
-        <div data-parallax="0.025" className="absolute bottom-24 left-[6%] px-2.5 py-1 rounded border border-zinc-200 bg-zinc-50 font-mono text-[10px] text-zinc-500 animate-float-reverse">
-          [React, Node, PyTorch]
-        </div>
-      </div>
-
       <Navbar />
       <main className="relative z-10 flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
         <ErrorBoundary>
