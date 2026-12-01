@@ -6,14 +6,24 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Target, Users, ArrowRight, Shield } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { getInitials } from '../../utils/helpers';
 
 export const TeamCard = ({ team, onApply }) => {
+  const { user } = useAuth();
   const {
     _id, name, description, leaderId, hackathonId,
     memberIds = [], maxSize, requiredSkills = [],
     openPositions = [], status,
   } = team;
+
+  const currentUserId = user?._id || user?.id;
+  const leaderObjId = typeof leaderId === 'object' ? leaderId?._id : leaderId;
+  const isMemberOrLeader = Boolean(
+    currentUserId &&
+    (leaderObjId === currentUserId ||
+      memberIds.some((m) => (typeof m === 'object' ? m?._id : m) === currentUserId))
+  );
 
   const currentCount = memberIds.length || 1;
   const isRecruiting = status === 'Recruiting';
@@ -123,7 +133,15 @@ export const TeamCard = ({ team, onApply }) => {
 
       {/* ── Actions ───────────────────────────────────────────── */}
       <div className="pt-3 border-t border-zinc-200">
-        {isRecruiting && !isFull ? (
+        {isMemberOrLeader ? (
+          <Link
+            to={`/teams/${_id}`}
+            className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-4 rounded-md text-xs font-semibold text-white bg-indigo-700 hover:bg-indigo-800 transition-colors"
+            data-cursor="VIEW"
+          >
+            View Team <ArrowRight className="w-3 h-3" />
+          </Link>
+        ) : isRecruiting && !isFull ? (
           <Link
             to={`/teams/${_id}`}
             className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-4 rounded-md text-xs font-semibold text-zinc-950 bg-zinc-100 hover:bg-white transition-colors"
