@@ -8,13 +8,13 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 bg-white text-zinc-400 border-t border-zinc-200 mt-auto">
+    <footer className="relative z-10 bg-slate-50 text-slate-600 border-t border-slate-200 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           {/* ── Brand Column ─────────────────────────────────── */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-mono font-bold text-sm tracking-tighter group-hover:bg-blue-700 transition-all duration-200">
+              <div className="w-8 h-8 rounded-full bg-[#1638FF] text-white flex items-center justify-center font-talina font-extrabold text-sm tracking-tighter group-hover:scale-105 transition-transform duration-200">
                 HM
               </div>
               <span className="font-display font-bold text-base tracking-tight text-slate-950">
@@ -22,10 +22,10 @@ const Footer = () => {
               </span>
             </Link>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Find your dream hackathon team, fill critical skill gaps, discover prestigious events, and build something amazing together.
+              Find your dream hackathon team, discover campus &amp; online events, and build together—stress free.
             </p>
-            <div className="flex items-center gap-2 text-xs font-mono text-blue-700 font-medium">
-              <span className="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0" />
+            <div className="flex items-center gap-2 text-xs font-mono text-[#1638FF] font-medium">
+              <span className="w-2 h-2 rounded-full bg-[#1638FF] flex-shrink-0" />
               Platform Active &amp; Moderated
             </div>
           </div>

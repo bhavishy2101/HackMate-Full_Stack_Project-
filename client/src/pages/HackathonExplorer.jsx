@@ -12,6 +12,7 @@ import { Search, Plus, Bookmark, Calendar, MapPin, X } from 'lucide-react';
 import { hackathonsAPI } from '../services/api';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import useDebounce from '../hooks/useDebounce';
+import useScrollReveal from '../hooks/useScrollReveal';
 import HackathonCard from '../components/cards/HackathonCard';
 import LoadingSkeleton from '../components/common/LoadingSkeleton';
 import EmptyState from '../components/common/EmptyState';
@@ -32,6 +33,7 @@ export const HackathonExplorer = () => {
   const [pagination, setPagination] = useState({ page: 1, limit: 9, total: 0, totalPages: 1 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  useScrollReveal([loading, hackathons.length]);
 
   // Filters
   const [searchQuery, setSearchQuery] = useState('');
@@ -129,21 +131,18 @@ export const HackathonExplorer = () => {
   return (
     <div className="space-y-6">
       {/* ── Page Header ──────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-blue-100">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[10px] font-mono font-bold text-blue-700 uppercase tracking-wider mb-1.5">
-            Live Campus &amp; Online Events
-          </div>
-          <h1 className="text-xl sm:text-2xl font-display font-bold text-slate-950 tracking-tight">
-            Explore Hackathons
+          <h1 className="text-2xl sm:text-3xl font-talina font-extrabold text-[#1638FF] tracking-tight">
+            Search and Find Opportunities
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-600 mt-1">
             Discover upcoming college &amp; online hackathons, find recruiting teams, and mark your interest
           </p>
         </div>
         <Link
           to="/submit-hackathon"
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-lg shadow-sm shadow-blue-600/20 transition-colors"
+          className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#1638FF] hover:bg-[#0F2CE0] text-white font-semibold text-xs rounded-full shadow-sm transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>Submit an Event</span>
