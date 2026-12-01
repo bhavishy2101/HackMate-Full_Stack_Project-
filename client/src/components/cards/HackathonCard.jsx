@@ -40,14 +40,14 @@ const getFallbackCampusPhoto = (seedStr = '') => {
 };
 
 const MODE_STYLES = {
-  Offline: 'bg-white/95 text-slate-900 border-blue-200',
-  Online:  'bg-blue-600 text-white border-blue-600',
+  Offline: 'bg-white/95 text-slate-900 border-indigo-200',
+  Online:  'bg-indigo-700 text-white border-indigo-700',
   Hybrid:  'bg-slate-950 text-white border-slate-950',
 };
 
 const STATUS_STYLES = {
-  Upcoming:  'bg-blue-50 text-blue-700 border-blue-200',
-  Ongoing:   'bg-blue-600 text-white border-blue-600',
+  Upcoming:  'bg-indigo-50 text-indigo-800 border-indigo-200',
+  Ongoing:   'bg-indigo-700 text-white border-indigo-700',
   Completed: 'bg-white/95 text-slate-700 border-slate-200',
 };
 
@@ -74,7 +74,7 @@ export const HackathonCard = ({ hackathon, isInterested = false, onToggleInteres
 
   return (
     <div
-      className="pro-card tilt-card rounded-2xl overflow-hidden flex flex-col group bg-white border border-slate-200 hover:border-blue-400 shadow-sm hover:shadow-xl hover:shadow-blue-600/10 transition-all duration-300"
+      className="pro-card tilt-card rounded-2xl overflow-hidden flex flex-col group bg-white border border-slate-200 hover:border-indigo-400 shadow-sm hover:shadow-xl hover:shadow-indigo-700/10 transition-all duration-300"
       data-cursor="VIEW"
     >
       {/* ── Campus / Event Photo Banner ──────────────────────── */}
@@ -96,14 +96,14 @@ export const HackathonCard = ({ hackathon, isInterested = false, onToggleInteres
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           <span
             className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold border shadow-sm ${
-              MODE_STYLES[mode] || 'bg-white/95 text-slate-900 border-blue-200'
+              MODE_STYLES[mode] || 'bg-white/95 text-slate-900 border-indigo-200'
             }`}
           >
             {mode === 'Online' ? <Wifi className="w-2.5 h-2.5" /> : <Globe className="w-2.5 h-2.5" />}
             {mode}
           </span>
           {hackathon.approvalStatus === 'Pending' ? (
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-white/95 text-blue-700 border border-blue-200 shadow-sm">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-white/95 text-indigo-800 border border-indigo-200 shadow-sm">
               Pending Review
             </span>
           ) : (
@@ -127,8 +127,8 @@ export const HackathonCard = ({ hackathon, isInterested = false, onToggleInteres
             }}
             className={`absolute top-3 right-3 p-2 rounded-full backdrop-blur-md transition-all border shadow-sm ${
               isInterested
-                ? 'bg-blue-600 border-blue-500 text-white'
-                : 'bg-white/95 border-white/80 text-slate-800 hover:text-blue-600 hover:bg-white'
+                ? 'bg-indigo-700 border-indigo-600 text-white'
+                : 'bg-white/95 border-white/80 text-slate-800 hover:text-indigo-700 hover:bg-white'
             }`}
             title={isInterested ? 'Remove interest' : 'Mark interested'}
             data-cursor="SAVE"
@@ -141,11 +141,11 @@ export const HackathonCard = ({ hackathon, isInterested = false, onToggleInteres
         {venueLabel && (
           <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-md text-[11px] font-semibold text-slate-950 shadow-sm truncate max-w-[75%]">
-              <Building2 className="w-3 h-3 text-blue-600 flex-shrink-0" />
+              <Building2 className="w-3 h-3 text-indigo-700 flex-shrink-0" />
               <span className="truncate">{venueLabel}</span>
             </span>
             {prizePool && prizePool !== 'TBA' && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[10px] font-mono font-bold shadow-sm flex-shrink-0">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-700 text-white text-[10px] font-mono font-bold shadow-sm flex-shrink-0">
                 <Trophy className="w-3 h-3" /> {prizePool}
               </span>
             )}
@@ -156,11 +156,11 @@ export const HackathonCard = ({ hackathon, isInterested = false, onToggleInteres
       {/* ── Body ──────────────────────────────────────────────── */}
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
-          <p className="text-[11px] font-mono font-semibold text-blue-600 mb-1 truncate uppercase tracking-wide">
+          <p className="text-[11px] font-mono font-semibold text-indigo-700 mb-1 truncate uppercase tracking-wide">
             {organizer}
           </p>
           <Link to={`/hackathons/${_id}`}>
-            <h3 className="text-base font-display font-bold text-slate-950 hover:text-blue-600 transition-colors line-clamp-1 mb-3">
+            <h3 className="text-base font-display font-bold text-slate-950 hover:text-indigo-700 transition-colors line-clamp-1 mb-3">
               {title}
             </h3>
           </Link>
@@ -168,19 +168,19 @@ export const HackathonCard = ({ hackathon, isInterested = false, onToggleInteres
           {/* Meta Grid */}
           <div className="space-y-2 text-xs text-slate-700 mb-4">
             <div className="flex items-center gap-2">
-              <Calendar className="w-3.5 h-3.5 text-blue-600 flex-shrink-0" />
+              <Calendar className="w-3.5 h-3.5 text-indigo-700 flex-shrink-0" />
               <span className="font-medium text-slate-900">{formatDate(startDate)}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Clock className={`w-3.5 h-3.5 flex-shrink-0 ${closingSoon ? 'text-blue-600' : 'text-slate-600'}`} />
-              <span className={closingSoon ? 'text-blue-600 font-bold font-mono' : 'text-slate-700'}>
+              <Clock className={`w-3.5 h-3.5 flex-shrink-0 ${closingSoon ? 'text-indigo-700' : 'text-slate-600'}`} />
+              <span className={closingSoon ? 'text-indigo-700 font-bold font-mono' : 'text-slate-700'}>
                 Deadline: {formatDate(registrationDeadline)}
                 {closingSoon ? ' · Closing Soon' : ''}
               </span>
             </div>
             {location?.city && (
               <div className="flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-blue-600 flex-shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-indigo-700 flex-shrink-0" />
                 <span className="text-slate-800 truncate">
                   {location.city}
                   {location.state ? `, ${location.state}` : ''}
@@ -188,7 +188,7 @@ export const HackathonCard = ({ hackathon, isInterested = false, onToggleInteres
               </div>
             )}
             <div className="flex items-center gap-2 pt-0.5">
-              <Users className="w-3.5 h-3.5 text-blue-600 flex-shrink-0" />
+              <Users className="w-3.5 h-3.5 text-indigo-700 flex-shrink-0" />
               <span className="text-slate-800 font-medium">
                 {teamSize?.min || 1}–{teamSize?.max || 4} members per team
               </span>
@@ -201,13 +201,13 @@ export const HackathonCard = ({ hackathon, isInterested = false, onToggleInteres
               {tags.slice(0, 3).map((tag, i) => (
                 <span
                   key={i}
-                  className="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold text-blue-700 border border-blue-200 bg-blue-50"
+                  className="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold text-indigo-800 border border-indigo-200 bg-indigo-50"
                 >
                   #{tag}
                 </span>
               ))}
               {tags.length > 3 && (
-                <span className="text-[10px] font-mono font-semibold text-blue-600 self-center">
+                <span className="text-[10px] font-mono font-semibold text-indigo-700 self-center">
                   +{tags.length - 3}
                 </span>
               )}
@@ -223,8 +223,8 @@ export const HackathonCard = ({ hackathon, isInterested = false, onToggleInteres
               onClick={() => onToggleInterest(_id)}
               className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold border transition-colors ${
                 isInterested
-                  ? 'bg-blue-50 border-blue-600 text-blue-700'
-                  : 'bg-white border-slate-300 text-slate-900 hover:border-blue-500 hover:text-blue-600'
+                  ? 'bg-indigo-50 border-indigo-700 text-indigo-800'
+                  : 'bg-white border-slate-300 text-slate-900 hover:border-indigo-600 hover:text-indigo-700'
               }`}
               data-cursor="SAVE"
             >
@@ -233,7 +233,7 @@ export const HackathonCard = ({ hackathon, isInterested = false, onToggleInteres
           )}
           <Link
             to={`/hackathons/${_id}`}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-sm shadow-blue-600/20 transition-colors"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-semibold text-white bg-indigo-700 hover:bg-indigo-800 shadow-sm shadow-indigo-700/20 transition-colors"
             data-cursor="VIEW"
           >
             Find Builders <ArrowRight className="w-3.5 h-3.5" />

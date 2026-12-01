@@ -262,7 +262,7 @@ export const FindTeammates = () => {
                 </button>
                 <Link
                   to="/create-team"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-md shadow-sm transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold rounded-md shadow-sm transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Create Team</span>

@@ -209,7 +209,7 @@ export const AdminDashboard = () => {
       <div className="pro-card rounded-xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-blue-600 text-white">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-indigo-700 text-white">
               <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
               ADMIN OPERATIONS
             </span>
@@ -247,7 +247,7 @@ export const AdminDashboard = () => {
             <button
               type="button"
               onClick={() => setActiveTab('moderation')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-mono font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-mono font-semibold transition-colors"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
               Review Queue ({pendingHackathons.length})
@@ -266,8 +266,8 @@ export const AdminDashboard = () => {
               <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
                 Registered Participants
               </span>
-              <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center">
-                <Users className="w-4 h-4 text-blue-600" />
+              <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center">
+                <Users className="w-4 h-4 text-indigo-700" />
               </div>
             </div>
             <div className="flex items-baseline gap-2">
@@ -286,8 +286,8 @@ export const AdminDashboard = () => {
               <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
                 Approved Hackathons
               </span>
-              <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center">
-                <Layers className="w-4 h-4 text-blue-600" />
+              <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center">
+                <Layers className="w-4 h-4 text-indigo-700" />
               </div>
             </div>
             <div className="flex items-baseline gap-2">
@@ -306,8 +306,8 @@ export const AdminDashboard = () => {
               <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
                 Teams Formed
               </span>
-              <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center">
-                <Activity className="w-4 h-4 text-blue-600" />
+              <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center">
+                <Activity className="w-4 h-4 text-indigo-700" />
               </div>
             </div>
             <div className="flex items-baseline gap-2">
@@ -328,7 +328,7 @@ export const AdminDashboard = () => {
               <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
                 Action Queue
               </span>
-              <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-indigo-700 text-white flex items-center justify-center">
                 <ShieldCheck className="w-4 h-4" />
               </div>
             </div>
@@ -352,7 +352,7 @@ export const AdminDashboard = () => {
           onClick={() => setActiveTab('analytics')}
           className={`pb-3 border-b-2 transition-colors inline-flex items-center gap-2 whitespace-nowrap ${
             activeTab === 'analytics'
-              ? 'border-blue-600 text-blue-600'
+              ? 'border-indigo-700 text-indigo-700'
               : 'border-transparent text-zinc-500 hover:text-zinc-950'
           }`}
         >
@@ -365,7 +365,7 @@ export const AdminDashboard = () => {
           onClick={() => setActiveTab('moderation')}
           className={`pb-3 border-b-2 transition-colors inline-flex items-center gap-2 whitespace-nowrap ${
             activeTab === 'moderation'
-              ? 'border-blue-600 text-blue-600'
+              ? 'border-indigo-700 text-indigo-700'
               : 'border-transparent text-zinc-500 hover:text-zinc-950'
           }`}
         >
@@ -374,7 +374,7 @@ export const AdminDashboard = () => {
           <span
             className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
               pendingHackathons.length > 0
-                ? 'bg-blue-600 text-white'
+                ? 'bg-indigo-700 text-white'
                 : 'bg-zinc-100 text-zinc-600 border border-zinc-200'
             }`}
           >
@@ -387,7 +387,7 @@ export const AdminDashboard = () => {
           onClick={() => setActiveTab('reports')}
           className={`pb-3 border-b-2 transition-colors inline-flex items-center gap-2 whitespace-nowrap ${
             activeTab === 'reports'
-              ? 'border-blue-600 text-blue-600'
+              ? 'border-indigo-700 text-indigo-700'
               : 'border-transparent text-zinc-500 hover:text-zinc-950'
           }`}
         >
@@ -396,7 +396,7 @@ export const AdminDashboard = () => {
           <span
             className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
               reportsList.length > 0
-                ? 'bg-blue-600 text-white'
+                ? 'bg-indigo-700 text-white'
                 : 'bg-zinc-100 text-zinc-600 border border-zinc-200'
             }`}
           >
@@ -409,7 +409,7 @@ export const AdminDashboard = () => {
           onClick={() => setActiveTab('users')}
           className={`pb-3 border-b-2 transition-colors inline-flex items-center gap-2 whitespace-nowrap ${
             activeTab === 'users'
-              ? 'border-blue-600 text-blue-600'
+              ? 'border-indigo-700 text-indigo-700'
               : 'border-transparent text-zinc-500 hover:text-zinc-950'
           }`}
         >
@@ -446,7 +446,7 @@ export const AdminDashboard = () => {
             <div className="pro-card rounded-xl p-6 space-y-5">
               <div>
                 <span className="text-[11px] font-mono font-semibold text-zinc-500 uppercase tracking-wider flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                  <Sparkles className="w-3.5 h-3.5 text-indigo-700" />
                   Skill Supply Gap Analysis
                 </span>
                 <h3 className="text-base font-display font-bold text-zinc-950 mt-1">
@@ -462,7 +462,7 @@ export const AdminDashboard = () => {
                   {insights.skillGaps.map((item) => (
                     <div
                       key={item.skill}
-                      className="p-3 rounded-lg bg-blue-50/40 border border-blue-100 flex items-center justify-between gap-3"
+                      className="p-3 rounded-lg bg-indigo-50/40 border border-indigo-100 flex items-center justify-between gap-3"
                     >
                       <div>
                         <p className="text-xs font-mono font-bold text-zinc-950">{item.skill}</p>
@@ -473,7 +473,7 @@ export const AdminDashboard = () => {
                       <span
                         className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold ${
                           item.gap > 0
-                            ? 'bg-blue-600 text-white'
+                            ? 'bg-indigo-700 text-white'
                             : 'bg-zinc-200 text-zinc-800'
                         }`}
                       >
@@ -554,15 +554,15 @@ export const AdminDashboard = () => {
               />
 
               <div className="grid grid-cols-3 gap-3 pt-1">
-                <div className="p-3 rounded-lg bg-blue-50/40 border border-blue-100">
+                <div className="p-3 rounded-lg bg-indigo-50/40 border border-indigo-100">
                   <span className="text-[10px] font-mono uppercase text-zinc-500 block">Total Apps</span>
                   <span className="text-lg font-display font-bold text-zinc-950">{insights?.totalApps || 0}</span>
                 </div>
-                <div className="p-3 rounded-lg bg-blue-50/40 border border-blue-100">
+                <div className="p-3 rounded-lg bg-indigo-50/40 border border-indigo-100">
                   <span className="text-[10px] font-mono uppercase text-zinc-500 block">Accept Rate</span>
                   <span className="text-lg font-display font-bold text-zinc-950">{insights?.acceptanceRate || 0}%</span>
                 </div>
-                <div className="p-3 rounded-lg bg-blue-50/40 border border-blue-100">
+                <div className="p-3 rounded-lg bg-indigo-50/40 border border-indigo-100">
                   <span className="text-[10px] font-mono uppercase text-zinc-500 block">Pending</span>
                   <span className="text-lg font-display font-bold text-zinc-950">{insights?.pendingApps || 0}</span>
                 </div>
@@ -591,15 +591,15 @@ export const AdminDashboard = () => {
                 value={moderationSearch}
                 onChange={(e) => setModerationSearch(e.target.value)}
                 placeholder="Filter by title, organizer, mode..."
-                className="w-full pl-8 pr-3 py-2 text-xs rounded-lg border border-zinc-300 bg-zinc-50 text-zinc-950 placeholder-zinc-400 outline-none focus:border-blue-600 focus:bg-white transition-colors"
+                className="w-full pl-8 pr-3 py-2 text-xs rounded-lg border border-zinc-300 bg-zinc-50 text-zinc-950 placeholder-zinc-400 outline-none focus:border-indigo-700 focus:bg-white transition-colors"
               />
             </div>
           </div>
 
           {filteredPending.length === 0 ? (
             <div className="py-14 text-center border border-dashed border-zinc-300 rounded-xl bg-zinc-50/70">
-              <CheckCircle className="w-10 h-10 text-blue-600 mx-auto mb-2.5" />
-              <p className="font-semibold text-sm text-blue-600">
+              <CheckCircle className="w-10 h-10 text-indigo-700 mx-auto mb-2.5" />
+              <p className="font-semibold text-sm text-indigo-700">
                 {pendingHackathons.length === 0
                   ? 'Moderation queue is clear'
                   : 'No submissions match your filter'}
@@ -621,7 +621,7 @@ export const AdminDashboard = () => {
                     <div className="space-y-2 max-w-3xl">
                       <div className="flex flex-wrap items-center gap-2">
                         <h4 className="font-display font-bold text-lg text-zinc-950">{h.title}</h4>
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-blue-600 text-white">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-indigo-700 text-white">
                           {h.mode}
                         </span>
                         <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-100 text-zinc-700 border border-zinc-200">
@@ -647,7 +647,7 @@ export const AdminDashboard = () => {
                       <button
                         type="button"
                         onClick={() => handleModerateHackathon(h._id, 'Approved')}
-                        className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-lg transition-colors inline-flex items-center gap-1.5"
+                        className="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white font-semibold text-xs rounded-lg transition-colors inline-flex items-center gap-1.5"
                       >
                         <Check className="w-3.5 h-3.5" />
                         Approve &amp; Publish
@@ -673,7 +673,7 @@ export const AdminDashboard = () => {
                       <Calendar className="w-3.5 h-3.5 text-zinc-500 flex-shrink-0" />
                       <span>
                         Event:{' '}
-                        <strong className="text-blue-600">
+                        <strong className="text-indigo-700">
                           {h.startDate ? formatDate(h.startDate) : 'TBD'}
                           {h.endDate ? ` – ${formatDate(h.endDate)}` : ''}
                         </strong>
@@ -682,13 +682,13 @@ export const AdminDashboard = () => {
                     <div className="flex items-center gap-2 text-zinc-600">
                       <MapPin className="w-3.5 h-3.5 text-zinc-500 flex-shrink-0" />
                       <span>
-                        Location: <strong className="text-blue-600">{h.location || h.mode || 'Remote'}</strong>
+                        Location: <strong className="text-indigo-700">{h.location || h.mode || 'Remote'}</strong>
                       </span>
                     </div>
                     <div className="flex items-center gap-2 text-zinc-600">
                       <Trophy className="w-3.5 h-3.5 text-zinc-500 flex-shrink-0" />
                       <span>
-                        Prize Pool: <strong className="text-blue-600">{h.prizePool || 'Not specified'}</strong>
+                        Prize Pool: <strong className="text-indigo-700">{h.prizePool || 'Not specified'}</strong>
                       </span>
                     </div>
                     <div className="flex items-center justify-start lg:justify-end">
@@ -734,7 +734,7 @@ export const AdminDashboard = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 className="text-xl font-display font-bold text-zinc-950 flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-blue-600" />
+                <AlertTriangle className="w-5 h-5 text-indigo-700" />
                 Open Incident Reports ({reportsList.length})
               </h2>
               <p className="text-xs text-zinc-600 mt-1">
@@ -745,8 +745,8 @@ export const AdminDashboard = () => {
 
           {reportsList.length === 0 ? (
             <div className="py-14 text-center border border-dashed border-zinc-300 rounded-xl bg-zinc-50/70">
-              <CheckCircle className="w-10 h-10 text-blue-600 mx-auto mb-2.5" />
-              <p className="font-semibold text-sm text-blue-600">No open incident reports</p>
+              <CheckCircle className="w-10 h-10 text-indigo-700 mx-auto mb-2.5" />
+              <p className="font-semibold text-sm text-indigo-700">No open incident reports</p>
               <p className="text-xs text-zinc-500 mt-1">
                 All community moderation flags have been resolved or dismissed.
               </p>
@@ -756,7 +756,7 @@ export const AdminDashboard = () => {
               {reportsList.map((r) => (
                 <div
                   key={r._id}
-                  className="p-5 rounded-xl bg-blue-50/40 border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="p-5 rounded-xl bg-indigo-50/40 border border-indigo-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -790,7 +790,7 @@ export const AdminDashboard = () => {
                     <button
                       type="button"
                       onClick={() => handleResolveReport(r._id, 'Resolved')}
-                      className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition-colors"
+                      className="px-3.5 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold rounded-lg transition-colors"
                     >
                       Mark Resolved
                     </button>
@@ -830,7 +830,7 @@ export const AdminDashboard = () => {
                   value={userSearch}
                   onChange={(e) => setUserSearch(e.target.value)}
                   placeholder="Search name, email, skill, college..."
-                  className="w-full sm:w-64 pl-8 pr-3 py-2 text-xs rounded-lg border border-zinc-300 bg-zinc-50 text-zinc-950 placeholder-zinc-400 outline-none focus:border-blue-600 focus:bg-white transition-colors"
+                  className="w-full sm:w-64 pl-8 pr-3 py-2 text-xs rounded-lg border border-zinc-300 bg-zinc-50 text-zinc-950 placeholder-zinc-400 outline-none focus:border-indigo-700 focus:bg-white transition-colors"
                 />
               </div>
 
@@ -838,7 +838,7 @@ export const AdminDashboard = () => {
                 value={userRoleFilter}
                 onChange={(e) => setUserRoleFilter(e.target.value)}
                 aria-label="Filter users by role"
-                className="px-3 py-2 text-xs font-mono rounded-lg border border-zinc-300 bg-zinc-50 text-zinc-950 outline-none focus:border-blue-600"
+                className="px-3 py-2 text-xs font-mono rounded-lg border border-zinc-300 bg-zinc-50 text-zinc-950 outline-none focus:border-indigo-700"
               >
                 <option value="all">All Roles</option>
                 <option value="participant">Participants</option>
@@ -871,7 +871,7 @@ export const AdminDashboard = () => {
                     <tr key={u._id} className="hover:bg-zinc-50 transition-colors">
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-lg bg-blue-600 text-white font-mono font-bold text-[11px] flex items-center justify-center flex-shrink-0">
+                          <div className="w-8 h-8 rounded-lg bg-indigo-700 text-white font-mono font-bold text-[11px] flex items-center justify-center flex-shrink-0">
                             {getInitials(u.name)}
                           </div>
                           <div>
@@ -884,7 +884,7 @@ export const AdminDashboard = () => {
                         <span
                           className={`inline-block px-2 py-0.5 rounded text-[11px] font-mono capitalize ${
                             u.role === 'admin'
-                              ? 'bg-blue-600 text-white font-semibold'
+                              ? 'bg-indigo-700 text-white font-semibold'
                               : 'bg-zinc-100 text-zinc-700 border border-zinc-200'
                           }`}
                         >
@@ -938,7 +938,7 @@ export const AdminDashboard = () => {
               </h3>
               {selectedHackathon && (
                 <p className="text-xs text-zinc-500 mt-0.5">
-                  Event: <strong className="text-blue-600">{selectedHackathon.title}</strong>
+                  Event: <strong className="text-indigo-700">{selectedHackathon.title}</strong>
                 </p>
               )}
             </div>
@@ -964,7 +964,7 @@ export const AdminDashboard = () => {
               value={rejectionReason}
               onChange={(e) => setRejectionReason(e.target.value)}
               placeholder="Provide a constructive reason for the submitter..."
-              className="w-full rounded-lg border border-zinc-300 bg-zinc-50 text-zinc-950 placeholder-zinc-400 p-3 text-xs outline-none focus:border-blue-600 focus:bg-white"
+              className="w-full rounded-lg border border-zinc-300 bg-zinc-50 text-zinc-950 placeholder-zinc-400 p-3 text-xs outline-none focus:border-indigo-700 focus:bg-white"
             />
 
             <div className="flex items-center justify-end gap-2">
@@ -983,7 +983,7 @@ export const AdminDashboard = () => {
                 onClick={() =>
                   handleModerateHackathon(selectedHackathon?._id, 'Rejected', rejectionReason)
                 }
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg"
+                className="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold rounded-lg"
               >
                 Confirm Rejection
               </button>

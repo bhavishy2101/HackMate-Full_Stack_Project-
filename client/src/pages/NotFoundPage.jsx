@@ -30,7 +30,7 @@ export const NotFoundPage = () => {
       <div className="flex flex-col sm:flex-row items-center gap-3">
         <Link
           to="/"
-          className="w-full sm:w-auto px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-md shadow-sm transition-all flex items-center justify-center gap-1.5"
+          className="w-full sm:w-auto px-6 py-3 bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm rounded-md shadow-sm transition-all flex items-center justify-center gap-1.5"
         >
           <Home className="w-4 h-4" />
           Return to Home

@@ -42,32 +42,32 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #1638FF;
+  background: #4338CA;
 }
 
 /* ── Focus Ring ───────────────────────────────────────── */
 *:focus-visible {
-  outline: 2px solid #1638FF;
+  outline: 2px solid #4338CA;
   outline-offset: 2px;
 }
 
-/* ── Calm Minimal White Canvas ────────────────────────── */
+/* ── Calm Academic Paper Canvas ───────────────────────── */
 .bg-dot-matrix {
-  background-color: #FFFFFF;
+  background-color: #FAFAF9;
 }
 
 /* ── Minimal Calm Card ────────────────────────────────── */
 .pro-card {
   position: relative;
   background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #E7E5E4;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .pro-card:hover {
-  border-color: #93C5FD;
+  border-color: #A5B4FC;
   background-color: #FFFFFF;
-  box-shadow: 0 12px 32px -12px rgba(22, 56, 255, 0.12);
+  box-shadow: 0 12px 32px -12px rgba(49, 46, 129, 0.14);
 }
 
 /* ── 3D Tilt Card ─────────────────────────────────────── */
@@ -163,7 +163,7 @@ body {
   left: 0;
   width: 8px;
   height: 8px;
-  background: #1638FF;
+  background: #4338CA;
   border-radius: 9999px;
   pointer-events: none;
   z-index: 9999;
@@ -177,7 +177,7 @@ body {
   left: 0;
   width: 32px;
   height: 32px;
-  border: 1.5px solid rgba(22, 56, 255, 0.45);
+  border: 1.5px solid rgba(67, 56, 202, 0.45);
   border-radius: 9999px;
   pointer-events: none;
   z-index: 9998;

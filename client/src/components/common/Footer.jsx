@@ -14,7 +14,7 @@ const Footer = () => {
           {/* ── Brand Column ─────────────────────────────────── */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-full bg-[#1638FF] text-white flex items-center justify-center font-talina font-extrabold text-sm tracking-tighter group-hover:scale-105 transition-transform duration-200">
+              <div className="w-8 h-8 rounded-full bg-[#312E81] text-white flex items-center justify-center font-talina font-extrabold text-sm tracking-tighter group-hover:scale-105 transition-transform duration-200">
                 HM
               </div>
               <span className="font-display font-bold text-base tracking-tight text-slate-950">
@@ -24,8 +24,8 @@ const Footer = () => {
             <p className="text-sm text-slate-600 leading-relaxed">
               Find your dream hackathon team, discover campus &amp; online events, and build together—stress free.
             </p>
-            <div className="flex items-center gap-2 text-xs font-mono text-[#1638FF] font-medium">
-              <span className="w-2 h-2 rounded-full bg-[#1638FF] flex-shrink-0" />
+            <div className="flex items-center gap-2 text-xs font-mono text-[#312E81] font-medium">
+              <span className="w-2 h-2 rounded-full bg-[#312E81] flex-shrink-0" />
               Platform Active &amp; Moderated
             </div>
           </div>

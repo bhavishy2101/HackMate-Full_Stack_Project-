@@ -61,18 +61,18 @@ const Navbar = () => {
   const mobileNavLinkClass = ({ isActive }) =>
     `block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
       isActive
-        ? 'text-[#1638FF] bg-white font-semibold'
+        ? 'text-[#312E81] bg-white font-semibold'
         : 'text-white/90 hover:text-white hover:bg-white/10'
     }`;
 
   return (
-    <nav className="relative sticky top-0 z-40 bg-[#1638FF] border-b border-white/15">
+    <nav className="relative sticky top-0 z-40 bg-[#312E81] border-b border-white/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
 
           {/* ── Brand ─────────────────────────────────────────── */}
           <Link to="/" className="flex items-center gap-2.5 group" data-cursor="HOME">
-            <div className="w-8 h-8 rounded-full bg-white text-[#1638FF] flex items-center justify-center font-talina font-extrabold text-sm tracking-tighter group-hover:scale-105 transition-transform duration-200">
+            <div className="w-8 h-8 rounded-full bg-white text-[#312E81] flex items-center justify-center font-talina font-extrabold text-sm tracking-tighter group-hover:scale-105 transition-transform duration-200">
               HM
             </div>
             <span className="font-display font-bold text-base tracking-tight text-white">HackMate</span>
@@ -150,7 +150,7 @@ const Navbar = () => {
                         loading="lazy"
                       />
                     ) : (
-                      <div className="w-6 h-6 rounded-full bg-white text-[#1638FF] font-bold text-[10px] flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-full bg-white text-[#312E81] font-bold text-[10px] flex items-center justify-center">
                         {getInitials(user.name)}
                       </div>
                     )}
@@ -165,24 +165,24 @@ const Navbar = () => {
                       <div className="px-4 py-2.5 border-b border-slate-100">
                         <p className="text-sm font-semibold text-slate-950 truncate">{user.name}</p>
                         <p className="text-xs text-slate-500 truncate">{user.email}</p>
-                        <span className="inline-block mt-1 px-2 py-0.5 text-[10px] font-mono rounded-full bg-blue-50 text-[#1638FF] capitalize font-semibold">
+                        <span className="inline-block mt-1 px-2 py-0.5 text-[10px] font-mono rounded-full bg-indigo-50 text-[#312E81] capitalize font-semibold">
                           {user.role}
                         </span>
                       </div>
-                      <Link to="/dashboard" className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-[#1638FF] transition-colors">
+                      <Link to="/dashboard" className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-indigo-50 hover:text-[#312E81] transition-colors">
                         <User className="w-3.5 h-3.5" /> Dashboard
                       </Link>
-                      <Link to={`/profile/${user._id}`} className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-[#1638FF] transition-colors">
+                      <Link to={`/profile/${user._id}`} className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-indigo-50 hover:text-[#312E81] transition-colors">
                         <User className="w-3.5 h-3.5" /> Public Profile
                       </Link>
-                      <Link to="/edit-profile" className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-[#1638FF] transition-colors">
+                      <Link to="/edit-profile" className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-indigo-50 hover:text-[#312E81] transition-colors">
                         <Settings className="w-3.5 h-3.5" /> Edit Profile
                       </Link>
-                      <Link to="/create-team" className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-[#1638FF] transition-colors">
+                      <Link to="/create-team" className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-indigo-50 hover:text-[#312E81] transition-colors">
                         <Shield className="w-3.5 h-3.5" /> Create Team
                       </Link>
                       {user.role === 'admin' && (
-                        <Link to="/admin" className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#1638FF] hover:bg-blue-50 transition-colors border-t border-slate-100 mt-1">
+                        <Link to="/admin" className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#312E81] hover:bg-indigo-50 transition-colors border-t border-slate-100 mt-1">
                           <Shield className="w-3.5 h-3.5" /> Admin Console
                         </Link>
                       )}
@@ -206,7 +206,7 @@ const Navbar = () => {
                 </Link>
                 <Link
                   to="/register"
-                  className="px-4 py-1.5 text-xs font-semibold text-[#1638FF] bg-white hover:bg-blue-50 rounded-full transition-all shadow-sm"
+                  className="px-4 py-1.5 text-xs font-semibold text-[#312E81] bg-white hover:bg-indigo-50 rounded-full transition-all shadow-sm"
                   data-cursor="START"
                 >
                   Get Started

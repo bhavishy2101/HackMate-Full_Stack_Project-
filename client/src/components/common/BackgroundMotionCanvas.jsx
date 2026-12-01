@@ -1,53 +1,86 @@
 // ============================================================
-// BACKGROUND SCROLL TYPOGRAPHY
-// Replaces floating overlapping tokens with a clean,
-// scroll-driven kinetic background layer in Talina font
-// ("SEARCH AND FIND OPPORTUNITIES") in bright blue.
+// BACKGROUND SCROLL TYPOGRAPHY & CURSOR GRADIENT
+// Fixed full-screen overlay (pointer-events-none, z-0)
+// - Scroll-driven "HACKATHON · HACKATHON" text in Talina font
+// - Subtle academic-indigo radial gradient following the cursor
+// - Zero small floating tokens
 // ============================================================
 import { useEffect, useState } from 'react';
 
 const BackgroundMotionCanvas = () => {
+  const [pos, setPos] = useState({ x: -9999, y: -9999, active: false });
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
-    let ticking = false;
-    const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          setScrollY(window.scrollY || 0);
-          ticking = false;
-        });
-        ticking = true;
-      }
+    let mouseRaf = null;
+    let scrollRaf = null;
+
+    const onMouseMove = (e) => {
+      if (mouseRaf) return;
+      const { clientX, clientY } = e;
+      mouseRaf = window.requestAnimationFrame(() => {
+        setPos({ x: clientX, y: clientY, active: true });
+        mouseRaf = null;
+      });
     };
 
+    const onMouseLeave = () => {
+      setPos((prev) => ({ ...prev, active: false }));
+    };
+
+    const onScroll = () => {
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(() => {
+        setScrollY(window.scrollY || 0);
+        scrollRaf = null;
+      });
+    };
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    document.addEventListener('mouseleave', onMouseLeave);
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+
+    return () => {
+      if (mouseRaf) window.cancelAnimationFrame(mouseRaf);
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
+      window.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('mouseleave', onMouseLeave);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
-  // Slide smoothly in from the right as the user scrolls down
-  const primaryOffset = Math.max(-180, 120 - scrollY * 0.35);
-  const secondaryOffset = Math.min(180, -140 + scrollY * 0.28);
+  const primaryOffset = Math.max(-220, 110 - scrollY * 0.35);
+  const secondaryOffset = Math.min(220, -130 + scrollY * 0.28);
 
   return (
     <div
-      className="fixed inset-0 pointer-events-none select-none overflow-hidden z-0 flex flex-col justify-between py-24"
+      className="fixed inset-0 pointer-events-none select-none overflow-hidden z-0"
       aria-hidden="true"
     >
-      {/* Subtle scroll-driven Talina band that slides in calmly on scroll */}
+      {/* Cursor-following subtle indigo gradient */}
       <div
-        className="whitespace-nowrap font-talina font-extrabold uppercase tracking-tight text-[#1638FF]/[0.038] text-[clamp(3.2rem,9vw,8.5rem)] leading-none transition-transform duration-150 ease-out will-change-transform"
-        style={{ transform: `translate3d(${primaryOffset}px, 0, 0)` }}
-      >
-        SEARCH AND FIND OPPORTUNITIES &nbsp;·&nbsp; SEARCH AND FIND OPPORTUNITIES
-      </div>
+        className="absolute inset-0 transition-opacity duration-300"
+        style={{
+          opacity: pos.active ? 1 : 0,
+          background: `radial-gradient(420px circle at ${pos.x}px ${pos.y}px, rgba(67, 56, 202, 0.085), rgba(67, 56, 202, 0.03) 45%, transparent 72%)`,
+        }}
+      />
 
-      {/* Lower counter-sliding Talina band */}
-      <div
-        className="whitespace-nowrap font-talina font-extrabold uppercase tracking-tight text-[#1638FF]/[0.03] text-[clamp(2.8rem,8vw,7.5rem)] leading-none transition-transform duration-150 ease-out will-change-transform"
-        style={{ transform: `translate3d(${secondaryOffset}px, 0, 0)` }}
-      >
-        SEARCH AND FIND OPPORTUNITIES &nbsp;·&nbsp; HACKMATE
+      {/* Scroll-driven HACKATHON typography */}
+      <div className="h-full flex flex-col justify-between py-24">
+        <div
+          className="whitespace-nowrap font-talina font-extrabold uppercase tracking-tight text-indigo-900/[0.11] text-[clamp(3.5rem,9.5vw,9rem)] leading-none transition-transform duration-150 ease-out will-change-transform"
+          style={{ transform: `translate3d(${primaryOffset}px, 0, 0)` }}
+        >
+          HACKATHON &nbsp;·&nbsp; HACKATHON &nbsp;·&nbsp; HACKATHON
+        </div>
+
+        <div
+          className="whitespace-nowrap font-talina font-extrabold uppercase tracking-tight text-indigo-900/[0.085] text-[clamp(3rem,8.5vw,8rem)] leading-none transition-transform duration-150 ease-out will-change-transform"
+          style={{ transform: `translate3d(${secondaryOffset}px, 0, 0)` }}
+        >
+          HACKATHON &nbsp;·&nbsp; BUILD &nbsp;·&nbsp; HACKATHON
+        </div>
       </div>
     </div>
   );

@@ -129,7 +129,7 @@ export const RecruitmentBoard = () => {
         </div>
         <Link
           to="/create-team"
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-md shadow-sm transition-colors"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white font-semibold text-xs rounded-md shadow-sm transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>Register a Team</span>

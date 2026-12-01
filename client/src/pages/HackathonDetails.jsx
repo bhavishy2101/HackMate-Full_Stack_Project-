@@ -299,7 +299,7 @@ export const HackathonDetails = () => {
             </p>
             <Link
               to="/create-team"
-              className="inline-flex items-center gap-1 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-md shadow-sm transition-colors"
+              className="inline-flex items-center gap-1 px-3.5 py-2 bg-indigo-700 hover:bg-indigo-800 text-white font-semibold text-xs rounded-md shadow-sm transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Create Team for Event</span>

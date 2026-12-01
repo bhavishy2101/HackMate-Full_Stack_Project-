@@ -35,7 +35,7 @@ export const LandingPage = () => {
   return (
     <div className="space-y-20 pb-8 animate-slide-up">
       {/* ── 1. Studio Blue Minimal Hero ──────────────────────── */}
-      <section className="relative overflow-hidden rounded-3xl bg-[#1638FF] text-white px-7 py-14 sm:px-14 sm:py-20 shadow-xl shadow-[#1638FF]/15">
+      <section className="relative overflow-hidden rounded-3xl bg-[#312E81] text-white px-7 py-14 sm:px-14 sm:py-20 shadow-xl shadow-[#312E81]/15">
         {/* Subtle sculptural background typography */}
         <div
           className="pointer-events-none select-none absolute -right-8 -bottom-10 font-talina font-extrabold text-[12rem] sm:text-[18rem] leading-none text-white/[0.08] tracking-tighter"
@@ -63,7 +63,7 @@ export const LandingPage = () => {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
               to="/hackathons"
-              className="magnetic-btn px-6 py-3 rounded-full bg-white text-[#1638FF] hover:bg-blue-50 font-semibold text-sm inline-flex items-center gap-2 shadow-sm transition-all"
+              className="magnetic-btn px-6 py-3 rounded-full bg-white text-[#312E81] hover:bg-indigo-50 font-semibold text-sm inline-flex items-center gap-2 shadow-sm transition-all"
               data-cursor="EVENTS"
             >
               Explore Hackathons <ArrowRight className="w-4 h-4" />
@@ -101,13 +101,13 @@ export const LandingPage = () => {
           <span className="text-xs font-medium text-slate-500 block mb-1">
             Curated campus &amp; online competitions
           </span>
-          <h2 className="font-talina text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1638FF]">
+          <h2 className="font-talina text-3xl sm:text-4xl font-extrabold tracking-tight text-[#312E81]">
             Search and Find Opportunities
           </h2>
         </div>
         <Link
           to="/hackathons"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1638FF] hover:bg-[#0F2CE0] text-white text-xs font-semibold shadow-sm transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#312E81] hover:bg-[#1E1B4B] text-white text-xs font-semibold shadow-sm transition-colors self-start sm:self-auto"
         >
           Browse All Events <ArrowRight className="w-3.5 h-3.5" />
         </Link>
@@ -157,15 +157,15 @@ export const LandingPage = () => {
               className="pro-card rounded-2xl p-6 group flex flex-col justify-between bg-white"
             >
               <div>
-                <span className="inline-block text-xs font-mono font-bold text-[#1638FF] bg-blue-50 px-2.5 py-1 rounded-full mb-4">
+                <span className="inline-block text-xs font-mono font-bold text-[#312E81] bg-indigo-50 px-2.5 py-1 rounded-full mb-4">
                   {num}
                 </span>
-                <h3 className="font-display text-base font-bold text-slate-950 mb-2 group-hover:text-[#1638FF] transition-colors">
+                <h3 className="font-display text-base font-bold text-slate-950 mb-2 group-hover:text-[#312E81] transition-colors">
                   {title}
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">{desc}</p>
               </div>
-              <div className="mt-6 pt-3 border-t border-slate-100 text-xs font-semibold text-[#1638FF] inline-flex items-center gap-1">
+              <div className="mt-6 pt-3 border-t border-slate-100 text-xs font-semibold text-[#312E81] inline-flex items-center gap-1">
                 {cta} <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </div>
             </Link>
@@ -177,7 +177,7 @@ export const LandingPage = () => {
       <section className="scroll-reveal space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <span className="text-xs font-semibold text-[#1638FF] uppercase tracking-wider block mb-1">
+            <span className="text-xs font-semibold text-[#312E81] uppercase tracking-wider block mb-1">
               Upcoming
             </span>
             <h2 className="font-display text-2xl font-bold text-slate-950">
@@ -186,7 +186,7 @@ export const LandingPage = () => {
           </div>
           <Link
             to="/hackathons"
-            className="text-xs font-semibold text-[#1638FF] hover:text-[#0F2CE0] inline-flex items-center gap-1 transition-colors"
+            className="text-xs font-semibold text-[#312E81] hover:text-[#1E1B4B] inline-flex items-center gap-1 transition-colors"
             data-cursor="EXPLORE"
           >
             View all events <ArrowRight className="w-3.5 h-3.5" />
@@ -206,7 +206,7 @@ export const LandingPage = () => {
             <p className="text-slate-600 text-sm">No upcoming hackathons right now. Submit one below!</p>
             <Link
               to="/submit-hackathon"
-              className="inline-block mt-4 px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-[#1638FF] hover:bg-[#0F2CE0] transition-colors"
+              className="inline-block mt-4 px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-[#312E81] hover:bg-[#1E1B4B] transition-colors"
             >
               Submit Hackathon
             </Link>
@@ -215,7 +215,7 @@ export const LandingPage = () => {
       </section>
 
       {/* ── 5. Calm Studio Blue CTA Banner ──────────────────── */}
-      <section className="scroll-reveal rounded-3xl bg-[#1638FF] text-white p-8 sm:p-14 text-center shadow-lg shadow-[#1638FF]/15">
+      <section className="scroll-reveal rounded-3xl bg-[#312E81] text-white p-8 sm:p-14 text-center shadow-lg shadow-[#312E81]/15">
         <div className="max-w-xl mx-auto space-y-4">
           <h2 className="font-talina text-2xl sm:text-4xl font-extrabold tracking-tight">
             Ready to build your winning team?
@@ -226,7 +226,7 @@ export const LandingPage = () => {
           <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               to="/register"
-              className="magnetic-btn w-full sm:w-auto px-7 py-3 rounded-full text-[#1638FF] bg-white hover:bg-blue-50 font-semibold text-sm transition-colors"
+              className="magnetic-btn w-full sm:w-auto px-7 py-3 rounded-full text-[#312E81] bg-white hover:bg-indigo-50 font-semibold text-sm transition-colors"
               data-cursor="START"
             >
               Get Started Free

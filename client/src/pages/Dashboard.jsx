@@ -434,7 +434,7 @@ export const Dashboard = () => {
                           type="button"
                           disabled={isProcessing}
                           onClick={() => handleRespondInvitation(inv._id, 'Accepted')}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold text-xs rounded-md transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-indigo-700 hover:bg-indigo-800 disabled:opacity-50 text-white font-semibold text-xs rounded-md transition-colors"
                         >
                           <Check className="w-3.5 h-3.5" />
                           Accept
