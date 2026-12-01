@@ -288,7 +288,15 @@ export const RegisterPage = () => {
 
         {generalError && <ErrorBanner message={generalError} />}
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (currentStep < STEPS.length) {
+              handleNext();
+            }
+          }}
+          className="space-y-6"
+        >
           {/* ── STEP 1: Account Credentials ───────────────────── */}
           {currentStep === 1 && (
             <div className="space-y-4">
@@ -575,7 +583,8 @@ export const RegisterPage = () => {
               </button>
             ) : (
               <button
-                type="submit"
+                type="button"
+                onClick={handleSubmit}
                 disabled={isSubmitting}
                 className="inline-flex items-center justify-center gap-2 py-2.5 px-5 bg-zinc-950 hover:bg-zinc-800 disabled:bg-zinc-200 text-white disabled:text-zinc-500 font-semibold text-xs rounded-md shadow-sm transition-colors"
               >
