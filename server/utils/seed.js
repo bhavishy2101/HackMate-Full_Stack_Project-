@@ -10,6 +10,7 @@
 //   Solo User:   priya@hackmate.dev  / User@123
 // ============================================================
 require('dotenv').config();
+const dns = require('dns');
 const mongoose = require('mongoose');
 
 // Import all models
@@ -28,6 +29,9 @@ const bcrypt = require('bcryptjs');
 const seed = async () => {
   try {
     console.log('Connecting to MongoDB for seeding...');
+    if (process.env.MONGO_URI?.startsWith('mongodb+srv://')) {
+      dns.setServers(['8.8.8.8', '1.1.1.1']);
+    }
     await mongoose.connect(process.env.MONGO_URI);
     console.log('Connected to MongoDB');
 

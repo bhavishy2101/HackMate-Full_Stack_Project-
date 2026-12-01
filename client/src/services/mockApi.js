@@ -1198,6 +1198,15 @@ export const notificationsAPI = {
     return ok({ notifications: mine, unreadCount });
   },
 
+  // PATCH /notifications/:id/read
+  markRead: async (id) => {
+    await delay(100);
+    notifications = notifications.map((n) =>
+      n._id === id ? { ...n, read: true } : n
+    );
+    return ok({ message: 'Notification marked as read' });
+  },
+
   // PATCH /notifications/read-all
   markAllRead: async () => {
     await delay(150);

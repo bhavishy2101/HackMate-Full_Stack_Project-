@@ -67,6 +67,20 @@ export const NotificationProvider = ({ children }) => {
     };
   }, [socket, user?._id]);
 
+  const markAsRead = async (id) => {
+    setNotifications((prev) => {
+      const target = prev.find((n) => n._id === id);
+      if (!target || target.read) return prev;
+      setUnreadCount((c) => Math.max(0, c - 1));
+      return prev.map((n) => (n._id === id ? { ...n, read: true } : n));
+    });
+    try {
+      await notificationsAPI.markRead?.(id);
+    } catch {
+      // Local state already updated
+    }
+  };
+
   const markAllRead = async () => {
     try {
       await notificationsAPI.markAllRead();
@@ -85,6 +99,7 @@ export const NotificationProvider = ({ children }) => {
         unreadMessageCount,
         setUnreadMessageCount,
         fetchNotifications,
+        markAsRead,
         markAllRead,
       }}
     >
