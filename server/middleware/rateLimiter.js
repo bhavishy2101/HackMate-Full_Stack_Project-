@@ -6,10 +6,10 @@
 // ============================================================
 const rateLimit = require('express-rate-limit');
 
-// ── Auth limiter (login & register): 10 attempts per 15 min ───
+// ── Auth limiter (login & register): 50 attempts per 15 min ───
 const authLimiter = rateLimit({
   windowMs:        15 * 60 * 1000,
-  max:             10,
+  max:             50,
   standardHeaders: true,  // Returns 'RateLimit-*' headers (RFC 6585)
   legacyHeaders:   false, // Disables old 'X-RateLimit-*' headers
   handler: (req, res) => {
@@ -35,11 +35,11 @@ const hackathonSubmitLimiter = rateLimit({
   },
 });
 
-// ── General API limiter: 100 requests per 15 min ──────────────
+// ── General API limiter: 500 requests per 15 min ──────────────
 // Applied in server.js to ALL /api/* routes as a base protection
 const generalLimiter = rateLimit({
   windowMs:        15 * 60 * 1000,
-  max:             100,
+  max:             500,
   standardHeaders: true,
   legacyHeaders:   false,
   handler: (req, res) => {
