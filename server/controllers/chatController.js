@@ -17,12 +17,22 @@ const getConversations = asyncHandler(async (req, res) => {
     participantIds: userId,
   })
     .populate('participantIds', 'name avatarUrl')
-    .populate('teamId',         'name')
+    .populate('teamId',         'name leaderId members')
     .sort({ lastMessageAt: -1 });
+
+  // Filter out team chats where the user is no longer a member/leader
+  const authorizedConversations = conversations.filter((conv) => {
+    if (!conv.isTeamChat) return true;
+    if (!conv.teamId) return false;
+    const isLeader = conv.teamId.leaderId?.toString() === userId;
+    const isMember = Array.isArray(conv.teamId.members) &&
+      conv.teamId.members.some((m) => (m.userId || m).toString() === userId);
+    return isLeader || isMember;
+  });
 
   // Attach unread count for each conversation
   const conversationsWithUnread = await Promise.all(
-    conversations.map(async (conv) => {
+    authorizedConversations.map(async (conv) => {
       const unreadCount = await Message.countDocuments({
         conversationId: conv._id,
         readBy:         { $nin: [userId] }, // Messages not in readBy array for this user
