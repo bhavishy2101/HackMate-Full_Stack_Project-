@@ -1,11 +1,4 @@
-// ============================================================
-// HACKMATE SERVER ENTRY POINT
-// Starts the Express + Socket.IO server.
-// Order of middleware MATTERS:
-//   1. helmet (security headers)   2. cors   3. body parsers
-//   4. cookieParser   5. rateLimiter   6. routes   7. errorHandler
-// ============================================================
-require('dotenv').config(); // Must be first line to load .env
+﻿require('dotenv').config(); // Must be first line to load .env
 
 const express      = require('express');
 const http         = require('http');
@@ -19,7 +12,7 @@ const errorHandler   = require('./middleware/errorHandler');
 const { generalLimiter } = require('./middleware/rateLimiter');
 const socketHandler  = require('./sockets/socketHandler');
 
-// ── Route modules ─────────────────────────────────────────────
+// Route modules
 const authRoutes         = require('./routes/authRoutes');
 const userRoutes         = require('./routes/userRoutes');
 const hackathonRoutes    = require('./routes/hackathonRoutes');
@@ -31,10 +24,10 @@ const chatRoutes         = require('./routes/chatRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 const adminRoutes        = require('./routes/adminRoutes');
 
-// ── Connect to MongoDB Atlas ──────────────────────────────────
+// Connect to MongoDB Atlas
 connectDB();
 
-// ── Initialize Express app ────────────────────────────────────
+// Initialize Express app
 const app = express();
 
 // 1. SECURITY HEADERS - helmet sets X-Frame-Options, XSS protection, etc.
@@ -54,7 +47,7 @@ app.use(cookieParser());
 // 5. GENERAL RATE LIMITER - Applies 100 req/15min limit to all /api routes
 app.use('/api', generalLimiter);
 
-// ── Mount API routers ─────────────────────────────────────────
+// Mount API routers
 app.use('/api/auth',          authRoutes);
 app.use('/api/users',         userRoutes);
 app.use('/api/hackathons',    hackathonRoutes);
@@ -66,7 +59,7 @@ app.use('/api/conversations', chatRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/admin',         adminRoutes);
 
-// ── Health check (no auth needed) ─────────────────────────────
+// Health check (no auth needed)
 app.get('/api/health', (req, res) => {
   res.json({
     success:   true,
@@ -76,14 +69,14 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// ── GLOBAL ERROR HANDLER (must be last middleware registered) ─
+// GLOBAL ERROR HANDLER (must be last middleware registered)
 app.use(errorHandler);
 
-// ── Create HTTP server and attach Socket.IO ───────────────────
+// Create HTTP server and attach Socket.IO
 const server = http.createServer(app);
 socketHandler(server, corsOptions);
 
-// ── Start the server ──────────────────────────────────────────
+// Start the server
 const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => {
   console.log(

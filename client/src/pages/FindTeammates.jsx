@@ -1,13 +1,4 @@
-// ============================================================
-// FIND TEAMMATES PAGE COMPONENT
-// Dual discovery views:
-// 1. Smart Match Tab: deterministic 5-factor weighted algorithm recommendations
-//    for a selected team the user leads.
-// 2. Manual Search Tab: search by skill, preferred role, availability status,
-//    experience level, and city with pagination.
-// Clean edges, subtle border radius, Lucide icons, zero emojis
-// ============================================================
-import React, { useState, useEffect, useCallback } from 'react';
+﻿import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import {
   Sparkles,
@@ -49,12 +40,12 @@ export const FindTeammates = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // ── Smart Match state ──────────────────────────────────────
+  // Smart Match state
   const [myLedTeams, setMyLedTeams] = useState([]);
   const [selectedTeamId, setSelectedTeamId] = useState('');
   const [smartMatches, setSmartMatches] = useState([]);
 
-  // ── Manual Search state ────────────────────────────────────
+  // Manual Search state
   const [users, setUsers] = useState([]);
   const [pagination, setPagination] = useState({ page: 1, limit: 12, total: 0, totalPages: 1 });
   const [skillFilter, setSkillFilter] = useState(

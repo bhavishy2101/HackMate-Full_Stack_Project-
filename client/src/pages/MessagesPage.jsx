@@ -1,15 +1,4 @@
-// ============================================================
-// MESSAGES & REAL-TIME CHAT PAGE COMPONENT
-// Features:
-// - Live Socket.IO communication (1-to-1 DMs and Team rooms)
-// - Split-pane interface (Left: Conversation List, Right: Active Chat)
-// - Mobile responsive switcher: smooth back-button toggle
-// - Green dot live presence indicators (isUserOnline from SocketContext)
-// - Real-time typing indicators
-// - Instant auto-scroll to latest messages
-// - Auto message read status updating
-// ============================================================
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Shield, MessageSquare, Send, ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { chatAPI } from '../services/api';
@@ -105,7 +94,7 @@ export const MessagesPage = () => {
     }
   };
 
-  // ── Real-Time Socket Event Listeners ────────────────────────
+  // Real-Time Socket Event Listeners
   useEffect(() => {
     if (!socket) return;
 

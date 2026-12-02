@@ -1,9 +1,4 @@
-// ============================================================
-// HACKATHON CARD - White, Black & Bright Blue Modern Design
-// Features curated college/campus photography fallback,
-// crisp contrast, blue accent pills, and dual action bar.
-// ============================================================
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Calendar,

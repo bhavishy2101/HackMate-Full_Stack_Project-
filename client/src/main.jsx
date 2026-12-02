@@ -1,10 +1,4 @@
-// ============================================================
-// REACT ENTRY POINT
-// Wraps the app in all context providers.
-// Order matters: AuthProvider first, then SocketProvider (uses auth),
-// then NotificationProvider (uses socket).
-// ============================================================
-import React from 'react';
+﻿import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';

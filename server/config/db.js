@@ -1,9 +1,4 @@
-// ============================================================
-// DB CONFIG - MongoDB Atlas connection via Mongoose
-// Called once at server startup in server.js
-// Exits the process if connection fails (fail-fast strategy)
-// ============================================================
-const dns = require('dns');
+﻿const dns = require('dns');
 const mongoose = require('mongoose');
 
 const connectDB = async () => {

@@ -1,13 +1,4 @@
-// ============================================================
-// HACKATHON DETAILS PAGE COMPONENT
-// Features:
-// - Comprehensive event view with banner, dates, prize pool, rules
-// - Official external registration link (target="_blank" rel="noopener noreferrer")
-// - "Mark Interested" toggle
-// - Tabbed navigation: About, Rules, Eligibility & Recruiting Teams
-// - Clean edges, subtle border radius, Lucide icons, zero emojis
-// ============================================================
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   Trophy,

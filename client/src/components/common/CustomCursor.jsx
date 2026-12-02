@@ -1,12 +1,4 @@
-// ============================================================
-// CUSTOM CURSOR COMPONENT
-// Desktop pointer devices only (CSS media: pointer:fine)
-// - Inner dot (#custom-cursor-dot): 8px orange circle locked to clientX/Y
-// - Outer spring ring: 34px rounded square trailing with lerp damping
-// - Click feedback: scale 0.86 on mousedown
-// - Consistent appearance across the entire site (no label morphing)
-// ============================================================
-import { useEffect } from 'react';
+﻿import { useEffect } from 'react';
 
 const CustomCursor = () => {
   useEffect(() => {

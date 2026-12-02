@@ -1,8 +1,4 @@
-// ============================================================
-// LOADING SKELETON COMPONENT - Dark Zinc Design System
-// Uses .skeleton class from index.css (dark shimmer)
-// ============================================================
-import React from 'react';
+﻿import React from 'react';
 
 export const LoadingSkeleton = ({ type = 'card', count = 3 }) => {
   const items = Array.from({ length: count }, (_, i) => i);

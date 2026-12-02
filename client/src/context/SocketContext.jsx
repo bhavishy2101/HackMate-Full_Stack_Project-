@@ -1,7 +1,4 @@
-// ============================================================
-// SOCKET CONTEXT - Mock-aware
-// ============================================================
-// In MOCK MODE (VITE_USE_MOCK=true):
+﻿// In MOCK MODE (VITE_USE_MOCK=true):
 //   • Socket.IO is never connected (no server to connect to).
 //   • socket is always null; isUserOnline() always returns false.
 //   • This prevents the "WebSocket connection refused" console
@@ -10,11 +7,9 @@
 // In PRODUCTION MODE (VITE_USE_MOCK=false):
 //   • Normal Socket.IO lifecycle: connects on login, disconnects
 //     on logout, tracks online presence via user_online events.
-// ============================================================
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useAuth } from './AuthContext';
 
-// Read the demo flag once at module load time
 const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
 
 const SocketContext = createContext(null);
@@ -25,16 +20,11 @@ export const SocketProvider = ({ children }) => {
   const [onlineUsers, setOnlineUsers] = useState(new Set());
 
   useEffect(() => {
-    // ── Mock mode: skip Socket.IO entirely ──────────────────
     if (USE_MOCK) {
-      // No socket needed - all real-time features are simulated
-      // through optimistic UI updates in mockApi.js
       return;
     }
 
-    // ── Production mode: manage Socket.IO lifecycle ──────────
     if (!user) {
-      // User logged out - disconnect existing socket
       if (socket) {
         socket.disconnect();
         setSocket(null);
@@ -42,8 +32,6 @@ export const SocketProvider = ({ children }) => {
       return;
     }
 
-    // Dynamically import socket.io-client only in production mode
-    // to avoid bundling it unnecessarily during demo.
     import('socket.io-client').then(({ io }) => {
       const token = localStorage.getItem('hackmate_auth_token');
       const newSocket = io(import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000', {
@@ -56,7 +44,6 @@ export const SocketProvider = ({ children }) => {
         console.log('Socket.IO connected:', newSocket.id);
       });
 
-      // Track online presence
       newSocket.on('user_online',  ({ userId }) =>
         setOnlineUsers((prev) => new Set([...prev, userId]))
       );
@@ -77,7 +64,6 @@ export const SocketProvider = ({ children }) => {
     };
   }, [user?._id]); // Re-run only when the logged-in user changes
 
-  // Helper used by MessagesPage to show green dot next to online users
   const isUserOnline = (userId) => onlineUsers.has(userId?.toString());
 
   return (

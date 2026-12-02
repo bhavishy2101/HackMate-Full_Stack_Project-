@@ -1,9 +1,4 @@
-// ============================================================
-// LANDING PAGE - Minimal Electric Studio Blue & White Design
-// Inspired by studio&more and BeLanguageSchool:
-// Calm, stress-free, generous whitespace, pill CTAs, Talina display
-// ============================================================
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import useDocumentTitle from '../hooks/useDocumentTitle';

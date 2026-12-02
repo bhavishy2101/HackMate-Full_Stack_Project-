@@ -1,15 +1,4 @@
-// ============================================================
-// DATABASE SEED SCRIPT
-// Run with: npm run seed (from /server directory)
-// Clears existing data and inserts realistic demo data.
-// Creates 3 demo accounts for grading/live demo.
-//
-// DEMO CREDENTIALS:
-//   Admin:       admin@hackmate.dev  / Admin@123
-//   Team Leader: aarav@hackmate.dev  / User@123
-//   Solo User:   priya@hackmate.dev  / User@123
-// ============================================================
-require('dotenv').config();
+﻿require('dotenv').config();
 const dns = require('dns');
 const mongoose = require('mongoose');
 
@@ -34,7 +23,7 @@ const seed = async () => {
     await mongoose.connect(process.env.MONGO_URI);
     console.log('Connected to MongoDB');
 
-    // ── Idempotent: Clear all existing data first ──────────
+    // Idempotent: Clear all existing data first
     console.log('Clearing existing data...');
     await Promise.all([
       User.deleteMany({}), Hackathon.deleteMany({}), Team.deleteMany({}),
@@ -44,11 +33,11 @@ const seed = async () => {
     ]);
     console.log('Existing data cleared');
 
-    // ── Hash passwords ─────────────────────────────────────
+    // Hash passwords
     const adminHash   = await bcrypt.hash('Admin@123', 10);
     const userHash    = await bcrypt.hash('User@123', 10);
 
-    // ── CREATE USERS ───────────────────────────────────────
+    // CREATE USERS
     console.log('Creating demo users...');
 
     const admin = await User.create({
@@ -165,7 +154,7 @@ const seed = async () => {
 
     console.log(' Created 6 demo users');
 
-    // ── CREATE HACKATHONS ──────────────────────────────────
+    // CREATE HACKATHONS
     console.log(' Creating hackathons...');
     const sih = await Hackathon.create({
       title: 'Smart India Hackathon 2026',
@@ -318,7 +307,7 @@ const seed = async () => {
 
     console.log(' Created 7 hackathons (4 approved, 3 pending)');
 
-    // ── CREATE TEAMS ───────────────────────────────────────
+    // CREATE TEAMS
     console.log(' Creating teams...');
     const neuralNinjas = await Team.create({
       name: 'Neural Ninjas',
@@ -371,7 +360,7 @@ const seed = async () => {
 
     console.log(' Created 3 teams');
 
-    // ── CREATE CONVERSATIONS & MESSAGES ───────────────────
+    // CREATE CONVERSATIONS & MESSAGES
     console.log(' Creating conversations...');
     const teamChat = await Conversation.create({
       participantIds: [aarav._id],
@@ -398,7 +387,7 @@ const seed = async () => {
     ]);
     console.log(' Created conversations and messages');
 
-    // ── CREATE APPLICATIONS ────────────────────────────────
+    // CREATE APPLICATIONS
     console.log(' Creating applications...');
     const app1 = await TeamApplication.create({
       teamId:          neuralNinjas._id,
@@ -418,7 +407,7 @@ const seed = async () => {
 
     console.log(' Created 2 pending applications for Neural Ninjas');
 
-    // ── CREATE INVITATION ──────────────────────────────────
+    // CREATE INVITATION
     console.log(' Creating invitation...');
     const invite = await Invitation.create({
       senderId:    aarav._id,
@@ -430,7 +419,7 @@ const seed = async () => {
     });
     console.log(' Created invitation');
 
-    // ── CREATE NOTIFICATIONS ───────────────────────────────
+    // CREATE NOTIFICATIONS
     console.log(' Creating notifications...');
     await Notification.insertMany([
       {
@@ -460,7 +449,7 @@ const seed = async () => {
     ]);
     console.log(' Created 3 notifications');
 
-    // ── PRINT SUMMARY ──────────────────────────────────────
+    // PRINT SUMMARY
     console.log('\n+------------------------------------------------+');
     console.log('|            HACKMATE SEED COMPLETE!             |');
     console.log('+------------------------------------------------+');

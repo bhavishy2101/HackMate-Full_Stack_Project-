@@ -1,9 +1,4 @@
-// ============================================================
-// ADMIN DASHBOARD COMPONENT - Light Monochrome Design System
-// Descriptive analytics, moderation queue, incident governance,
-// and searchable user directory.
-// ============================================================
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import {
   BarChart3,
   ShieldCheck,

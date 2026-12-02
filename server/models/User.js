@@ -1,12 +1,6 @@
-// ============================================================
-// USER MODEL
-// Central model - almost every other model references User.
-// passwordHash is excluded from queries by default (select:false).
-// Skills are embedded sub-documents (not referenced) for fast matching.
-// ============================================================
-const mongoose = require('mongoose');
+﻿const mongoose = require('mongoose');
 
-// ── Sub-schema: Individual skill with proficiency level ───────
+// Sub-schema: Individual skill with proficiency level
 const skillSchema = new mongoose.Schema({
   name:  { type: String, required: true, trim: true },
   level: {
@@ -18,7 +12,7 @@ const skillSchema = new mongoose.Schema({
 
 const userSchema = new mongoose.Schema(
   {
-    // ── Identity ─────────────────────────────────────────────
+    // Identity
     name: {
       type:     String,
       required: [true, 'Name is required'],
@@ -43,7 +37,7 @@ const userSchema = new mongoose.Schema(
       default: 'participant',
     },
 
-    // ── Profile ───────────────────────────────────────────────
+    // Profile
     avatarUrl: {
       type:    String,
       default: '', // Empty string = use initials badge fallback in UI
@@ -60,7 +54,7 @@ const userSchema = new mongoose.Schema(
       default:   '',
     },
 
-    // ── Skills & Roles (used by Smart Matching Engine) ────────
+    // Skills & Roles (used by Smart Matching Engine)
     skills: [skillSchema], // Embedded array of { name, level }
     preferredRoles: [{
       type: String,
@@ -75,7 +69,7 @@ const userSchema = new mongoose.Schema(
       default: 'Beginner',
     },
 
-    // ── Availability (used by Smart Matching Engine) ──────────
+    // Availability (used by Smart Matching Engine)
     availability: {
       type:    String,
       enum:    ['Available', 'Busy', 'In a Team'],
@@ -83,13 +77,13 @@ const userSchema = new mongoose.Schema(
     },
     lookingForTeam: { type: Boolean, default: true },
 
-    // ── Hackathon Interests (references) ─────────────────────
+    // Hackathon Interests (references)
     interestedHackathons: [{
       type: mongoose.Schema.Types.ObjectId,
       ref:  'Hackathon',
     }],
 
-    // ── Social Links ──────────────────────────────────────────
+    // Social Links
     links: {
       github:    { type: String, default: '' },
       linkedin:  { type: String, default: '' },
@@ -101,7 +95,7 @@ const userSchema = new mongoose.Schema(
   }
 );
 
-// ── Indexes for fast teammate searching ───────────────────────
+// Indexes for fast teammate searching
 // Used by /api/users?skill=React&availability=Available&city=Mumbai
 userSchema.index({ 'skills.name': 1 });
 userSchema.index({ availability: 1 });

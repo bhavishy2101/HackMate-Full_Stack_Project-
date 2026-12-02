@@ -1,10 +1,4 @@
-// ============================================================
-// ADMIN CONTROLLER
-// Analytics with MongoDB Aggregation Pipelines (Recharts data),
-// hackathon moderation queue, and user/report management.
-// All routes require protect + restrictTo('admin') middleware.
-// ============================================================
-const Hackathon = require('../models/Hackathon');
+﻿const Hackathon = require('../models/Hackathon');
 const User      = require('../models/User');
 const Team      = require('../models/Team');
 const TeamApplication = require('../models/TeamApplication');
@@ -12,7 +6,7 @@ const Notification = require('../models/Notification');
 const AppError  = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 
-// ── GET /api/admin/analytics ──────────────────────────────────
+// GET /api/admin/analytics
 // Runs multiple MongoDB Aggregation Pipelines for the Recharts dashboard
 const getAnalytics = asyncHandler(async (req, res) => {
   // Pipeline 1: Top in-demand vs available skills
@@ -84,7 +78,7 @@ const getAnalytics = asyncHandler(async (req, res) => {
   });
 });
 
-// ── GET /api/admin/hackathons/pending ─────────────────────────
+// GET /api/admin/hackathons/pending
 const getPendingHackathons = asyncHandler(async (req, res) => {
   const hackathons = await Hackathon.find({ approvalStatus: 'Pending' })
     .populate('submittedBy', 'name email college')
@@ -93,7 +87,7 @@ const getPendingHackathons = asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: { hackathons } });
 });
 
-// ── PATCH /api/admin/hackathons/:id/moderate ──────────────────
+// PATCH /api/admin/hackathons/:id/moderate
 const moderateHackathon = asyncHandler(async (req, res, next) => {
   const { status, rejectionReason } = req.body; // status: 'Approved' | 'Rejected'
 
@@ -109,7 +103,7 @@ const moderateHackathon = asyncHandler(async (req, res, next) => {
 
   if (!hackathon) return next(new AppError('Hackathon not found.', 404));
 
-  // ── Notify the submitter of the moderation decision ───────
+  // Notify the submitter of the moderation decision
   const notification = await Notification.create({
     recipientId:     hackathon.submittedBy,
     type:            'HACKATHON_MODERATION',
@@ -131,7 +125,7 @@ const moderateHackathon = asyncHandler(async (req, res, next) => {
   });
 });
 
-// ── GET /api/admin/users ──────────────────────────────────────
+// GET /api/admin/users
 const getUsers = asyncHandler(async (req, res) => {
   const { page = 1, limit = 20, q } = req.query;
   const query = q

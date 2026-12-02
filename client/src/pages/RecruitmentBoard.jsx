@@ -1,13 +1,4 @@
-// ============================================================
-// RECRUITMENT BOARD PAGE COMPONENT
-// Features:
-// - Search & filters: Hackathon filter, Skill filter, Open Role selector
-// - Grid of TeamCards showing roster progress & open positions
-// - Quick "Apply to Role" modal allowing users to choose an open slot
-//   and write their custom application pitch
-// - Clean edges, subtle border radius, Lucide icons, zero emojis
-// ============================================================
-import React, { useState, useEffect, useCallback } from 'react';
+﻿import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Users, Plus, Search, Send, X, Briefcase, Filter } from 'lucide-react';
 import { teamsAPI, hackathonsAPI } from '../services/api';

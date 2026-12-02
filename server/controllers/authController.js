@@ -1,17 +1,11 @@
-// ============================================================
-// AUTH CONTROLLER
-// Handles: register, login, logout, getMe
-// JWT is stored in an httpOnly cookie (secure, not accessible by JS).
-// Passwords are hashed with bcryptjs (10 salt rounds).
-// ============================================================
-const bcrypt = require('bcryptjs');
+﻿const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const Notification = require('../models/Notification');
 const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 
-// ── Helper: Create and send JWT cookie ───────────────────────
+// Helper: Create and send JWT cookie
 // Sets httpOnly cookie so JS cannot access the token (XSS protection)
 const sendTokenCookie = (user, statusCode, res) => {
   const token = jwt.sign(
@@ -40,7 +34,7 @@ const sendTokenCookie = (user, statusCode, res) => {
   });
 };
 
-// ── POST /api/auth/register ───────────────────────────────────
+// POST /api/auth/register
 // Validated by express-validator chains in authRoutes.js
 const ALLOWED_ROLES = new Set([
   'Frontend', 'Backend', 'Full Stack', 'UI/UX Designer',
@@ -118,7 +112,7 @@ const register = asyncHandler(async (req, res, next) => {
   sendTokenCookie(newUser, 201, res);
 });
 
-// ── POST /api/auth/login ──────────────────────────────────────
+// POST /api/auth/login
 const login = asyncHandler(async (req, res, next) => {
   const { email, password } = req.body;
 
@@ -138,7 +132,7 @@ const login = asyncHandler(async (req, res, next) => {
   sendTokenCookie(user, 200, res);
 });
 
-// ── POST /api/auth/logout ─────────────────────────────────────
+// POST /api/auth/logout
 const logout = asyncHandler(async (req, res) => {
   const isProd = process.env.NODE_ENV === 'production';
   // Clear the cookie by setting it to expire immediately
@@ -151,7 +145,7 @@ const logout = asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, message: 'Logged out successfully.' });
 });
 
-// ── GET /api/auth/me ──────────────────────────────────────────
+// GET /api/auth/me
 // Returns the currently authenticated user's profile
 const getMe = asyncHandler(async (req, res) => {
   // req.user is populated by the protect middleware

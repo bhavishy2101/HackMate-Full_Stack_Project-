@@ -1,10 +1,4 @@
-// ============================================================
-// 404 NOT FOUND PAGE COMPONENT
-// Catch-all route (*) handler.
-// Renders clean visual error illustration with working
-// navigation buttons back to Home or Hackathon Explorer.
-// ============================================================
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { Compass, Home, ArrowLeft } from 'lucide-react';
 import useDocumentTitle from '../hooks/useDocumentTitle';

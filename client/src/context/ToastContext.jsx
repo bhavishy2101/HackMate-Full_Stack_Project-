@@ -1,9 +1,4 @@
-// ============================================================
-// TOAST CONTEXT
-// Wraps react-hot-toast and provides a consistent toast API.
-// Usage: const { showSuccess, showError } = useToast()
-// ============================================================
-import React, { createContext, useContext } from 'react';
+﻿import React, { createContext, useContext } from 'react';
 import toast, { Toaster } from 'react-hot-toast';
 
 const ToastContext = createContext(null);

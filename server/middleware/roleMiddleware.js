@@ -1,10 +1,4 @@
-// ============================================================
-// ROLE MIDDLEWARE - Role-Based Access Control (RBAC)
-// Checks req.user.role against the allowed roles list.
-// Always use AFTER protect middleware (requires req.user to be set).
-// Usage: router.get('/admin-only', protect, restrictTo('admin'), handler)
-// ============================================================
-const AppError = require('../utils/AppError');
+﻿const AppError = require('../utils/AppError');
 
 /**
  * restrictTo - Returns middleware that only allows specified roles.

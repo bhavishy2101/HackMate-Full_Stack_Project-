@@ -1,12 +1,4 @@
-// ============================================================
-// SUBMIT HACKATHON PAGE COMPONENT
-// Features:
-// - Validated submission form (Title, Organizer, Dates, Mode, Prize Pool)
-// - Multer + Cloudinary streaming banner upload via FileUploadDropzone
-// - Submissions start as 'Pending' for participants, 'Approved' for Admins
-// - "My Submissions" table showing moderation statuses & rejection reasons
-// ============================================================
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Edit2, AlertCircle, X, FileText, Eye, Trash2 } from 'lucide-react';
 import { hackathonsAPI } from '../services/api';

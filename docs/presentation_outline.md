@@ -17,12 +17,12 @@
 ## Slide 3: System Architecture & Data Flow
 - Frontend SPA with React Context (Auth, Socket, Notification, Toast)
 - Express REST API with security middleware: Helmet, CORS credentials, rate limiting
-- MongoDB Atlas with 10 relational Mongoose models
+- MongoDB Atlas with 9 relational Mongoose models
 - WebSockets via Socket.IO for real-time chat & notifications
 - Multer + Cloudinary streaming buffer architecture for zero-disk uploads
 
 ## Slide 4: Database ER Design
-- Highlighting relationships: User, Hackathon, Team, TeamApplication, Invitation, Conversation, Message, Notification, Report
+- Highlighting relationships: User, Hackathon, Team, TeamApplication, Invitation, Conversation, Message, Notification
 - Unique compound indexes preventing duplicate applications and spam
 - Full-text search indexes on Hackathon model
 
@@ -32,7 +32,7 @@
 - Server-side multi-parameter filtering and pagination
 - Shimmer loading skeletons, empty states with clear action triggers, and error retry banners
 
-## Slide 6: The 4 Advanced Features Beyond MERN (Part C)
+## Slide 6: Advanced Features
 1. **Real-Time Communication (Socket.IO):** Authenticated rooms for 1-to-1 and team chats + live toast notifications on application status changes.
 2. **File Uploads & Cloud Storage (Multer + Cloudinary):** Memory buffer streaming with MIME type and 5MB size validation, automatic webp format optimization (`f_auto, q_auto`).
 3. **Rate Limiting (express-rate-limit):** Sensitive endpoint protection on login/register and hackathon creation with HTTP 429 response and Retry-After headers.

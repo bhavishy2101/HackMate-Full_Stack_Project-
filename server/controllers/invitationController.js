@@ -1,15 +1,10 @@
-// ============================================================
-// INVITATION CONTROLLER
-// Team leaders invite candidates discovered via Smart Match.
-// Opposite flow to applications: leader → candidate.
-// ============================================================
-const Invitation   = require('../models/Invitation');
+﻿const Invitation   = require('../models/Invitation');
 const Team         = require('../models/Team');
 const Notification = require('../models/Notification');
 const AppError     = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 
-// ── POST /api/invitations ─────────────────────────────────────
+// POST /api/invitations
 const sendInvitation = asyncHandler(async (req, res, next) => {
   const { receiverId, teamId, roleOffered, message } = req.body;
 
@@ -26,7 +21,7 @@ const sendInvitation = asyncHandler(async (req, res, next) => {
     message: message || `You have been invited to join team "${team.name}"!`,
   });
 
-  // ── Notify receiver ───────────────────────────────────────
+  // Notify receiver
   const notification = await Notification.create({
     recipientId:     receiverId,
     type:            'INVITATION',
@@ -42,7 +37,7 @@ const sendInvitation = asyncHandler(async (req, res, next) => {
   res.status(201).json({ success: true, message: 'Invitation sent!', data: { invitation } });
 });
 
-// ── GET /api/invitations/my ───────────────────────────────────
+// GET /api/invitations/my
 const getMyInvitations = asyncHandler(async (req, res) => {
   const userId = req.user.id;
   const [received, sent] = await Promise.all([
@@ -58,7 +53,7 @@ const getMyInvitations = asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: { received, sent } });
 });
 
-// ── PATCH /api/invitations/:id ────────────────────────────────
+// PATCH /api/invitations/:id
 const respondToInvitation = asyncHandler(async (req, res, next) => {
   const { status } = req.body; // 'Accepted' or 'Declined'
 

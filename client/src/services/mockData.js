@@ -1,7 +1,4 @@
-// ============================================================
-// MOCK DATA - HackMate Demo Mode
-// ============================================================
-// This file holds all in-memory seed data that mirrors the
+﻿// This file holds all in-memory seed data that mirrors the
 // server's seed.js so the app can run entirely in the browser
 // without a MongoDB connection or Express server.
 //
@@ -21,11 +18,11 @@
 //   MOCK_ANALYTICS        - KPIs for admin dashboard
 // ============================================================
 
-// ── Helpers ─────────────────────────────────────────────────
+// Helpers
 const daysAgo  = (n) => new Date(Date.now() - n * 86_400_000).toISOString();
 const daysAhead = (n) => new Date(Date.now() + n * 86_400_000).toISOString();
 
-// ── Users ────────────────────────────────────────────────────
+// Users
 // Password shown in comments only; actual auth is done by string compare
 // admin@hackmate.dev  → Admin@123
 // aarav@hackmate.dev  → User@123
@@ -236,7 +233,7 @@ export const MOCK_USERS = [
   },
 ];
 
-// ── Hackathons ───────────────────────────────────────────────
+// Hackathons
 export const MOCK_HACKATHONS = [
   {
     _id:          'hack_sih',
@@ -394,7 +391,7 @@ export const MOCK_HACKATHONS = [
     interestedCount: 195,
     createdAt:    daysAgo(12),
   },
-  // ── 3 pending (admin must review) ───────────────────────────
+  // 3 pending (admin must review)
   {
     _id:          'hack_pending_1',
     title:        'HealthTech Innovators 2025',
@@ -463,7 +460,7 @@ export const MOCK_HACKATHONS = [
   },
 ];
 
-// ── Teams ────────────────────────────────────────────────────
+// Teams
 // memberIds are stored as plain user objects (populated) for easy rendering
 export const MOCK_TEAMS = [
   {
@@ -536,7 +533,7 @@ export const MOCK_TEAMS = [
   },
 ];
 
-// ── Applications (join requests) ─────────────────────────────
+// Applications (join requests)
 // applicantId → user object, teamId → team object
 export const MOCK_APPLICATIONS = [
   {
@@ -568,7 +565,7 @@ export const MOCK_APPLICATIONS = [
   },
 ];
 
-// ── Invitations ───────────────────────────────────────────────
+// Invitations
 export const MOCK_INVITATIONS = [
   {
     _id:         'inv_1',
@@ -581,7 +578,7 @@ export const MOCK_INVITATIONS = [
   },
 ];
 
-// ── Notifications ─────────────────────────────────────────────
+// Notifications
 // Each notification has a recipientId so we can filter per user
 export const MOCK_NOTIFICATIONS = [
   // Priya's notifications
@@ -669,7 +666,7 @@ export const MOCK_NOTIFICATIONS = [
   },
 ];
 
-// ── Conversations + Messages ──────────────────────────────────
+// Conversations + Messages
 export const MOCK_CONVERSATIONS = [
   {
     _id:            'conv_1',
@@ -717,7 +714,7 @@ export const MOCK_MESSAGES = {
   ],
 };
 
-// ── Reports ───────────────────────────────────────────────────
+// Reports
 export const MOCK_REPORTS = [
   {
     _id:          'report_1',
@@ -743,7 +740,7 @@ export const MOCK_REPORTS = [
   },
 ];
 
-// ── Admin Analytics ───────────────────────────────────────────
+// Admin Analytics
 export const MOCK_ANALYTICS = {
   // KPI counters
   totalUsers:         6,
@@ -794,7 +791,7 @@ export const MOCK_ANALYTICS = {
   ],
 };
 
-// ── Password validation helper ────────────────────────────────
+// Password validation helper
 // Used by mockApi.login to verify credentials
 export const checkPassword = (email, password) => {
   const user = MOCK_USERS.find((u) => u.email.toLowerCase() === email.toLowerCase());

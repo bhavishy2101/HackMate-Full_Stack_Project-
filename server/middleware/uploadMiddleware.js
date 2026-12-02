@@ -1,11 +1,4 @@
-// ============================================================
-// UPLOAD MIDDLEWARE - Multer + Cloudinary streaming
-// Flow: HTTP multipart request → Multer (memoryStorage) →
-//       buffer in memory → streamifier → Cloudinary upload stream
-// Validates: MIME type (jpeg/png/webp only) + max 5MB file size
-// Never writes to disk - all data stays in memory then to cloud
-// ============================================================
-const multer      = require('multer');
+﻿const multer      = require('multer');
 const cloudinary  = require('../config/cloudinary');
 const streamifier = require('streamifier');
 const AppError    = require('../utils/AppError');

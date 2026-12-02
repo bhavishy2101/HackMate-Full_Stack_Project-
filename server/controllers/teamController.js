@@ -1,9 +1,4 @@
-// ============================================================
-// TEAM CONTROLLER
-// Handles: recruitment board listing, team CRUD, auto-creates
-//          a Conversation room when a new team is created.
-// ============================================================
-const Team         = require('../models/Team');
+﻿const Team         = require('../models/Team');
 const Conversation = require('../models/Conversation');
 const AppError     = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
@@ -46,7 +41,7 @@ const getTeamById = asyncHandler(async (req, res, next) => {
   res.status(200).json({ success: true, data: { team } });
 });
 
-// ── POST /api/teams ───────────────────────────────────────────
+// POST /api/teams
 // Creates a team and automatically creates a team conversation room
 const createTeam = asyncHandler(async (req, res, next) => {
   if (req.user.role === 'admin') {
@@ -63,7 +58,7 @@ const createTeam = asyncHandler(async (req, res, next) => {
     memberIds: [req.user.id], // Leader is the first member
   });
 
-  // ── Auto-create team group chat conversation ─────────────
+  // Auto-create team group chat conversation
   await Conversation.create({
     participantIds: [req.user.id],
     teamId:         team._id,

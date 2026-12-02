@@ -105,7 +105,7 @@ erDiagram
 
 ---
 
-## 5. The 4 Mandatory Advanced Features (Part C — 20% Rubric)
+## 5. Advanced Features
 
 | # | Advanced Feature | Technical Implementation | How to Demonstrate Live During Presentation |
 | :--- | :--- | :--- | :--- |
@@ -168,7 +168,7 @@ $$\text{Score} = 0.40S + 0.25H + 0.15R + 0.10L + 0.10A$$
 
 ---
 
-## 8. Production Polish & UI/UX Standards Checklist (Section 5 Verification)
+## 8. UI/UX & Engineering Standards
 
 - [x] **No Horizontal Scrolling:** Applied `overflow-x-hidden max-w-[100vw]` on `html`, `body`, and layout wrappers. Skill tags and URLs use `break-words` and `truncate`.
 - [x] **Interactive Mobile Menu:** Sticky `Navbar` with hamburger toggle (`md:hidden`) that opens a smooth slide-down drawer with notifications, links, and user actions. Auto-closes on route change.

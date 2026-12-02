@@ -1,14 +1,7 @@
-// ============================================================
-// CORS OPTIONS
-// Restricts API to the known frontend origin(s).
-// credentials: true is required for httpOnly cookie JWT auth.
-// Applied in server.js via app.use(cors(corsOptions))
-// ============================================================
-const allowedOrigins = [
+﻿const allowedOrigins = [
   ...(process.env.NODE_ENV !== 'production'
     ? ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:3000']
     : []),
-  'https://hackk-mate.vercel.app',
   process.env.CLIENT_URL,
 ].filter(Boolean);
 

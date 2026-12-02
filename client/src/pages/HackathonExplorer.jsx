@@ -1,12 +1,4 @@
-// ============================================================
-// HACKATHON EXPLORER PAGE COMPONENT — Dark Zinc Design System
-// Features:
-// - Multi-field search & filters: keyword, mode, eventStatus, city, saved/interested
-// - Interested hackathons automatically appear first
-// - Instant optimistic interest bookmarking synced with AuthContext
-// - Server-side pagination controls
-// ============================================================
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+﻿import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Search, Plus, Bookmark, Calendar, MapPin, X } from 'lucide-react';
 import { hackathonsAPI } from '../services/api';

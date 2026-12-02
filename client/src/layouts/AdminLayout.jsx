@@ -1,11 +1,4 @@
-// ============================================================
-// ADMIN LAYOUT COMPONENT
-// Enforces role: 'admin' access control.
-// - If user is not authenticated: redirects to /login
-// - If user.role !== 'admin': redirects to /dashboard with warning
-// - If admin: renders Navbar with Admin Portal badge, content, and Footer
-// ============================================================
-import React from 'react';
+﻿import React from 'react';
 import { Navigate, Outlet, Link, useLocation } from 'react-router-dom';
 import { Shield } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';

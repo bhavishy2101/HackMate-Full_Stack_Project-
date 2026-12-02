@@ -1,11 +1,4 @@
-// ============================================================
-// PROTECTED LAYOUT COMPONENT
-// Enforces user authentication for private routes.
-// - If AuthContext is loading: renders full-page loading spinner
-// - If not authenticated: redirects to /login (preserving intended destination)
-// - If authenticated: renders Navbar, responsive container, and Footer
-// ============================================================
-import React from 'react';
+﻿import React from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/common/Navbar';

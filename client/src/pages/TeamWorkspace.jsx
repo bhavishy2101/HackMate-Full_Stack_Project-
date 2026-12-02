@@ -1,16 +1,4 @@
-// ============================================================
-// TEAM WORKSPACE PAGE COMPONENT
-// Features:
-// - Comprehensive team view: hackathon details, roster, open positions
-// - Member list with profile shortcuts and skill badges
-// - Visitor application modal trigger
-// - Team Leader Management Panel (resource-based permission):
-//   * Review pending applications with 1-click Accept / Reject
-//   * View Top Smart Match recommendations for this team
-//   * Direct link to Team Chat room
-// - Clean edges, subtle border radius, Lucide icons, zero emojis
-// ============================================================
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   Target,

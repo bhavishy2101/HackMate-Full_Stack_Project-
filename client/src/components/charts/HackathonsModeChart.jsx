@@ -1,7 +1,4 @@
-// ============================================================
-// HACKATHONS MODE CHART COMPONENT (Recharts) - Dark Zinc
-// ============================================================
-import React from 'react';
+﻿import React from 'react';
 import {
   ResponsiveContainer,
   PieChart,

@@ -1,8 +1,4 @@
-// ============================================================
-// CLIENT-SIDE UTILITY HELPERS
-// date formatters, Cloudinary URL optimizer, validators, etc.
-// ============================================================
-
+﻿
 /**
  * formatDate - Formats a date string for display.
  * @param {string|Date} date

@@ -1,7 +1,4 @@
-// ============================================================
-// ERROR BANNER COMPONENT - Dark Zinc Design System
-// ============================================================
-import React from 'react';
+﻿import React from 'react';
 import { AlertCircle, RefreshCw } from 'lucide-react';
 
 export const ErrorBanner = ({

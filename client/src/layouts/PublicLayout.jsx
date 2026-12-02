@@ -1,10 +1,4 @@
-// ============================================================
-// PUBLIC LAYOUT COMPONENT
-// Standard layout for public pages (Landing, Login, Hackathons list, etc.)
-// Includes Navbar, main container with responsive padding, and Footer.
-// Enforces max-w-[100vw] and overflow-x-hidden to prevent mobile overflow.
-// ============================================================
-import React from 'react';
+﻿import React from 'react';
 import { Outlet } from 'react-router-dom';
 import Navbar from '../components/common/Navbar';
 import Footer from '../components/common/Footer';

@@ -1,7 +1,4 @@
-// ============================================================
-// SKILL SELECTOR COMPONENT - Dark Zinc Design System
-// ============================================================
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Plus, X } from 'lucide-react';
 import { getSkillLevelColor } from '../../utils/helpers';
 

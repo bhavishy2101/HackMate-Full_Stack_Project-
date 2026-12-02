@@ -1,18 +1,11 @@
-// ============================================================
-// APPLICATION CONTROLLER
-// Apply to a team, list own applications, accept/reject applications.
-// On accept: adds member to team, adds to team conversation,
-//            auto-marks team Full if maxSize is reached,
-//            and emits live Socket.IO notification.
-// ============================================================
-const TeamApplication = require('../models/TeamApplication');
+﻿const TeamApplication = require('../models/TeamApplication');
 const Team            = require('../models/Team');
 const Conversation    = require('../models/Conversation');
 const Notification    = require('../models/Notification');
 const AppError        = require('../utils/AppError');
 const asyncHandler    = require('../utils/asyncHandler');
 
-// ── POST /api/teams/:id/apply ─────────────────────────────────
+// POST /api/teams/:id/apply
 const applyToTeam = asyncHandler(async (req, res, next) => {
   const teamId    = req.params.id;
   const applicantId = req.user.id;
@@ -43,7 +36,7 @@ const applyToTeam = asyncHandler(async (req, res, next) => {
     teamId, applicantId, positionApplied, message,
   });
 
-  // ── Notify the team leader via DB + live Socket.IO push ──
+  // Notify the team leader via DB + live Socket.IO push
   const notification = await Notification.create({
     recipientId:     team.leaderId,
     type:            'NEW_APPLICATION',
@@ -60,7 +53,7 @@ const applyToTeam = asyncHandler(async (req, res, next) => {
   res.status(201).json({ success: true, message: 'Application submitted!', data: { application } });
 });
 
-// ── GET /api/applications/my ──────────────────────────────────
+// GET /api/applications/my
 // Returns both: applications I sent AND applications for teams I lead
 const getMyApplications = asyncHandler(async (req, res) => {
   const userId = req.user.id;
@@ -87,7 +80,7 @@ const getMyApplications = asyncHandler(async (req, res) => {
   });
 });
 
-// ── PATCH /api/applications/:id ───────────────────────────────
+// PATCH /api/applications/:id
 // Team leader accepts or rejects an application
 const updateApplicationStatus = asyncHandler(async (req, res, next) => {
   const { status } = req.body; // 'Accepted' or 'Rejected'
@@ -131,7 +124,7 @@ const updateApplicationStatus = asyncHandler(async (req, res, next) => {
     );
   }
 
-  // ── Notify the applicant of the decision ─────────────────
+  // Notify the applicant of the decision
   const notification = await Notification.create({
     recipientId:     application.applicantId,
     type:            'APPLICATION_STATUS',

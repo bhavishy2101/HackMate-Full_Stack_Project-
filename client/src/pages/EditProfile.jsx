@@ -1,15 +1,4 @@
-// ============================================================
-// EDIT PROFILE PAGE COMPONENT
-// Features:
-// - Cloudinary avatar image upload via Multer memory buffer
-// - Name, college, course/degree, bio, location editor
-// - Availability state and lookingForTeam toggle
-// - Interactive SkillSelector with proficiency level support
-// - Preferred roles selector (multi-select badges)
-// - Verified social links editor (GitHub, LinkedIn, Portfolio)
-// - Danger zone: account deletion confirmation modal
-// ============================================================
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Check, AlertTriangle } from 'lucide-react';
 import { usersAPI } from '../services/api';

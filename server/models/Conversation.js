@@ -1,11 +1,4 @@
-// ============================================================
-// CONVERSATION MODEL
-// Can be either a 1-to-1 DM (isTeamChat: false) or a Team group chat.
-// Every team auto-creates one team conversation on creation.
-// lastMessage and lastMessageAt are updated on each new message
-// for rendering the conversation list UI without fetching all messages.
-// ============================================================
-const mongoose = require('mongoose');
+﻿const mongoose = require('mongoose');
 
 const conversationSchema = new mongoose.Schema(
   {
@@ -28,7 +21,7 @@ const conversationSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// ── Index for fetching all conversations a user is part of ────
+// Index for fetching all conversations a user is part of
 conversationSchema.index({ participantIds: 1 });
 conversationSchema.index({ teamId: 1 });
 

@@ -1,12 +1,6 @@
-// ============================================================
-// TEAM MODEL
-// A team is always linked to exactly one Hackathon.
-// openPositions tracks unfilled roles that applicants can apply for.
-// Auto-creates a team Conversation room when created (see teamController).
-// ============================================================
-const mongoose = require('mongoose');
+﻿const mongoose = require('mongoose');
 
-// ── Sub-schema: Open position in the team ─────────────────────
+// Sub-schema: Open position in the team
 const openPositionSchema = new mongoose.Schema({
   role:          { type: String, required: true }, // e.g. 'Frontend Developer'
   skillRequired: { type: String, default: '' },    // e.g. 'React, TypeScript'
@@ -56,7 +50,7 @@ const teamSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// ── Indexes for Recruitment Board search ──────────────────────
+// Indexes for Recruitment Board search
 teamSchema.index({ hackathonId: 1, status: 1 });
 teamSchema.index({ requiredSkills: 1 });
 

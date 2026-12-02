@@ -1,10 +1,4 @@
-// ============================================================
-// BACKGROUND CURSOR GRADIENT
-// Fixed full-screen overlay (pointer-events-none, z-0)
-// Renders a subtle academic-indigo radial gradient following
-// the cursor, with zero overlapping background text.
-// ============================================================
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 
 const BackgroundMotionCanvas = () => {
   const [pos, setPos] = useState({ x: -9999, y: -9999, active: false });

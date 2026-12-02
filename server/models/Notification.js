@@ -1,10 +1,4 @@
-// ============================================================
-// NOTIFICATION MODEL
-// Server-side notification log for each user.
-// Notifications are also pushed in real-time via Socket.IO.
-// 'link' stores the frontend route to navigate to on click.
-// ============================================================
-const mongoose = require('mongoose');
+﻿const mongoose = require('mongoose');
 
 const notificationSchema = new mongoose.Schema(
   {
@@ -38,7 +32,7 @@ const notificationSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// ── Index for fast per-user notification fetching ─────────────
+// Index for fast per-user notification fetching
 notificationSchema.index({ recipientId: 1, read: 1, createdAt: -1 });
 
 module.exports = mongoose.model('Notification', notificationSchema);

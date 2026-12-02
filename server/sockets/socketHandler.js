@@ -1,17 +1,4 @@
-// ============================================================
-// SOCKET.IO REAL-TIME HANDLER
-// Handles all WebSocket events for HackMate:
-//   1. JWT authentication on handshake (cookie or auth.token)
-//   2. Personal notification rooms (user:<id>)
-//   3. Conversation rooms (conv:<id>) for chat
-//   4. 'send_message' → saves to MongoDB → broadcasts 'receive_message'
-//   5. Typing indicators ('typing', 'stop_typing')
-//   6. Online presence ('user_online', 'user_offline')
-//
-// global.io is exposed so controllers can emit notifications:
-//   global.io.to(`user:${userId}`).emit('new_notification', data)
-// ============================================================
-const { Server } = require('socket.io');
+﻿const { Server } = require('socket.io');
 const jwt        = require('jsonwebtoken');
 const cookie     = require('cookie');
 
@@ -30,14 +17,14 @@ const socketHandler = (server, corsOptions) => {
     },
   });
 
-  // ── Lazy-load models after Mongoose is connected ────────────
+  // Lazy-load models after Mongoose is connected
   // Avoids circular dependency issues at startup
   const getModels = () => {
     if (!Message)       Message       = require('../models/Message');
     if (!Conversation)  Conversation  = require('../models/Conversation');
   };
 
-  // ── Socket.IO Auth Middleware ───────────────────────────────
+  // Socket.IO Auth Middleware
   // Runs before 'connection' event; rejects unauthenticated sockets
   io.use((socket, next) => {
     try {
@@ -67,7 +54,7 @@ const socketHandler = (server, corsOptions) => {
     }
   });
 
-  // ── Main Connection Handler ─────────────────────────────────
+  // Main Connection Handler
   io.on('connection', (socket) => {
     const userId = socket.userId;
     getModels(); // Ensure models are loaded
@@ -83,7 +70,7 @@ const socketHandler = (server, corsOptions) => {
     // Broadcast online status to all connected clients
     io.emit('user_online', { userId });
 
-    // ── Event: Join a conversation room ─────────────────────
+    // Event: Join a conversation room
     // Client calls this when navigating to a chat window
     socket.on('join_conversation', async (conversationId) => {
       try {
@@ -103,7 +90,7 @@ const socketHandler = (server, corsOptions) => {
       }
     });
 
-    // ── Event: Send a chat message ───────────────────────────
+    // Event: Send a chat message
     // Saves to DB then broadcasts to all room members
     socket.on('send_message', async ({ conversationId, content }) => {
       try {
@@ -161,7 +148,7 @@ const socketHandler = (server, corsOptions) => {
       }
     });
 
-    // ── Event: Typing indicator ──────────────────────────────
+    // Event: Typing indicator
     // Broadcasts to other room members (not back to sender)
     socket.on('typing', ({ conversationId }) => {
       socket.to(`conv:${conversationId}`).emit('user_typing', {
@@ -177,7 +164,7 @@ const socketHandler = (server, corsOptions) => {
       });
     });
 
-    // ── Event: Disconnect ────────────────────────────────────
+    // Event: Disconnect
     socket.on('disconnect', () => {
       onlineUsers.delete(userId);
       io.emit('user_offline', { userId });
@@ -185,7 +172,7 @@ const socketHandler = (server, corsOptions) => {
     });
   });
 
-  // ── Expose globally so controllers can push notifications ─
+  // Expose globally so controllers can push notifications
   // Usage in controllers: global.io.to(`user:${userId}`).emit('new_notification', payload)
   global.io          = io;
   global.onlineUsers = onlineUsers;

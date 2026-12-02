@@ -1,12 +1,4 @@
-// ============================================================
-// APP ROOT ROUTING COMPONENT
-// Features:
-// - React Router v6 setup with declarative route hierarchy
-// - Layout wrappers: PublicLayout, ProtectedLayout, AdminLayout
-// - Route protection for authenticated & admin-only routes
-// - Catch-all 404 route (*)
-// ============================================================
-import React, { Suspense, lazy, useEffect } from 'react';
+﻿import React, { Suspense, lazy, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 
 // Layouts

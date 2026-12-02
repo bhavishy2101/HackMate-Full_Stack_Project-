@@ -1,7 +1,4 @@
-// ============================================================
-// VALIDATED INPUT COMPONENT - Dark Zinc Design System
-// ============================================================
-import React from 'react';
+﻿import React from 'react';
 
 export const ValidatedInput = ({
   label,

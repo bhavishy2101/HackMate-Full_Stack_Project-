@@ -1,10 +1,4 @@
-// ============================================================
-// AppError - Custom error class for all operational errors.
-// Usage: throw new AppError('Not found', 404)
-// isOperational:true distinguishes from unexpected programming errors.
-// The centralized errorHandler in middleware/errorHandler.js reads this.
-// ============================================================
-class AppError extends Error {
+﻿class AppError extends Error {
   constructor(message, statusCode) {
     super(message);
     this.statusCode    = statusCode;

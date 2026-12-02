@@ -1,7 +1,4 @@
-// ============================================================
-// FILE UPLOAD DROPZONE COMPONENT - Dark Zinc Design System
-// ============================================================
-import React, { useRef, useState } from 'react';
+﻿import React, { useRef, useState } from 'react';
 import { Upload, X, RefreshCw } from 'lucide-react';
 
 export const FileUploadDropzone = ({

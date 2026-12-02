@@ -1,9 +1,4 @@
-// ============================================================
-// NAVBAR - Dark-zinc Linear/Vercel aesthetic
-// h-14 sticky header, monospace HM logo, orange underline tabs,
-// orange pulse on Messages, role-based admin badge
-// ============================================================
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { Bell, MessageSquare, ChevronDown, LogOut, User, Settings, Shield, Menu, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';

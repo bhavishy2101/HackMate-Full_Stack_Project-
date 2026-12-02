@@ -1,15 +1,4 @@
-// ============================================================
-// USER PROFILE PAGE COMPONENT
-// Features:
-// - Public view of participant profiles
-// - Avatar with initials fallback and status ring
-// - College, degree, experience level, location
-// - Skills list with proficiency level badges
-// - External verified links (GitHub, LinkedIn, Portfolio)
-// - "Send Message" shortcut into authenticated 1-to-1 conversation
-// - "Invite to Team" trigger if logged-in user is a team leader
-// ============================================================
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { MapPin, Settings, MessageSquare, Award, X, Send, Plus } from 'lucide-react';
 import { usersAPI, chatAPI, teamsAPI, invitationsAPI } from '../services/api';

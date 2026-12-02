@@ -1,9 +1,4 @@
-// ============================================================
-// MATCH SCORE BADGE - Dark-zinc redesign
-// Monospace percentage, orange accent for high scores,
-// collapsible breakdown with factor sub-scores
-// ============================================================
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 
 export const MatchScoreBadge = ({ score = 0, breakdown, explanation = [], showDetails = false }) => {
   const [expanded, setExpanded] = useState(showDetails);

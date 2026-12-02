@@ -1,10 +1,4 @@
-// ============================================================
-// NOTIFICATION CONTEXT - Mock and Real-time aware
-// Manages notification state.
-// Refetches when user changes, and listens to 'new_notification'
-// socket events when a real Socket.IO connection is active.
-// ============================================================
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+﻿import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useSocket } from './SocketContext';
 import { useAuth } from './AuthContext';
 import { notificationsAPI, chatAPI } from '../services/api';
@@ -43,7 +37,7 @@ export const NotificationProvider = ({ children }) => {
     fetchNotifications();
   }, [fetchNotifications]);
 
-  // ── Listen for real-time notifications from Socket.IO (when online) ─────
+  // Listen for real-time notifications from Socket.IO (when online)
   useEffect(() => {
     if (!socket) return;
 

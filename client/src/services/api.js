@@ -1,10 +1,6 @@
-// ============================================================
-// API SERVICE - Dual-Mode (Production Axios & Mock Demo)
-// ============================================================
-// Automatically routes to either:
+﻿// Automatically routes to either:
 //  - mockApi: when VITE_USE_MOCK=true (standalone in-browser demo)
 //  - realAxios: when VITE_USE_MOCK=false (connected to Express/MongoDB backend)
-// ============================================================
 import axios from 'axios';
 import * as mock from './mockApi';
 
@@ -40,7 +36,6 @@ api.interceptors.response.use(
   }
 );
 
-// ── Real Backend Implementations ─────────────────────────────
 const realAuthAPI = {
   register: (data) => api.post('/auth/register', data),
   login: (data) => api.post('/auth/login', data),
@@ -119,7 +114,6 @@ const realAdminAPI = {
   getUsers: (params = {}) => api.get('/admin/users', { params }),
 };
 
-// ── Smart Switcher Exports ───────────────────────────────────
 export const authAPI = USE_MOCK ? mock.authAPI : realAuthAPI;
 export const usersAPI = USE_MOCK ? mock.usersAPI : realUsersAPI;
 export const hackathonsAPI = USE_MOCK ? mock.hackathonsAPI : realHackathonsAPI;

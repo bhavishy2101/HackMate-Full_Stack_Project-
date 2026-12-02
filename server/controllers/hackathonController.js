@@ -1,16 +1,11 @@
-// ============================================================
-// HACKATHON CONTROLLER
-// Handles: paginated search, details, create, update, delete,
-//          toggle interest, my submissions
-// ============================================================
-const Hackathon    = require('../models/Hackathon');
+﻿const Hackathon    = require('../models/Hackathon');
 const User         = require('../models/User');
 const Notification = require('../models/Notification');
 const AppError     = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 const { streamUploadToCloudinary } = require('../middleware/uploadMiddleware');
 
-// ── GET /api/hackathons ───────────────────────────────────────
+// GET /api/hackathons
 // Public endpoint: returns approved hackathons with search + pagination
 const getHackathons = asyncHandler(async (req, res) => {
   const {
@@ -58,7 +53,7 @@ const getHackathons = asyncHandler(async (req, res) => {
   });
 });
 
-// ── GET /api/hackathons/my-submissions ────────────────────────
+// GET /api/hackathons/my-submissions
 // Shows the logged-in user's submitted hackathons + their approval status
 const getMySubmissions = asyncHandler(async (req, res) => {
   const hackathons = await Hackathon.find({ submittedBy: req.user.id })
@@ -67,7 +62,7 @@ const getMySubmissions = asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: { hackathons } });
 });
 
-// ── GET /api/hackathons/:id ───────────────────────────────────
+// GET /api/hackathons/:id
 // Full event details page data
 const getHackathonById = asyncHandler(async (req, res, next) => {
   const hackathon = await Hackathon.findById(req.params.id)
@@ -86,7 +81,7 @@ const getHackathonById = asyncHandler(async (req, res, next) => {
   });
 });
 
-// ── POST /api/hackathons ──────────────────────────────────────
+// POST /api/hackathons
 // Submit a new hackathon; auto-approved for admins
 const createHackathon = asyncHandler(async (req, res, next) => {
   const data = { ...req.body, submittedBy: req.user.id };
@@ -116,7 +111,7 @@ const createHackathon = asyncHandler(async (req, res, next) => {
   });
 });
 
-// ── PUT /api/hackathons/:id ───────────────────────────────────
+// PUT /api/hackathons/:id
 const updateHackathon = asyncHandler(async (req, res, next) => {
   const hackathon = await Hackathon.findById(req.params.id);
   if (!hackathon) return next(new AppError('Hackathon not found.', 404));
@@ -140,14 +135,14 @@ const updateHackathon = asyncHandler(async (req, res, next) => {
   res.status(200).json({ success: true, message: 'Hackathon updated.', data: { hackathon: updated } });
 });
 
-// ── DELETE /api/hackathons/:id ────────────────────────────────
+// DELETE /api/hackathons/:id
 const deleteHackathon = asyncHandler(async (req, res, next) => {
   const hackathon = await Hackathon.findByIdAndDelete(req.params.id);
   if (!hackathon) return next(new AppError('Hackathon not found.', 404));
   res.status(200).json({ success: true, message: 'Hackathon deleted.' });
 });
 
-// ── POST /api/hackathons/:id/interest ─────────────────────────
+// POST /api/hackathons/:id/interest
 // Toggle the current user's interest in a hackathon
 const toggleInterest = asyncHandler(async (req, res, next) => {
   const hackathon = await Hackathon.findById(req.params.id);

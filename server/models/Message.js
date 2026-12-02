@@ -1,10 +1,4 @@
-// ============================================================
-// MESSAGE MODEL
-// Individual chat messages stored per conversation.
-// readBy tracks which participants have read the message
-// for unread count display in the conversation list.
-// ============================================================
-const mongoose = require('mongoose');
+﻿const mongoose = require('mongoose');
 
 const messageSchema = new mongoose.Schema(
   {
@@ -32,7 +26,7 @@ const messageSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// ── Index for paginated message fetching ─────────────────────
+// Index for paginated message fetching
 // GET /api/conversations/:id/messages sorts by newest
 messageSchema.index({ conversationId: 1, createdAt: -1 });
 

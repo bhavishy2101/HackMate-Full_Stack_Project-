@@ -1,12 +1,4 @@
-// ============================================================
-// VALIDATE REQUEST MIDDLEWARE
-// Runs AFTER express-validator check() chains in route files.
-// If any validation errors exist, creates a formatted error
-// and passes it to the global errorHandler.
-// Usage in routes:
-//   router.post('/register', [body('email').isEmail(), ...], validateRequest, controller)
-// ============================================================
-const { validationResult } = require('express-validator');
+﻿const { validationResult } = require('express-validator');
 
 const validateRequest = (req, res, next) => {
   const errors = validationResult(req);

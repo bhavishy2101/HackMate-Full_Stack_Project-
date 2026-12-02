@@ -1,9 +1,4 @@
-// ============================================================
-// CHAT CONTROLLER
-// REST API for conversation management.
-// Real-time messaging is handled by Socket.IO (socketHandler.js).
-// ============================================================
-const Conversation = require('../models/Conversation');
+﻿const Conversation = require('../models/Conversation');
 const Message      = require('../models/Message');
 const Team         = require('../models/Team');
 const AppError     = require('../utils/AppError');
@@ -19,7 +14,7 @@ const maskParticipant = (p, viewerRole) => {
   return rest;
 };
 
-// ── GET /api/conversations ────────────────────────────────────
+// GET /api/conversations
 // List all conversations with unread message counts
 const getConversations = asyncHandler(async (req, res) => {
   const userId = req.user.id;
@@ -64,7 +59,7 @@ const getConversations = asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: { conversations: conversationsWithUnread } });
 });
 
-// ── POST /api/conversations ───────────────────────────────────
+// POST /api/conversations
 // Start or retrieve a 1-to-1 DM conversation (or team chat for admins)
 const getOrCreateConversation = asyncHandler(async (req, res, next) => {
   const { participantId, teamId } = req.body;
@@ -124,7 +119,7 @@ const getOrCreateConversation = asyncHandler(async (req, res, next) => {
   res.status(200).json({ success: true, data: { conversation: convObj } });
 });
 
-// ── GET /api/conversations/:id/messages ───────────────────────
+// GET /api/conversations/:id/messages
 // Paginated message history (oldest first for chat display)
 const getMessages = asyncHandler(async (req, res, next) => {
   const { id } = req.params;

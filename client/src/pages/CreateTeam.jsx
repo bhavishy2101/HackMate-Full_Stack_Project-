@@ -1,14 +1,4 @@
-// ============================================================
-// CREATE TEAM PAGE COMPONENT
-// Features:
-// - Validated team creation form
-// - Dropdown of approved hackathons with team size constraints
-// - Required skills input
-// - Dynamic open positions builder (Role + skill needed)
-// - Backend automatically establishes a team group chat conversation
-// - Immediate redirection to the new /teams/:id workspace
-// ============================================================
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Plus, X, Users, ArrowRight } from 'lucide-react';
 import { teamsAPI, hackathonsAPI } from '../services/api';

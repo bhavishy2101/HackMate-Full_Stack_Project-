@@ -1,7 +1,4 @@
-// ============================================================
-// MOCK API SERVICE - HackMate Demo Mode
-// ============================================================
-// This module re-implements every function from api.js but
+﻿// This module re-implements every function from api.js but
 // returns data from the in-memory mockData.js store instead
 // of making real HTTP requests.
 //
@@ -16,7 +13,6 @@
 //     the key 'hackmate_demo_user' as a JSON string.
 //  4. Response shapes exactly match the real server so no
 //     page component needs to change a single line.
-// ============================================================
 
 import {
   MOCK_USERS,
@@ -32,7 +28,6 @@ import {
   checkPassword,
 } from './mockData.js';
 
-// ── LocalStorage helpers ──────────────────────────────────────
 const LS_KEY = 'hackmate_demo_user';
 const CUSTOM_USERS_KEY = 'hackmate_custom_users';
 
@@ -60,8 +55,6 @@ const saveCustomUser = (user) => {
   }
 };
 
-// ── Mutable in-memory state ──────────────────────────────────
-// We copy seed arrays + any custom registered users from localStorage
 let users         = [
   ...MOCK_USERS.map((u) => ({ ...u })),
   ...getCustomUsers(),
@@ -77,12 +70,9 @@ let messages      = Object.fromEntries(
 );
 let reports       = MOCK_REPORTS.map((r) => ({ ...r }));
 
-// ── ID generator ─────────────────────────────────────────────
 let _counter = 1000;
 const newId = (prefix = 'mock') => `${prefix}_${Date.now()}_${_counter++}`;
 
-// ── Artificial delay ─────────────────────────────────────────
-// Mimics real network latency so the UI renders loading states
 const delay = (ms = 250) => new Promise((res) => setTimeout(res, ms));
 
 export const getMockCurrentUser = () => {
@@ -96,7 +86,6 @@ export const getMockCurrentUser = () => {
 
 const setMockCurrentUser = (user) => {
   if (user) {
-    // Strip password before saving
     const { password: _pw, ...safe } = user;
     localStorage.setItem(LS_KEY, JSON.stringify(safe));
     return safe;
@@ -106,39 +95,27 @@ const setMockCurrentUser = (user) => {
   }
 };
 
-// ── Standard response wrapper ─────────────────────────────────
-// Real server always returns: { status: 'success', data: { ... } }
 const ok = (data) => ({ data: { status: 'success', data } });
 
-// ── Error helper ──────────────────────────────────────────────
-// Throws an object that axios-shaped error handlers recognise
 const mockError = (message, status = 400) => {
   const err = new Error(message);
   err.response = { status, data: { status: 'error', message } };
   throw err;
 };
 
-// ============================================================
-// AUTH API
-// ============================================================
 export const authAPI = {
-  // POST /auth/login - match email+password against MOCK_USERS and custom registered users
   login: async ({ email, password }) => {
     await delay(350);
-    // Look up in all users (seed + custom registered)
     const user = users.find((u) => u.email.toLowerCase() === email.toLowerCase());
     if (!user || user.password !== password) {
       mockError('Invalid email or password.', 401);
     }
-    // Persist to localStorage so page refresh keeps the session
     const saved = setMockCurrentUser(user);
     return ok({ user: saved });
   },
 
-  // POST /auth/register - create a new user and persist both to in-memory and localStorage
   register: async (data) => {
     await delay(350);
-    // Validate uniqueness
     if (users.find((u) => u.email.toLowerCase() === data.email.toLowerCase())) {
       mockError('An account with this email already exists. Please sign in instead.', 409);
     }
@@ -168,30 +145,23 @@ export const authAPI = {
     return ok({ user: saved });
   },
 
-  // POST /auth/logout - clear localStorage session
   logout: async () => {
     await delay(100);
     setMockCurrentUser(null);
     return ok({});
   },
 
-  // GET /auth/me - return current user from localStorage
   getMe: async () => {
     await delay(100);
     const user = getMockCurrentUser();
     if (!user) mockError('Not authenticated', 401);
-    // Return freshest copy from in-memory users, or fallback to saved session
     const fresh = users.find((u) => u._id === user._id) || user;
     const { password: _pw, ...safe } = fresh;
     return ok({ user: safe });
   },
 };
 
-// ============================================================
-// USERS API
-// ============================================================
 export const usersAPI = {
-  // GET /users - return all participants (excludes admin)
   getAll: async (params = {}) => {
     await delay(300);
     const {
@@ -208,7 +178,6 @@ export const usersAPI = {
 
     let result = users.filter((u) => u.role !== 'admin');
 
-    // General search filter (q or search)
     const searchTerm = (q || search).trim().toLowerCase();
     if (searchTerm) {
       result = result.filter((u) => {
@@ -224,7 +193,6 @@ export const usersAPI = {
       });
     }
 
-    // Skills filter (skill or skills query param, handles comma-separated lists)
     const skillTerm = (skill || skills).trim().toLowerCase();
     if (skillTerm) {
       const wantedSkills = skillTerm
@@ -241,7 +209,6 @@ export const usersAPI = {
       );
     }
 
-    // Role filter
     if (role && role !== 'All Preferred Roles') {
       const roleLower = role.toLowerCase();
       result = result.filter((u) => {
@@ -252,7 +219,6 @@ export const usersAPI = {
       });
     }
 
-    // City / location filter
     if (city) {
       const cityLower = city.trim().toLowerCase();
       result = result.filter((u) => {
@@ -263,7 +229,6 @@ export const usersAPI = {
       });
     }
 
-    // Experience filter
     const expTerm = (experience || experienceLevel).toLowerCase();
     if (expTerm) {
       result = result.filter((u) =>
@@ -272,7 +237,6 @@ export const usersAPI = {
       );
     }
 
-    // Availability filter (handles 'Available', 'full_time', 'part_time', 'weekends', etc.)
     if (availability && availability !== 'All Availabilities') {
       const availLower = availability.toLowerCase();
       if (availLower === 'available') {
@@ -294,7 +258,6 @@ export const usersAPI = {
       }
     }
 
-    // Strip passwords before returning
     const total = result.length;
     const page = Number(params.page) || 1;
     const limit = Number(params.limit) || 12;
@@ -305,7 +268,6 @@ export const usersAPI = {
     return ok({ users: safe, total, page, pages: totalPages, pagination });
   },
 
-  // GET /users/:id
   getById: async (id) => {
     await delay(200);
     const user = users.find((u) => u._id === id);
@@ -314,7 +276,6 @@ export const usersAPI = {
     return ok({ user: safe });
   },
 
-  // PUT /users/profile - update current user's profile
   updateProfile: async (data) => {
     await delay(350);
     const current = getMockCurrentUser();
@@ -322,7 +283,6 @@ export const usersAPI = {
     const idx = users.findIndex((u) => u._id === current._id);
     if (idx === -1) mockError('User not found', 404);
 
-    // For FormData support - extract fields we care about
     const updateFields = {};
     if (data instanceof FormData) {
       for (const [key, val] of data.entries()) {
@@ -332,24 +292,19 @@ export const usersAPI = {
       Object.assign(updateFields, data);
     }
 
-    // Handle nested links object if passed as JSON string
     if (typeof updateFields.links === 'string') {
       try { updateFields.links = JSON.parse(updateFields.links); } catch {}
     }
-    // Handle skills if passed as JSON string
     if (typeof updateFields.skills === 'string') {
       try { updateFields.skills = JSON.parse(updateFields.skills); } catch {}
     }
-    // Handle location if passed as JSON string
     if (typeof updateFields.location === 'string') {
       try { updateFields.location = JSON.parse(updateFields.location); } catch {}
     }
-    // Handle preferredRoles if passed as JSON string
     if (typeof updateFields.preferredRoles === 'string') {
       try { updateFields.preferredRoles = JSON.parse(updateFields.preferredRoles); } catch {}
     }
 
-    // Merge update into user record
     users[idx] = { ...users[idx], ...updateFields, _id: current._id };
     saveCustomUser(users[idx]); // Persist profile changes to localStorage!
     const { password: _pw, ...safe } = users[idx];
@@ -357,7 +312,6 @@ export const usersAPI = {
     return ok({ user: safe });
   },
 
-  // DELETE /users/profile
   deleteAccount: async () => {
     await delay(300);
     const current = getMockCurrentUser();
@@ -368,11 +322,7 @@ export const usersAPI = {
   },
 };
 
-// ============================================================
-// HACKATHONS API
-// ============================================================
 export const hackathonsAPI = {
-  // GET /hackathons - returns approved hackathons (participants) or all (admin)
   getAll: async (params = {}) => {
     await delay(300);
     const current = getMockCurrentUser();
@@ -389,7 +339,6 @@ export const hackathonsAPI = {
       page = 1,
     } = params;
 
-    // Admins see all; users see approved events + any events submitted by the current user
     let result = isAdmin
       ? [...hackathons]
       : hackathons.filter(
@@ -399,7 +348,6 @@ export const hackathonsAPI = {
             (current && (h.submittedBy === current._id || h.submittedBy?._id === current._id))
         );
 
-    // 1. Search term (matches title, organizer, college, description, and tags)
     const searchTerm = (q || search || query || '').trim().toLowerCase();
     if (searchTerm) {
       result = result.filter((h) => {
@@ -420,13 +368,11 @@ export const hackathonsAPI = {
       });
     }
 
-    // 2. Mode filter (Online, Offline, Hybrid) - case-insensitive
     if (mode && mode !== 'All' && mode !== 'All Modes') {
       const modeTerm = mode.trim().toLowerCase();
       result = result.filter((h) => (h.mode || '').trim().toLowerCase() === modeTerm);
     }
 
-    // 3. Event Status (Upcoming, Ongoing, Completed) - case-insensitive
     if (eventStatus && eventStatus !== 'All' && eventStatus !== 'All Event Statuses') {
       const esTerm = eventStatus.trim().toLowerCase();
       result = result.filter((h) => {
@@ -438,7 +384,6 @@ export const hackathonsAPI = {
       });
     }
 
-    // 4. City / Location filter
     if (city) {
       const cityTerm = city.trim().toLowerCase();
       result = result.filter((h) => {
@@ -453,7 +398,6 @@ export const hackathonsAPI = {
       });
     }
 
-    // 5. Admin status / approvalStatus filter
     if (status) {
       const sTerm = status.trim().toLowerCase();
       result = result.filter(
@@ -466,7 +410,6 @@ export const hackathonsAPI = {
     const limitNum = Number(limit) || 9;
     const paginated = result.slice((pageNum - 1) * limitNum, pageNum * limitNum);
 
-    // Normalize each hackathon object for UI components (HackathonCard, etc.)
     const normalized = paginated.map((h) => {
       const rawMode = (h.mode || 'Online').trim().toLowerCase();
       const formattedMode = rawMode === 'online' ? 'Online' : rawMode === 'offline' ? 'Offline' : 'Hybrid';
@@ -490,7 +433,6 @@ export const hackathonsAPI = {
     return ok({ hackathons: normalized, total, page: pageNum, pages: totalPages, pagination });
   },
 
-  // GET /hackathons/:id
   getById: async (id) => {
     await delay(200);
     const h = hackathons.find((h) => h._id === id);
@@ -513,7 +455,6 @@ export const hackathonsAPI = {
     return ok({ hackathon: normalized, interestedCount: normalized.interestedCount || 0 });
   },
 
-  // GET /hackathons/my-submissions - hackathons submitted by the current user
   getMySubmissions: async () => {
     await delay(250);
     const current = getMockCurrentUser();
@@ -522,7 +463,6 @@ export const hackathonsAPI = {
     return ok({ hackathons: mine, total: mine.length });
   },
 
-  // POST /hackathons - submit a new hackathon (goes to pending)
   create: async (data) => {
     await delay(400);
     const current = getMockCurrentUser();
@@ -547,7 +487,6 @@ export const hackathonsAPI = {
     const rawMode = fields.mode || 'Online';
     const formattedMode = rawMode.toLowerCase() === 'online' ? 'Online' : rawMode.toLowerCase() === 'offline' ? 'Offline' : 'Hybrid';
 
-    // In demo mode: submissions are automatically approved so they immediately go live on Explore Hackathons!
     const newH = {
       _id:         newId('hack'),
       title:       fields.title || 'Untitled Hackathon',
@@ -579,7 +518,6 @@ export const hackathonsAPI = {
     return ok({ hackathon: newH, message: 'Hackathon submitted and published live to Explore Hackathons!' });
   },
 
-  // PUT /hackathons/:id - update hackathon details
   update: async (id, data) => {
     await delay(300);
     const idx = hackathons.findIndex((h) => h._id === id);
@@ -622,7 +560,6 @@ export const hackathonsAPI = {
     return ok({ hackathon: hackathons[idx], message: 'Hackathon details updated successfully!' });
   },
 
-  // PATCH /hackathons/:id/toggle-approval - quick moderation toggle for demo testing
   toggleApproval: async (id) => {
     await delay(200);
     const idx = hackathons.findIndex((h) => h._id === id);
@@ -641,14 +578,12 @@ export const hackathonsAPI = {
     });
   },
 
-  // DELETE /hackathons/:id
   delete: async (id) => {
     await delay(300);
     hackathons = hackathons.filter((h) => h._id !== id);
     return ok({ message: 'Hackathon deleted' });
   },
 
-  // POST /hackathons/:id/interest - toggle interest flag
   toggleInterest: async (id) => {
     await delay(200);
     const current = getMockCurrentUser();
@@ -667,11 +602,7 @@ export const hackathonsAPI = {
   },
 };
 
-// ============================================================
-// TEAMS API
-// ============================================================
 export const teamsAPI = {
-  // GET /teams
   getAll: async (params = {}) => {
     await delay(300);
     const {
@@ -719,19 +650,16 @@ export const teamsAPI = {
     return ok({ teams: paginated, total, page: pageNum, pages: totalPages, pagination });
   },
 
-  // GET /teams/:id
   getById: async (id) => {
     await delay(200);
     const team = teams.find((t) => t._id === id);
     if (!team) mockError('Team not found', 404);
-    // Attach pending applications for the team leader's view
     const pendingApps = applications.filter(
       (a) => (a.teamId?._id || a.teamId) === id && a.status === 'pending'
     );
     return ok({ team: { ...team, applications: pendingApps } });
   },
 
-  // POST /teams - create a new team
   create: async (data) => {
     await delay(400);
     const current = getMockCurrentUser();
@@ -758,7 +686,6 @@ export const teamsAPI = {
     return ok({ team: newTeam });
   },
 
-  // PUT /teams/:id
   update: async (id, data) => {
     await delay(300);
     const idx = teams.findIndex((t) => t._id === id);
@@ -767,21 +694,18 @@ export const teamsAPI = {
     return ok({ team: teams[idx] });
   },
 
-  // DELETE /teams/:id
   delete: async (id) => {
     await delay(300);
     teams = teams.filter((t) => t._id !== id);
     return ok({ message: 'Team deleted' });
   },
 
-  // POST /teams/:id/apply - submit an application
   apply: async (id, data) => {
     await delay(350);
     const current = getMockCurrentUser();
     if (!current) mockError('Not authenticated', 401);
     const team = teams.find((t) => t._id === id);
     if (!team) mockError('Team not found', 404);
-    // Check if already applied
     const existing = applications.find(
       (a) => (a.teamId?._id || a.teamId) === id && a.applicantId?._id === current._id
     );
@@ -797,7 +721,6 @@ export const teamsAPI = {
       createdAt:   new Date().toISOString(),
     };
     applications.push(newApp);
-    // Add a notification to the team leader
     notifications.push({
       _id:         newId('notif'),
       recipientId: team.leaderId?._id || team.leaderId,
@@ -812,11 +735,7 @@ export const teamsAPI = {
   },
 };
 
-// ============================================================
-// APPLICATIONS API
-// ============================================================
 export const applicationsAPI = {
-  // GET /applications/my - returns sent and received apps for current user
   getMy: async () => {
     await delay(250);
     const current = getMockCurrentUser();
@@ -833,7 +752,6 @@ export const applicationsAPI = {
     });
   },
 
-  // PATCH /applications/:id - leader accepts or rejects
   updateStatus: async (id, data) => {
     await delay(300);
     const current = getMockCurrentUser();
@@ -843,7 +761,6 @@ export const applicationsAPI = {
     const normalizedStatus = (data.status || '').toLowerCase();
     applications[idx] = { ...applications[idx], status: normalizedStatus };
 
-    // If accepted, add the applicant to the team's memberIds
     if (normalizedStatus === 'accepted') {
       const app = applications[idx];
       const teamIdx = teams.findIndex((t) => t._id === (app.teamId?._id || app.teamId));
@@ -851,12 +768,10 @@ export const applicationsAPI = {
         const applicantUser = users.find((u) => u._id === (app.applicantId?._id || app.applicantId));
         if (applicantUser) {
           const memberObj = { _id: applicantUser._id, name: applicantUser.name, email: applicantUser.email, skills: applicantUser.skills || [], avatar: applicantUser.avatar || null };
-          // Avoid duplicates
           const alreadyMember = teams[teamIdx].memberIds.some((m) => (m._id || m) === applicantUser._id);
           if (!alreadyMember) teams[teamIdx].memberIds.push(memberObj);
         }
       }
-      // Notify applicant
       notifications.push({
         _id:         newId('notif'),
         recipientId: app.applicantId?._id || app.applicantId,
@@ -873,11 +788,7 @@ export const applicationsAPI = {
   },
 };
 
-// ============================================================
-// INVITATIONS API
-// ============================================================
 export const invitationsAPI = {
-  // POST /invitations - team leader sends invitation
   send: async (data) => {
     await delay(300);
     const current = getMockCurrentUser();
@@ -896,7 +807,6 @@ export const invitationsAPI = {
       createdAt:   new Date().toISOString(),
     };
     invitations.push(newInv);
-    // Notify recipient
     notifications.push({
       _id:         newId('notif'),
       recipientId: targetUserId,
@@ -910,7 +820,6 @@ export const invitationsAPI = {
     return ok({ invitation: newInv });
   },
 
-  // GET /invitations/my - returns received invitations for current user
   getMy: async () => {
     await delay(250);
     const current = getMockCurrentUser();
@@ -920,7 +829,6 @@ export const invitationsAPI = {
     return ok({ received, sent });
   },
 
-  // PATCH /invitations/:id - recipient accepts or declines
   respond: async (id, data) => {
     await delay(300);
     const idx = invitations.findIndex((i) => i._id === id);
@@ -928,7 +836,6 @@ export const invitationsAPI = {
     const normalizedStatus = (data.status || '').toLowerCase();
     invitations[idx] = { ...invitations[idx], status: normalizedStatus };
 
-    // If accepted, add recipient to team
     if (normalizedStatus === 'accepted') {
       const inv = invitations[idx];
       const current = getMockCurrentUser();
@@ -943,18 +850,8 @@ export const invitationsAPI = {
   },
 };
 
-// ============================================================
-// MATCHING API
-// ============================================================
 
-// 5-factor smart matching formula (mirrors matchingService.js):
-//   Skills overlap   40%
-//   Hackathon shared 25%
-//   Role/experience  15%
-//   Location match   10%
-//   Availability     10%
 const computeMatchScore = (user, team) => {
-  // 1. Skills overlap (safely handles strings and objects)
   const getSkillStr = (s) => (typeof s === 'string' ? s : (s?.name || '')).toLowerCase();
   const userSkills = new Set((user.skills || []).map(getSkillStr));
   const reqSkills  = (team.requiredSkills || []).map(getSkillStr);
@@ -963,17 +860,14 @@ const computeMatchScore = (user, team) => {
     : 0.5; // No required skills → neutral
   const skillScore = overlap * 40;
 
-  // 2. Shared hackathon interest
   const hackId = team.hackathonId?._id || team.hackathonId;
   const interestedIn = (user.interestedHackathons || []).includes(hackId);
   const hackScore = interestedIn ? 25 : 10;
 
-  // 3. Experience level (simple heuristic)
   const expMap = { beginner: 1, intermediate: 2, advanced: 3 };
   const expDiff = Math.abs((expMap[user.experience] || 2) - 2); // compare to "intermediate"
   const expScore = (1 - expDiff / 2) * 15;
 
-  // 4. Location (same city = full points, different = partial)
   const getLocStr = (loc) => {
     if (!loc) return '';
     if (typeof loc === 'string') return loc.toLowerCase();
@@ -983,7 +877,6 @@ const computeMatchScore = (user, team) => {
   const userLocation = getLocStr(user.location);
   const locScore = userLocation && teamLocation && (userLocation.includes(teamLocation) || teamLocation.includes(userLocation)) ? 10 : 5;
 
-  // 5. Availability (full_time = highest)
   const availMap = { full_time: 10, part_time: 7, weekends: 5 };
   const availScore = availMap[user.availability] || 5;
 
@@ -992,7 +885,6 @@ const computeMatchScore = (user, team) => {
 };
 
 export const matchingAPI = {
-  // GET /matching/users - best users for a team (used by FindTeammates page)
   getUsersForTeam: async (teamId) => {
     await delay(400);
     const current = getMockCurrentUser();
@@ -1040,7 +932,6 @@ export const matchingAPI = {
     return ok({ matches });
   },
 
-  // GET /matching/teams - best teams for the current user (Dashboard widget)
   getTeamsForUser: async () => {
     await delay(400);
     const current = getMockCurrentUser();
@@ -1088,11 +979,7 @@ export const matchingAPI = {
   },
 };
 
-// ============================================================
-// CHAT API
-// ============================================================
 export const chatAPI = {
-  // GET /conversations - all conversations for current user
   getConversations: async () => {
     await delay(250);
     const current = getMockCurrentUser();
@@ -1104,12 +991,10 @@ export const chatAPI = {
     return ok({ conversations: mine });
   },
 
-  // POST /conversations - get or create a conversation with a participant
   getOrCreate: async (participantId) => {
     await delay(300);
     const current = getMockCurrentUser();
     if (!current) mockError('Not authenticated', 401);
-    // Check if conversation already exists
     let conv = conversations.find((c) => {
       const parts = c.participantIds || c.participants || [];
       return (
@@ -1138,7 +1023,6 @@ export const chatAPI = {
     return ok({ conversation: conv });
   },
 
-  // GET /conversations/:id/messages
   getMessages: async (id, params = {}) => {
     await delay(200);
     const conv = conversations.find((c) => c._id === id);
@@ -1148,11 +1032,7 @@ export const chatAPI = {
   },
 };
 
-// ============================================================
-// NOTIFICATIONS API
-// ============================================================
 export const notificationsAPI = {
-  // GET /notifications
   getAll: async () => {
     await delay(200);
     const current = getMockCurrentUser();
@@ -1163,7 +1043,6 @@ export const notificationsAPI = {
     return ok({ notifications: mine, unreadCount });
   },
 
-  // PATCH /notifications/:id/read
   markRead: async (id) => {
     await delay(100);
     notifications = notifications.map((n) =>
@@ -1172,7 +1051,6 @@ export const notificationsAPI = {
     return ok({ message: 'Notification marked as read' });
   },
 
-  // PATCH /notifications/read-all
   markAllRead: async () => {
     await delay(150);
     const current = getMockCurrentUser();
@@ -1184,11 +1062,7 @@ export const notificationsAPI = {
   },
 };
 
-// ============================================================
-// REPORTS API
-// ============================================================
 export const reportsAPI = {
-  // POST /reports - file a new report
   create: async (data) => {
     await delay(300);
     const current = getMockCurrentUser();
@@ -1210,11 +1084,7 @@ export const reportsAPI = {
   },
 };
 
-// ============================================================
-// ADMIN API
-// ============================================================
 export const adminAPI = {
-  // GET /admin/analytics
   getAnalytics: async () => {
     await delay(350);
     const approvedCount = hackathons.filter(
@@ -1266,18 +1136,15 @@ export const adminAPI = {
         totalMembers: teams.reduce((acc, t) => acc + (t.memberIds?.length || 0), 0),
       },
     };
-    // Self-reference so callers can access either res.data.data.kpis or res.data.data.analytics.kpis
     payload.analytics = payload;
     return ok(payload);
   },
 
-  // GET /admin/hackathons/pending
   getPendingHackathons: async () => {
     await delay(300);
     const pending = hackathons.filter(
       (h) => (h.approvalStatus || h.status || '').toLowerCase() === 'pending'
     );
-    // Populate submittedBy with user object and ensure officialUrl is set
     const populated = pending.map((h) => ({
       ...h,
       officialUrl: h.officialUrl || h.websiteUrl || 'https://example.com',
@@ -1286,7 +1153,6 @@ export const adminAPI = {
     return ok({ hackathons: populated, total: populated.length });
   },
 
-  // PATCH /admin/hackathons/:id/moderate - approve or reject
   moderateHackathon: async (id, data) => {
     await delay(300);
     const idx = hackathons.findIndex((h) => h._id === id);
@@ -1298,7 +1164,6 @@ export const adminAPI = {
       approvalStatus: isApproved ? 'Approved' : 'Rejected',
       adminNote:      data.rejectionReason || data.note || '',
     };
-    // Notify the submitter
     const hack = hackathons[idx];
     const subId = hack.submittedBy?._id || hack.submittedBy;
     notifications.push({
@@ -1314,7 +1179,6 @@ export const adminAPI = {
     return ok({ hackathon: hackathons[idx] });
   },
 
-  // GET /admin/users - all users with optional search/filter
   getUsers: async (params = {}) => {
     await delay(300);
     const { search = '', role = '', page = 1, limit = 20 } = params;
@@ -1331,7 +1195,6 @@ export const adminAPI = {
     return ok({ users: paginated, total });
   },
 
-  // GET /admin/reports
   getReports: async () => {
     await delay(300);
     const populated = reports.map((r) => ({
@@ -1343,7 +1206,6 @@ export const adminAPI = {
     return ok({ reports: populated, total: populated.length });
   },
 
-  // PATCH /admin/reports/:id - resolve a report
   resolveReport: async (id, data) => {
     await delay(300);
     const idx = reports.findIndex((r) => r._id === id);
@@ -1353,7 +1215,6 @@ export const adminAPI = {
   },
 };
 
-// ── Default export (for convenience) ─────────────────────────
 export default {
   authAPI,
   usersAPI,

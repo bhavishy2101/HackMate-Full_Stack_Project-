@@ -1,8 +1,4 @@
-// ============================================================
-// DASHBOARD PAGE COMPONENT - Dark Zinc Design System
-// Personalized hub for signed-in participants.
-// ============================================================
-import React, { useState, useEffect, useCallback } from 'react';
+﻿import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Users,

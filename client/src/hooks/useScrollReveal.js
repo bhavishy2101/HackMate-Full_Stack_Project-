@@ -1,9 +1,4 @@
-// ============================================================
-// USE SCROLL REVEAL HOOK
-// Adds 'is-visible' class to elements with '.scroll-reveal'
-// when they enter the viewport while scrolling.
-// ============================================================
-import { useEffect } from 'react';
+﻿import { useEffect } from 'react';
 
 const useScrollReveal = (deps = []) => {
   useEffect(() => {

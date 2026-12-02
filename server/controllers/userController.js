@@ -1,15 +1,10 @@
-// ============================================================
-// USER CONTROLLER
-// Handles: paginated teammate search, profile view, profile update,
-//          avatar upload to Cloudinary, account deletion
-// ============================================================
-const User = require('../models/User');
+﻿const User = require('../models/User');
 const Team = require('../models/Team');
 const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 const { streamUploadToCloudinary } = require('../middleware/uploadMiddleware');
 
-// ── GET /api/users ─────────────────────────────────────────────
+// GET /api/users
 // Paginated search with optional filters for teammate discovery
 const getUsers = asyncHandler(async (req, res) => {
   const {
@@ -69,7 +64,7 @@ const getUsers = asyncHandler(async (req, res) => {
   });
 });
 
-// ── GET /api/users/:id ────────────────────────────────────────
+// GET /api/users/:id
 // Public profile view - email hidden unless connected/teammates
 const getUserById = asyncHandler(async (req, res, next) => {
   const user = await User.findById(req.params.id)
@@ -85,7 +80,7 @@ const getUserById = asyncHandler(async (req, res, next) => {
   res.status(200).json({ success: true, data: { user } });
 });
 
-// ── PUT /api/users/profile ────────────────────────────────────
+// PUT /api/users/profile
 // Update logged-in user's profile (with optional avatar upload)
 const updateProfile = asyncHandler(async (req, res, next) => {
   const userId = req.user.id;
@@ -138,7 +133,7 @@ const updateProfile = asyncHandler(async (req, res, next) => {
   });
 });
 
-// ── DELETE /api/users/profile ─────────────────────────────────
+// DELETE /api/users/profile
 // Delete account (owner or admin only)
 const deleteUser = asyncHandler(async (req, res, next) => {
   const userId = req.user.id;

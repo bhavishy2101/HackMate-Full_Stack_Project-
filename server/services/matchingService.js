@@ -1,16 +1,4 @@
-// ============================================================
-// SMART MATCHING ENGINE
-// Computes a normalized compatibility score (0–100%) for
-// candidate-team pairing using the weighted formula:
-//   Score = 0.40*S + 0.25*H + 0.15*R + 0.10*L + 0.10*A
-//
-// S = Skill Complementarity (40%)
-// H = Hackathon Interest    (25%)
-// R = Role Compatibility    (15%)
-// L = Location/Mode Match   (10%)
-// A = Availability          (10%)
-// ============================================================
-const User      = require('../models/User');
+﻿const User      = require('../models/User');
 const Team      = require('../models/Team');
 const Hackathon = require('../models/Hackathon');
 
@@ -26,7 +14,7 @@ const Hackathon = require('../models/Hackathon');
 const computeScore = (candidate, team, hackathon) => {
   const explanation = [];
 
-  // ── S: SKILL COMPLEMENTARITY (weight 0.40) ────────────────
+  // S: SKILL COMPLEMENTARITY (weight 0.40)
   // Find skills the team needs but current members don't have
   const memberSkillNames = new Set(
     (team.memberIds || []).flatMap((m) => (m.skills || []).map((s) => s.name.toLowerCase()))
@@ -60,7 +48,7 @@ const computeScore = (candidate, team, hackathon) => {
     skillScore = 0.5; // No missing skills = neutral score
   }
 
-  // ── H: HACKATHON INTEREST (weight 0.25) ───────────────────
+  // H: HACKATHON INTEREST (weight 0.25)
   let hackathonScore = 0;
   const isExplicitlyInterested = (candidate.interestedHackathons || []).some(
     (id) => id.toString() === hackathon._id.toString()
@@ -72,7 +60,7 @@ const computeScore = (candidate, team, hackathon) => {
     hackathonScore = 0.4; // Partial credit for upcoming events
   }
 
-  // ── R: ROLE COMPATIBILITY (weight 0.15) ───────────────────
+  // R: ROLE COMPATIBILITY (weight 0.15)
   let roleScore = 0;
   const unfilledPositionRoles = (team.openPositions || [])
     .filter((pos) => !pos.isFilled)
@@ -86,7 +74,7 @@ const computeScore = (candidate, team, hackathon) => {
     explanation.push(`Matches open role: ${matchedRoles[0]}`);
   }
 
-  // ── L: LOCATION/MODE (weight 0.10) ────────────────────────
+  // L: LOCATION/MODE (weight 0.10)
   let locationScore = 0;
   if (hackathon.mode === 'Online') {
     locationScore = 1.0; // Online hackathons are location-agnostic
@@ -103,14 +91,14 @@ const computeScore = (candidate, team, hackathon) => {
     }
   }
 
-  // ── A: AVAILABILITY (weight 0.10) ─────────────────────────
+  // A: AVAILABILITY (weight 0.10)
   let availabilityScore = 0;
   if (candidate.availability === 'Available' && candidate.lookingForTeam) {
     availabilityScore = 1.0;
     explanation.push('Available and looking for a team');
   }
 
-  // ── FINAL WEIGHTED SCORE ───────────────────────────────────
+  // FINAL WEIGHTED SCORE
   const rawScore = (
     0.40 * skillScore +
     0.25 * hackathonScore +

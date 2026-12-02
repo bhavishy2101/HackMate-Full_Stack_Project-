@@ -1,10 +1,4 @@
-// ============================================================
-// useDebounce HOOK
-// Delays updating a value until the user stops typing.
-// Used in search inputs to reduce unnecessary API calls.
-// Usage: const debouncedQuery = useDebounce(searchQuery, 500)
-// ============================================================
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 
 const useDebounce = (value, delay = 500) => {
   const [debouncedValue, setDebouncedValue] = useState(value);

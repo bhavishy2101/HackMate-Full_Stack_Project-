@@ -1,9 +1,4 @@
-// ============================================================
-// CLOUDINARY CONFIG - Cloud image storage configuration
-// Used by uploadMiddleware.js for avatar/banner uploads
-// Credentials loaded from .env via dotenv
-// ============================================================
-const cloudinary = require('cloudinary').v2;
+﻿const cloudinary = require('cloudinary').v2;
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,

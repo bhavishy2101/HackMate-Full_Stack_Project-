@@ -1,12 +1,4 @@
-// ============================================================
-// GLOBAL ERROR HANDLER MIDDLEWARE
-// Must be registered LAST in the Express middleware chain.
-// Formats all errors into a consistent JSON payload:
-//   { success: false, message: '...', errors?: [...] }
-// Handles: Mongoose CastError, duplicate key, ValidationError,
-//          JWT errors, express-validator errors, and generic errors.
-// ============================================================
-const AppError = require('../utils/AppError');
+﻿const AppError = require('../utils/AppError');
 
 const errorHandler = (err, req, res, next) => {
   let error = { ...err };
@@ -17,13 +9,13 @@ const errorHandler = (err, req, res, next) => {
     console.error('Error:', err);
   }
 
-  // ── Mongoose CastError: invalid MongoDB ObjectId format ───────
+  // Mongoose CastError: invalid MongoDB ObjectId format
   // Triggered when :id param is not a valid 24-char hex string
   if (err.name === 'CastError') {
     error = new AppError(`Resource not found: invalid ID format`, 404);
   }
 
-  // ── MongoDB Duplicate Key Error (unique index violation) ───────
+  // MongoDB Duplicate Key Error (unique index violation)
   // e.g. registering with an email that already exists
   if (err.code === 11000) {
     const field = Object.keys(err.keyValue)[0];
@@ -33,23 +25,23 @@ const errorHandler = (err, req, res, next) => {
     );
   }
 
-  // ── Mongoose SchemaValidationError (required, enum, maxlength) ─
+  // Mongoose SchemaValidationError (required, enum, maxlength)
   if (err.name === 'ValidationError') {
     const messages = Object.values(err.errors).map((e) => e.message);
     error = new AppError(messages.join('. '), 400);
   }
 
-  // ── JWT: malformed token ───────────────────────────────────────
+  // JWT: malformed token
   if (err.name === 'JsonWebTokenError') {
     error = new AppError('Invalid token. Please log in again.', 401);
   }
 
-  // ── JWT: expired token ────────────────────────────────────────
+  // JWT: expired token
   if (err.name === 'TokenExpiredError') {
     error = new AppError('Your session has expired. Please log in again.', 401);
   }
 
-  // ── express-validator ValidationResult errors ─────────────────
+  // express-validator ValidationResult errors
   // Set by validateRequest middleware when field-level validation fails
   if (err.isValidationError) {
     return res.status(400).json({
@@ -59,7 +51,7 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // ── Fallback for unhandled errors ─────────────────────────────
+  // Fallback for unhandled errors
   const statusCode = error.statusCode || 500;
   const message    = error.message    || 'Internal Server Error';
 

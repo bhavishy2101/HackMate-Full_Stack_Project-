@@ -1,10 +1,4 @@
-// ============================================================
-// TEAM APPLICATION MODEL
-// Tracks requests from participants to join a team.
-// Compound unique index prevents the same user applying twice to the same team.
-// On acceptance: applicant added to team.memberIds and team Conversation.
-// ============================================================
-const mongoose = require('mongoose');
+﻿const mongoose = require('mongoose');
 
 const teamApplicationSchema = new mongoose.Schema(
   {
@@ -36,7 +30,7 @@ const teamApplicationSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// ── Prevents duplicate applications from the same user to the same team ─
+// Prevents duplicate applications from the same user to the same team
 teamApplicationSchema.index({ teamId: 1, applicantId: 1 }, { unique: true });
 
 module.exports = mongoose.model('TeamApplication', teamApplicationSchema);

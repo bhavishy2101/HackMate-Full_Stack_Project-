@@ -1,9 +1,4 @@
-// ============================================================
-// TEAM CARD - Dark-zinc pro-card design
-// Monospace hackathon eyebrow, capacity pill, member chips,
-// open positions bordered box, full-width CTA
-// ============================================================
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { Target, Users, ArrowRight, Shield } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';

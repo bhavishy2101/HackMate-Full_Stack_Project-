@@ -1,12 +1,4 @@
-// ============================================================
-// AUTH MIDDLEWARE - Protects private routes
-// 1. Reads JWT from httpOnly 'token' cookie (production flow)
-// 2. Falls back to 'Authorization: Bearer <token>' header (Postman/testing)
-// 3. Verifies token with JWT_SECRET
-// 4. Attaches fresh user document to req.user (no passwordHash)
-// Usage: router.get('/protected', protect, handler)
-// ============================================================
-const jwt          = require('jsonwebtoken');
+﻿const jwt          = require('jsonwebtoken');
 const User         = require('../models/User');
 const AppError     = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');

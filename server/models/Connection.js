@@ -1,9 +1,4 @@
-// ============================================================
-// CONNECTION MODEL
-// 1-to-1 connection request between participants (like LinkedIn connect).
-// A Connection being Accepted creates a Conversation between the two users.
-// ============================================================
-const mongoose = require('mongoose');
+﻿const mongoose = require('mongoose');
 
 const connectionSchema = new mongoose.Schema(
   {
@@ -27,7 +22,7 @@ const connectionSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// ── Prevents duplicate connection requests ────────────────────
+// Prevents duplicate connection requests
 connectionSchema.index({ userOneId: 1, userTwoId: 1 }, { unique: true });
 
 module.exports = mongoose.model('Connection', connectionSchema);

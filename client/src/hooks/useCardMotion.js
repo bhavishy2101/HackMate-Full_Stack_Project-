@@ -1,13 +1,4 @@
-// ============================================================
-// useCardMotion HOOK
-// Global delegated mousemove listener that:
-// - Updates --mouse-x / --mouse-y CSS vars on .pro-card elements
-// - Applies 3D tilt to .tilt-card elements (±2.5deg max) only when cursor is on/near the card,
-//   and smoothly resets to natural flat state when cursor moves away
-// - Applies subtle magnetic pull (0.18 factor) to .magnetic-btn CTAs
-// Mount in layout components to activate site-wide.
-// ============================================================
-import { useEffect } from 'react';
+﻿import { useEffect } from 'react';
 
 const useCardMotion = () => {
   useEffect(() => {

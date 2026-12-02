@@ -1,12 +1,6 @@
-// ============================================================
-// RATE LIMITER MIDDLEWARE
-// Protects sensitive routes from brute-force and spam attacks.
-// Returns HTTP 429 Too Many Requests with JSON body.
-// Uses express-rate-limit with standard RateLimit-* headers.
-// ============================================================
-const rateLimit = require('express-rate-limit');
+﻿const rateLimit = require('express-rate-limit');
 
-// ── Auth limiter (login & register): 50 attempts per 15 min ───
+// Auth limiter (login & register): 50 attempts per 15 min
 const authLimiter = rateLimit({
   windowMs:        15 * 60 * 1000,
   max:             50,
@@ -20,7 +14,7 @@ const authLimiter = rateLimit({
   },
 });
 
-// ── Hackathon submission limiter: 5 per hour ──────────────────
+// Hackathon submission limiter: 5 per hour
 // Prevents users from flooding the moderation queue with spam
 const hackathonSubmitLimiter = rateLimit({
   windowMs:        60 * 60 * 1000,
@@ -35,7 +29,7 @@ const hackathonSubmitLimiter = rateLimit({
   },
 });
 
-// ── General API limiter: 500 requests per 15 min ──────────────
+// General API limiter: 500 requests per 15 min
 // Applied in server.js to ALL /api/* routes as a base protection
 const generalLimiter = rateLimit({
   windowMs:        15 * 60 * 1000,

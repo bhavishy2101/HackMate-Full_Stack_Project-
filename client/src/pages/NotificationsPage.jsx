@@ -1,7 +1,4 @@
-// ============================================================
-// NOTIFICATIONS PAGE COMPONENT - Dark Zinc Design System
-// ============================================================
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Target, Inbox, Shield, Users, Bell, CheckCheck } from 'lucide-react';
 import useDocumentTitle from '../hooks/useDocumentTitle';

@@ -1,14 +1,8 @@
-// ============================================================
-// HACKATHON MODEL
-// Hackathons can be submitted by participants (pending approval)
-// or created directly by admins (auto-approved).
-// Text index enables full-text search across title/organizer/tags.
-// ============================================================
-const mongoose = require('mongoose');
+﻿const mongoose = require('mongoose');
 
 const hackathonSchema = new mongoose.Schema(
   {
-    // ── Core Info ─────────────────────────────────────────────
+    // Core Info
     title: {
       type:     String,
       required: [true, 'Hackathon title is required'],
@@ -31,14 +25,14 @@ const hackathonSchema = new mongoose.Schema(
     },
     bannerUrl: { type: String, default: '' }, // Cloudinary URL
 
-    // ── Location (relevant for Offline/Hybrid hackathons) ─────
+    // Location (relevant for Offline/Hybrid hackathons)
     location: {
       city:  { type: String, default: '' },
       state: { type: String, default: '' },
       venue: { type: String, default: '' },
     },
 
-    // ── Mode & Dates ──────────────────────────────────────────
+    // Mode & Dates
     mode: {
       type:     String,
       enum:     ['Online', 'Offline', 'Hybrid'],
@@ -53,7 +47,7 @@ const hackathonSchema = new mongoose.Schema(
       default: 'Upcoming',
     },
 
-    // ── Rules ─────────────────────────────────────────────────
+    // Rules
     teamSize: {
       min: { type: Number, default: 1, min: 1 },
       max: { type: Number, required: true, max: 10 },
@@ -69,7 +63,7 @@ const hackathonSchema = new mongoose.Schema(
       required: [true, 'Official registration URL is required'],
     },
 
-    // ── Moderation ────────────────────────────────────────────
+    // Moderation
     // Participant submissions start as 'Pending'; admin creates as 'Approved'
     approvalStatus: {
       type:    String,
@@ -86,14 +80,14 @@ const hackathonSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// ── Full-text search index ────────────────────────────────────
+// Full-text search index
 // Enables /api/hackathons?q=fintech to search across multiple fields
 hackathonSchema.index(
   { title: 'text', organizer: 'text', college: 'text', tags: 'text' },
   { name: 'hackathon_text_index' }
 );
 
-// ── Compound index for filtered listing queries ───────────────
+// Compound index for filtered listing queries
 // Optimizes: GET /api/hackathons?approvalStatus=Approved&mode=Online
 hackathonSchema.index({ approvalStatus: 1, mode: 1, registrationDeadline: 1 });
 

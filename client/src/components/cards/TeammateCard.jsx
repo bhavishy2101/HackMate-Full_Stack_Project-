@@ -1,9 +1,4 @@
-// ============================================================
-// TEAMMATE CARD - Dark-zinc pro-card design
-// Sharp avatar, monospace match %, role chip, skill tags,
-// sub-scores, Invite + Message actions
-// ============================================================
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Award, Briefcase, MessageSquare, UserPlus, ArrowRight } from 'lucide-react';
 import { getInitials, getSkillLevelColor, getStatusColor } from '../../utils/helpers';
