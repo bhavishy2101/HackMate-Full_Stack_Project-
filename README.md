@@ -40,7 +40,7 @@ The application includes an idempotent database seeder (`npm run seed` in `/serv
 
 | Role | Email | Password | Pre-Seeded State & Purpose for Evaluators |
 | :--- | :--- | :--- | :--- |
-| **Platform Administrator** | `admin@hackmate.dev` | `Admin@123` | Full access to `/admin` Recharts Analytics, 3 pending hackathon submissions to approve/reject in real time, and 2 abuse reports. |
+| **Platform Administrator** | `admin@hackmate.dev` | `Admin@123` | Full access to `/admin` Recharts Analytics and 3 pending hackathon submissions to approve/reject in real time. |
 | **Team Leader (Participant)** | `aarav@hackmate.dev` | `User@123` | Leads team *"Neural Ninjas"* for *Smart India Hackathon 2026*, has 2 pending applications to accept/decline, and active team chat. |
 | **Solo Participant** | `priya@hackmate.dev` | `User@123` | Full-Stack & AI/ML developer looking for a team; has a **92% compatibility match** with *"Neural Ninjas"* and 1 pending invitation. |
 
@@ -68,7 +68,7 @@ graph TB
     end
 
     subgraph External ["Cloud Infrastructure & Databases"]
-        Mongo[("MongoDB Atlas\n(10 Collections + Aggregation Pipelines)")]
+        Mongo[("MongoDB Atlas\n(9 Collections + Aggregation Pipelines)")]
         Cloud["Cloudinary Cloud Storage\n(Avatars & Event Banners via Streams)"]
     end
 
@@ -101,7 +101,6 @@ erDiagram
     CONVERSATION ||--o{ MESSAGE : "contains"
     USER ||--o{ MESSAGE : "sends"
     USER ||--o{ NOTIFICATION : "receives"
-    USER ||--o{ REPORT : "files"
 ```
 
 ---
@@ -246,7 +245,7 @@ NODE_ENV=development
 # In the /server directory:
 npm run seed
 ```
-*This populates the 3 demo users, 7 hackathons, 3 teams, applications, conversations, messages, and incident reports.*
+*This populates the 3 demo users, 7 hackathons, 3 teams, applications, conversations, and messages.*
 
 ### 3. Start the Backend API Server
 ```bash
@@ -294,9 +293,9 @@ HackMate/
 │   └── package.json
 ├── server/                         # Node.js + Express.js Backend
 │   ├── config/                     # db.js, cloudinary.js, corsOptions.js
-│   ├── controllers/                # auth, user, hackathon, team, application, invitation, matching, chat, notification, report, admin
+│   ├── controllers/                # auth, user, hackathon, team, application, invitation, matching, chat, notification, admin
 │   ├── middleware/                 # authMiddleware, roleMiddleware, rateLimiter, uploadMiddleware, validateRequest, errorHandler
-│   ├── models/                     # User, Hackathon, Team, TeamApplication, Invitation, Connection, Conversation, Message, Notification, Report
+│   ├── models/                     # User, Hackathon, Team, TeamApplication, Invitation, Connection, Conversation, Message, Notification
 │   ├── routes/                     # Modular Express routers mounted at /api/*
 │   ├── services/                   # matchingService.js (Deterministic 5-Factor Matching Engine)
 │   ├── sockets/                    # socketHandler.js (Socket.IO real-time chat & presence)

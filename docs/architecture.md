@@ -23,7 +23,7 @@ graph TB
     end
 
     subgraph External ["Cloud Infrastructure & Databases"]
-        Mongo[("MongoDB Atlas\n(10 Collections + Aggregation Pipelines)")]
+        Mongo[("MongoDB Atlas\n(9 Collections + Aggregation Pipelines)")]
         Cloud["Cloudinary Cloud Storage\n(Avatars & Event Banners via Streams)"]
     end
 
@@ -58,7 +58,6 @@ erDiagram
     CONVERSATION ||--o{ MESSAGE : "contains"
     USER ||--o{ MESSAGE : "sends"
     USER ||--o{ NOTIFICATION : "receives"
-    USER ||--o{ REPORT : "files"
 ```
 
 ---
@@ -76,7 +75,6 @@ erDiagram
 | **Conversations** | `server/models/Conversation.js` | Direct message threads & team group chats. Stores cached `lastMessage` and `lastMessageAt`. |
 | **Messages** | `server/models/Message.js` | Individual chat messages with `readBy` array. Compound index on `{ conversationId: 1, createdAt: -1 }`. |
 | **Notifications** | `server/models/Notification.js` | In-app notification logs pushed in real-time via Socket.IO. Index on `{ recipientId: 1, read: 1, createdAt: -1 }`. |
-| **Reports** | `server/models/Report.js` | Incident reports for admin moderation. |
 
 ---
 

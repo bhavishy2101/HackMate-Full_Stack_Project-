@@ -22,7 +22,6 @@ const Invitation      = require('../models/Invitation');
 const Conversation    = require('../models/Conversation');
 const Message         = require('../models/Message');
 const Notification    = require('../models/Notification');
-const Report          = require('../models/Report');
 
 const bcrypt = require('bcryptjs');
 
@@ -41,7 +40,7 @@ const seed = async () => {
       User.deleteMany({}), Hackathon.deleteMany({}), Team.deleteMany({}),
       TeamApplication.deleteMany({}), Invitation.deleteMany({}),
       Conversation.deleteMany({}), Message.deleteMany({}),
-      Notification.deleteMany({}), Report.deleteMany({}),
+      Notification.deleteMany({}),
     ]);
     console.log('Existing data cleared');
 
@@ -460,26 +459,6 @@ const seed = async () => {
       },
     ]);
     console.log(' Created 3 notifications');
-
-    // ── CREATE REPORTS ─────────────────────────────────────
-    console.log(' Creating reports...');
-    await Report.insertMany([
-      {
-        reporterId:       priya._id,
-        targetType:       'Team',
-        reportedEntityId: web3Warriors._id,
-        reason:           'The team description contains misleading information about their previous hackathon wins.',
-        status:           'Pending',
-      },
-      {
-        reporterId:       rahul._id,
-        targetType:       'User',
-        reportedEntityId: arjun._id,
-        reason:           'This user sent a spam invitation with offensive language.',
-        status:           'Pending',
-      },
-    ]);
-    console.log(' Created 2 pending reports');
 
     // ── PRINT SUMMARY ──────────────────────────────────────
     console.log('\n+------------------------------------------------+');
