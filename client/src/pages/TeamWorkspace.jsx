@@ -26,7 +26,7 @@ import {
   ArrowLeft,
   Mail,
 } from 'lucide-react';
-import { teamsAPI, applicationsAPI, matchingAPI, invitationsAPI } from '../services/api';
+import { teamsAPI, applicationsAPI, matchingAPI, invitationsAPI, chatAPI } from '../services/api';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import LoadingSkeleton from '../components/common/LoadingSkeleton';
 import ErrorBanner from '../components/common/ErrorBanner';
@@ -199,14 +199,26 @@ export const TeamWorkspace = () => {
 
           {/* Action CTAs */}
           <div className="flex flex-wrap items-center gap-2.5">
-            {isMember && (
+            {(isMember || user?.role === 'admin') && (
               <button
                 type="button"
-                onClick={() => navigate('/messages')}
+                onClick={async () => {
+                  if (isMember) {
+                    navigate('/messages');
+                    return;
+                  }
+                  try {
+                    const res = await chatAPI.getOrCreateTeamChat(team._id);
+                    const convId = res.data?.data?.conversation?._id;
+                    navigate(convId ? `/messages?conv=${convId}` : '/messages');
+                  } catch (err) {
+                    showError(extractApiError(err));
+                  }
+                }}
                 className="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white font-semibold text-xs rounded-md shadow-sm transition-colors inline-flex items-center gap-1.5"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
-                <span>Open Team Chat</span>
+                <span>{isMember ? 'Open Team Chat' : 'Message Team'}</span>
               </button>
             )}
 

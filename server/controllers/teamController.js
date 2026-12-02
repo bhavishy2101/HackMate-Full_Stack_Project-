@@ -49,6 +49,9 @@ const getTeamById = asyncHandler(async (req, res, next) => {
 // ── POST /api/teams ───────────────────────────────────────────
 // Creates a team and automatically creates a team conversation room
 const createTeam = asyncHandler(async (req, res, next) => {
+  if (req.user.role === 'admin') {
+    return next(new AppError('Admin accounts cannot create teams.', 403));
+  }
   const { name, description, hackathonId, requiredSkills, openPositions, minSize, maxSize } = req.body;
 
   const team = await Team.create({

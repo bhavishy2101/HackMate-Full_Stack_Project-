@@ -15,12 +15,14 @@ import { teamsAPI, hackathonsAPI } from '../services/api';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import ValidatedInput from '../components/forms/ValidatedInput';
 import ErrorBanner from '../components/common/ErrorBanner';
+import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { extractApiError } from '../utils/helpers';
 
 export const CreateTeam = () => {
   useDocumentTitle('Create a Team');
 
+  const { user } = useAuth();
   const { showSuccess, showError } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -141,6 +143,26 @@ export const CreateTeam = () => {
       setIsSubmitting(false);
     }
   };
+
+  if (user?.role === 'admin') {
+    return (
+      <div className="max-w-xl mx-auto py-12">
+        <div className="pro-card rounded-xl p-8 text-center space-y-4">
+          <h1 className="text-xl font-display font-bold text-zinc-950">Admin Accounts Cannot Create Teams</h1>
+          <p className="text-sm text-zinc-500">
+            Team creation is reserved for participants. As an administrator, you can moderate hackathons, inspect teams, or message users and teams directly.
+          </p>
+          <button
+            type="button"
+            onClick={() => navigate('/admin')}
+            className="px-4 py-2 rounded-md bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold transition-colors"
+          >
+            Back to Admin Dashboard
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-3xl mx-auto space-y-8">

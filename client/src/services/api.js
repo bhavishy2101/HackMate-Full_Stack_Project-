@@ -102,6 +102,7 @@ const realMatchingAPI = {
 const realChatAPI = {
   getConversations: () => api.get('/conversations'),
   getOrCreate: (participantId) => api.post('/conversations', { participantId }),
+  getOrCreateTeamChat: (teamId) => api.post('/conversations', { teamId }),
   getMessages: (id, params = {}) => api.get(`/conversations/${id}/messages`, { params }),
 };
 

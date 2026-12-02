@@ -54,7 +54,15 @@ export const MessagesPage = () => {
       const list = res.data.data.conversations || [];
       setConversations(list);
 
-      // If active conversation is not set yet, select the first one
+      // Select requested ?conv= from URL if present, otherwise first conversation
+      const requestedConvId = new URLSearchParams(location.search).get('conv');
+      if (requestedConvId) {
+        const target = list.find((c) => c._id === requestedConvId);
+        if (target) {
+          selectConversation(target);
+          return;
+        }
+      }
       if (!activeConv && list.length > 0) {
         selectConversation(list[0]);
       }
@@ -406,6 +414,8 @@ export const MessagesPage = () => {
                   <span className="text-[11px] text-zinc-500">
                     {activeConv.isTeamChat
                       ? 'Team Room'
+                      : activePartner?.isAdmin
+                      ? 'Platform Administrator'
                       : isPartnerOnline
                       ? 'Active now'
                       : 'Offline'}

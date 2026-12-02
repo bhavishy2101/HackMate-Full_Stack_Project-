@@ -60,6 +60,7 @@ const socketHandler = (server, corsOptions) => {
       const decoded    = jwt.verify(token, process.env.JWT_SECRET);
       socket.userId    = decoded.id;
       socket.userName  = decoded.name;
+      socket.userRole  = decoded.role;
       next();
     } catch (err) {
       next(new Error('Authentication error: invalid or expired token'));
@@ -92,7 +93,7 @@ const socketHandler = (server, corsOptions) => {
         const isParticipant = conversation.participantIds.some(
           (id) => id.toString() === userId
         );
-        if (!isParticipant) {
+        if (!isParticipant && socket.userRole !== 'admin') {
           socket.emit('error', { message: 'Not authorized to join this conversation' });
           return;
         }
@@ -118,7 +119,7 @@ const socketHandler = (server, corsOptions) => {
         const isParticipant = conversation.participantIds.some(
           (id) => id.toString() === userId
         );
-        if (!isParticipant) {
+        if (!isParticipant && socket.userRole !== 'admin') {
           socket.emit('error', { message: 'Not authorized for this conversation' });
           return;
         }
@@ -138,10 +139,22 @@ const socketHandler = (server, corsOptions) => {
         });
 
         // Populate sender info so the client can display avatar + name
-        await message.populate('senderId', 'name avatarUrl');
+        await message.populate('senderId', 'name avatarUrl role');
+
+        const payload = message.toObject();
+        if (payload.senderId?.role === 'admin') {
+          payload.senderId = {
+            _id: payload.senderId._id,
+            name: 'HackMate Admin',
+            avatarUrl: '',
+            isAdmin: true,
+          };
+        } else if (payload.senderId) {
+          delete payload.senderId.role;
+        }
 
         // Broadcast to ALL clients in this conversation room
-        io.to(`conv:${conversationId}`).emit('receive_message', message);
+        io.to(`conv:${conversationId}`).emit('receive_message', payload);
       } catch (error) {
         console.error('send_message socket error:', error.message);
         socket.emit('error', { message: 'Failed to send message. Please try again.' });

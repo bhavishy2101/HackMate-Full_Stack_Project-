@@ -78,6 +78,10 @@ const getUserById = asyncHandler(async (req, res, next) => {
 
   if (!user) return next(new AppError('User not found.', 404));
 
+  if (user.role === 'admin' && req.user.role !== 'admin' && user._id.toString() !== req.user.id) {
+    return next(new AppError('Admin profile details are private.', 403));
+  }
+
   res.status(200).json({ success: true, data: { user } });
 });
 
