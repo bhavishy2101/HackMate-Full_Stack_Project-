@@ -20,9 +20,14 @@ const getConversations = asyncHandler(async (req, res) => {
     .populate('teamId',         'name leaderId members')
     .sort({ lastMessageAt: -1 });
 
-  // Filter out team chats where the user is no longer a member/leader
+  // Filter out unauthorized team chats and invalid/self 1-on-1 conversations
   const authorizedConversations = conversations.filter((conv) => {
-    if (!conv.isTeamChat) return true;
+    if (!conv.isTeamChat) {
+      const validParticipants = (conv.participantIds || []).filter((p) => p && p._id);
+      const hasCurrentUser = validParticipants.some((p) => p._id.toString() === userId);
+      const hasOtherUser = validParticipants.some((p) => p._id.toString() !== userId);
+      return validParticipants.length === 2 && hasCurrentUser && hasOtherUser;
+    }
     if (!conv.teamId) return false;
     const isLeader = conv.teamId.leaderId?.toString() === userId;
     const isMember = Array.isArray(conv.teamId.members) &&
