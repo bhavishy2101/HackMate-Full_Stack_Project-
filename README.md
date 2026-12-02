@@ -110,7 +110,7 @@ erDiagram
 
 | # | Advanced Feature | Technical Implementation | How to Demonstrate Live During Presentation |
 | :--- | :--- | :--- | :--- |
-| **1** | **Real-Time Communication** | `Socket.IO` (Client & Server) with JWT handshake authentication, dynamic user notification rooms (`user:<id>`), conversation rooms (`conv:<id>`), typing indicators, and online presence tracking. | Open two browser windows side-by-side (Window A: `aarav@hackmate.dev`, Window B: `priya@hackmate.dev`). Send a chat message or accept an application in Window A; observe the instant toast notification and incoming message in Window B with zero page refresh. |
+| **1** | **Real-Time Communication** | `Socket.IO` (Client & Server) with JWT handshake authentication, user notification rooms (`user:<id>`), participant-verified conversation rooms (`conv:<id>`), global unread message dot tracking across all pages, typing indicators, and online presence. | Open two browser windows side-by-side (Window A: `aarav@hackmate.dev`, Window B: `priya@hackmate.dev`). Send a chat message or accept an application in Window A; observe the instant toast notification, unread dot, and incoming message in Window B with zero page refresh. |
 | **2** | **File Uploads & Cloud Storage** | `Multer` (in-memory storage) + `streamifier` + `Cloudinary` SDK with strict MIME type checking (`image/jpeg`, `image/png`, `image/webp`) and size limitation ($\le 5\text{MB}$). Never writes to local server disk; streams buffer directly to cloud storage with automatic format and compression optimization (`f_auto, q_auto, w_800`). | Navigate to `/edit-profile` or `/submit-hackathon`, upload an image poster, and inspect the resulting CDN URL on Cloudinary. |
 | **3** | **Rate Limiting** | `express-rate-limit` protecting sensitive endpoints (`/api/auth/login`, `/api/auth/register`, `/api/hackathons`) returning semantic `HTTP 429 Too Many Requests` with JSON payload and standard `RateLimit-*` headers. | Trigger rapid consecutive failed login attempts on `/login` to display the custom HTTP 429 warning banner on screen. |
 | **4** | **Data Visualisation Dashboard** | `Recharts` responsive charts fueled by multi-stage **MongoDB Aggregation Pipelines** (`$unwind`, `$group`, `$sort`, `$project`) in `/api/admin/analytics`. Visualizes: (1) Top In-Demand vs Available Skills, (2) Hackathons by Mode & Status, and (3) Recruitment Funnel. | Log in as Admin (`admin@hackmate.dev`), open `/admin`, and view the real-time aggregations reflecting current database state. |
@@ -140,7 +140,7 @@ $$\text{Score} = 0.40S + 0.25H + 0.15R + 0.10L + 0.10A$$
 | `POST` | `/api/auth/logout` | Signed In | Clears auth cookie and destroys session. |
 | `GET` | `/api/auth/me` | Signed In | Retrieves currently authenticated user profile. |
 | `GET` | `/api/users` | Signed In | Paginated teammate search with filters (`skill`, `role`, `city`, `availability`). |
-| `GET` | `/api/users/:id` | Signed In | Public profile view with skills and portfolio links. |
+| `GET` | `/api/users/:id` | Signed In | Profile view with skills and portfolio links (admin profiles return `403` to non-admins). |
 | `PUT` | `/api/users/profile` | Owner | Updates profile details + Cloudinary avatar upload via `Multer`. |
 | `DELETE`| `/api/users/profile` | Owner / Admin | Deletes user account and associated session. |
 | `GET` | `/api/hackathons` | Public | Paginated approved hackathons with keyword text search & filters. |
@@ -149,17 +149,18 @@ $$\text{Score} = 0.40S + 0.25H + 0.15R + 0.10L + 0.10A$$
 | `POST` | `/api/hackathons` | Signed In (Rate-Limited) | Submits hackathon (`Pending` for participants; `Approved` for admins). |
 | `POST` | `/api/hackathons/:id/interest` | Signed In | Toggles bookmark / interest in a hackathon. |
 | `GET` | `/api/teams` | Public | Paginated Recruitment Board with skill and role filters. |
-| `POST` | `/api/teams` | Signed In | Creates team linked to a hackathon; auto-creates team group chat room. |
+| `POST` | `/api/teams` | Participant | Creates team linked to a hackathon; auto-creates team group chat room (`403` for admins). |
 | `GET` | `/api/teams/:id` | Public | Full team workspace with member roster and open positions. |
-| `POST` | `/api/teams/:id/apply` | Signed In | Submits application to join a team; pushes live Socket.IO notification to leader. |
+| `POST` | `/api/teams/:id/apply` | Participant | Submits application to join a team; pushes live Socket.IO notification to leader (`403` for admins). |
 | `GET` | `/api/applications/my` | Signed In | Lists user's sent applications and received applications for led teams. |
 | `PATCH`| `/api/applications/:id` | Team Leader | Accepts or rejects applicant; auto-adds accepted members to team & chat. |
 | `POST` | `/api/invitations` | Team Leader | Proactively invites candidate to join team; pushes live notification. |
 | `PATCH`| `/api/invitations/:id` | Receiver | Accepts or declines team invitation. |
 | `GET` | `/api/matching/users` | Signed In | Returns top candidates for a `teamId` with score % and explanation pills. |
 | `GET` | `/api/matching/teams` | Signed In | Returns top smart-matched open teams for the logged-in user. |
-| `GET` | `/api/conversations` | Signed In | Lists user's 1-to-1 DMs and Team group chats with unread counts. |
-| `GET` | `/api/conversations/:id/messages`| Participant | Paginated chat message history with sender details. |
+| `GET` | `/api/conversations` | Signed In | Lists authorized 1-to-1 DMs and active Team group chats with unread counts (admin identities masked for users). |
+| `POST` | `/api/conversations` | Signed In / Admin | Starts or retrieves a 1-to-1 DM (`participantId`), or lets admins open any team chat (`teamId`). |
+| `GET` | `/api/conversations/:id/messages`| Participant / Admin | Paginated chat message history with sender details (admin masked as `HackMate Admin` for users). |
 | `GET` | `/api/notifications` | Signed In | Retrieves notification feed and unread badge count. |
 | `PATCH`| `/api/notifications/read-all` | Signed In | Marks all notifications as read. |
 | `GET` | `/api/admin/analytics` | Admin Only | Runs MongoDB Aggregation Pipelines for Recharts dashboard. |
@@ -176,7 +177,10 @@ $$\text{Score} = 0.40S + 0.25H + 0.15R + 0.10L + 0.10A$$
 - [x] **Interactive Mobile Menu:** Sticky `Navbar` with hamburger toggle (`md:hidden`) that opens a smooth slide-down drawer with notifications, links, and user actions. Auto-closes on route change.
 - [x] **Clickable Brand Logo:** HackMate logo in `Navbar` and `Footer` wrapped in `<Link to="/">`.
 - [x] **Clickable Contact Links:** All email addresses use `<a href="mailto:...">` and phone numbers use `<a href="tel:...">`.
-- [x] **Custom SVG Favicon & SEO Meta:** Provided `/favicon.svg` and descriptive SEO tags in `client/index.html`.
+- [x] **Custom Brand Logo & SEO Meta:** Custom geometric SVG `<Logo />` in `Navbar` + matching `/favicon.svg` and descriptive SEO tags in `client/index.html`.
+- [x] **Multi-Step Onboarding:** 5-step registration wizard (`1/5`–`5/5`) in `RegisterPage.jsx` capturing full teammate profile details at sign-up without premature form submission.
+- [x] **Route-Level Code Splitting:** Lazy-loaded route pages via `React.lazy()` and `<Suspense>` in `App.jsx`, cutting the initial JS bundle from `342.88 kB` to `131.97 kB`.
+- [x] **Role-Based Admin Guardrails & Privacy:** Admins cannot create or apply to teams (`403`), can message any user or team directly, and remain masked (`HackMate Admin`) with private profiles and public `organizer` / `organizerEmail` attribution on hackathons.
 - [x] **Dynamic Browser Titles:** `useDocumentTitle(title)` hook integrated into every page view.
 - [x] **Custom 404 Not Found Page:** Catch-all route (`*`) in `App.jsx` rendering `NotFoundPage` with return buttons.
 - [x] **No Dead Links:** All footer and navigation links route to functional pages (`/hackathons`, `/recruitment`, etc.). Zero `#` anchors.
@@ -191,22 +195,8 @@ $$\text{Score} = 0.40S + 0.25H + 0.15R + 0.10L + 0.10A$$
 
 ## 9. Local Setup & Execution Guide
 
-### Option A: Demo Mode (Active — Zero Database Setup Required)
-HackMate comes with a **Mock In-Memory Service Layer** enabled by default in `client/.env` (`VITE_USE_MOCK=true`). This lets evaluators, students, and professors test the complete application instantly in their browser with zero configuration:
-
-```bash
-# 1. Navigate to the client directory
-cd client
-
-# 2. Start the Vite development server
-npm run dev
-```
-Open **`http://localhost:5173`** in your browser. All pages, smart matching algorithms, 1-click logins, team workspaces, chat, and admin analytics will run with pre-seeded data right in the browser!
-
----
-
-### Option B: Full-Stack Mode (with Express & MongoDB Atlas)
-When you are ready to connect a live MongoDB database:
+### Option A: Full-Stack Mode (Active Default — Express, MongoDB Atlas & Socket.IO)
+HackMate runs in full-stack mode (`VITE_USE_MOCK=false` in `client/.env`), connecting the React SPA to the Express REST API, MongoDB Atlas, Cloudinary, and Socket.IO:
 
 1. In `client/.env`, change:
    ```env
@@ -288,7 +278,7 @@ HackMate/
 │   │   └── favicon.svg             # Custom HackMate brand favicon
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── common/             # Navbar, Footer, LoadingSkeleton, EmptyState, ErrorBanner
+│   │   │   ├── common/             # Navbar, Footer, Logo, LoadingSkeleton, EmptyState, ErrorBanner
 │   │   │   ├── cards/              # HackathonCard, TeammateCard, TeamCard, MatchScoreBadge
 │   │   │   ├── forms/              # ValidatedInput, SkillSelector, FileUploadDropzone
 │   │   │   └── charts/             # Recharts wrappers (Skills, Mode, Funnel)
@@ -316,7 +306,7 @@ HackMate/
 │   ├── server.js                   # Express app + HTTP server + Socket.IO initialization
 │   ├── .env.example
 │   └── package.json
-├── docs/                           # Architecture docs, Mermaid diagrams, Presentation slides outline
+├── docs/                           # Architecture docs, Mermaid diagrams, presentation_slides.pdf
 ├── .gitignore
 └── README.md
 ```
