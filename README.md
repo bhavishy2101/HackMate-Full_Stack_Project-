@@ -29,8 +29,8 @@ Hackathons are the crucible of practical software engineering, but students and 
 
 ## 3. Live Deployment URLs & Evaluator Credentials
 
-* **Frontend Live URL (Vercel/Netlify):** `https://hackmate-production.vercel.app` *(Replace with your live URL)*
-* **Backend Live URL (Render/Railway):** `https://hackmate-api.onrender.com` *(Replace with your live URL)*
+* **Frontend Live URL (Vercel):** `https://hackk-mate.vercel.app/`
+* **Backend Live URL (Render/Railway):** `https://hackmate-api.onrender.com` *(Replace with your live backend URL if different)*
 * **Database:** Hosted on MongoDB Atlas (Replica Set Cluster)
 
 ### Pre-Seeded Evaluator Login Credentials
