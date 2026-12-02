@@ -27,6 +27,7 @@ export const SubmitHackathon = () => {
   const [formData, setFormData] = useState({
     title: '',
     organizer: '',
+    organizerEmail: '',
     college: '',
     description: '',
     mode: 'Online',
@@ -86,6 +87,7 @@ export const SubmitHackathon = () => {
     setFormData({
       title: sub.title || '',
       organizer: sub.organizer || '',
+      organizerEmail: sub.organizerEmail || '',
       college: sub.college || '',
       description: sub.description || '',
       mode: sub.mode || 'Online',
@@ -114,6 +116,7 @@ export const SubmitHackathon = () => {
     setFormData({
       title: '',
       organizer: '',
+      organizerEmail: '',
       college: '',
       description: '',
       mode: 'Online',
@@ -164,7 +167,12 @@ export const SubmitHackathon = () => {
       errors.title = 'Hackathon title is required';
     }
     if (!formData.organizer?.trim()) {
-      errors.organizer = 'Organizer organization or club is required';
+      errors.organizer = 'Organizer / lead name is required';
+    }
+    if (!formData.organizerEmail?.trim()) {
+      errors.organizerEmail = 'Organizer / lead contact email is required';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.organizerEmail.trim())) {
+      errors.organizerEmail = 'Please enter a valid contact email';
     }
     if (!formData.mode) {
       errors.mode = 'Event mode is required';
@@ -237,6 +245,7 @@ export const SubmitHackathon = () => {
       const submissionData = new FormData();
       submissionData.append('title', formData.title.trim());
       submissionData.append('organizer', formData.organizer.trim());
+      submissionData.append('organizerEmail', formData.organizerEmail.trim());
       submissionData.append('college', formData.college.trim());
       submissionData.append('description', formData.description.trim());
       submissionData.append('mode', formData.mode);
@@ -382,17 +391,28 @@ export const SubmitHackathon = () => {
             />
 
             <ValidatedInput
-              label="Organizer Organization / Club"
+              label="Organizer / Team Lead Name"
               name="organizer"
               value={formData.organizer}
               onChange={handleChange}
               error={fieldErrors.organizer}
-              placeholder="e.g. Ministry of Education / IEEE Student Branch"
+              placeholder="e.g. Ministry of Education / IEEE Lead"
               required
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <ValidatedInput
+              label="Organizer / Lead Contact Email"
+              name="organizerEmail"
+              type="email"
+              value={formData.organizerEmail}
+              onChange={handleChange}
+              error={fieldErrors.organizerEmail}
+              placeholder="e.g. contact@hackathon.org"
+              required
+            />
+
             <ValidatedInput
               label="Host College / University (Optional)"
               name="college"
@@ -400,7 +420,9 @@ export const SubmitHackathon = () => {
               onChange={handleChange}
               placeholder="e.g. IIT Bombay / NIT Rourkela"
             />
+          </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <ValidatedInput
               label="Event Mode"
               name="mode"

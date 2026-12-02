@@ -284,8 +284,13 @@ export const HackathonDetails = () => {
             </div>
           )}
 
-          <div className="pt-4 border-t border-zinc-200 flex items-center justify-between text-xs text-zinc-400">
-            <span>Submitted by: <strong className="text-zinc-700">{hackathon.submittedBy?.name || 'HackMate Admin'}</strong></span>
+          <div className="pt-4 border-t border-zinc-200 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+            <span>
+              Organizer: <strong className="text-zinc-700">{hackathon.organizer}</strong>
+              {hackathon.organizerEmail && (
+                <span className="ml-2 text-zinc-500">({hackathon.organizerEmail})</span>
+              )}
+            </span>
             <span>Created on: {formatDate(hackathon.createdAt)}</span>
           </div>
         </div>

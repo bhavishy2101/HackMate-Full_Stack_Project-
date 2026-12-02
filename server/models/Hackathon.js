@@ -19,6 +19,11 @@ const hackathonSchema = new mongoose.Schema(
       required: [true, 'Organizer name is required'],
       trim:     true,
     },
+    organizerEmail: {
+      type:    String,
+      trim:    true,
+      default: '',
+    },
     college:     { type: String, trim: true, default: '' },
     description: {
       type:     String,

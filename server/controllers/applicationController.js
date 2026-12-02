@@ -18,6 +18,10 @@ const applyToTeam = asyncHandler(async (req, res, next) => {
   const applicantId = req.user.id;
   const { positionApplied, message } = req.body;
 
+  if (req.user.role === 'admin') {
+    return next(new AppError('Admin accounts cannot apply to join teams.', 403));
+  }
+
   const team = await Team.findById(teamId);
   if (!team) return next(new AppError('Team not found.', 404));
 

@@ -210,7 +210,7 @@ export const TeamWorkspace = () => {
               </button>
             )}
 
-            {!isMember && team.status === 'Recruiting' && (
+            {!isMember && team.status === 'Recruiting' && user?.role !== 'admin' && (
               <button
                 type="button"
                 onClick={() => {
