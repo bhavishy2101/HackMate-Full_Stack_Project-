@@ -22,9 +22,8 @@ Hackathons are the crucible of practical software engineering, but students and 
 
 | Student Name | Student ID / Roll No. | Primary Role & Contributions |
 | :--- | :--- | :--- |
-| **Team Member 1** | CS1237-01 | Full-Stack Architecture, RESTful API Controllers & Services, Smart Matching Engine, MongoDB Schema Design |
-| **Team Member 2** | CS1237-02 | React SPA Frontend, Reusable UI Components, Tailwind CSS System, State Management, Responsive Layouts |
-| **Team Member 3** | CS1237-03 | Advanced Features Integration: Socket.IO Real-Time Chat, Multer + Cloudinary Cloud Storage, Recharts Analytics, Rate Limiting |
+| **Bhavishy Garg** | `2024BTECH087` | Full-Stack Architecture, React SPA & Multi-Step Onboarding, Socket.IO Real-Time Chat & Notifications, Admin Privacy & RBAC Guardrails |
+| **Devansh Pundir** | `2024BTECH024` | Express REST API, MongoDB Schema Design & Aggregation Pipelines, Smart Matching Engine, Multer + Cloudinary Uploads, Rate Limiting & Admin Analytics |
 
 ---
 
