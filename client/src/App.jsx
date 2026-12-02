@@ -6,7 +6,7 @@
 // - Route protection for authenticated & admin-only routes
 // - Catch-all 404 route (*)
 // ============================================================
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 
 // Layouts
@@ -14,29 +14,36 @@ import PublicLayout from './layouts/PublicLayout';
 import ProtectedLayout from './layouts/ProtectedLayout';
 import AdminLayout from './layouts/AdminLayout';
 
-// Public Pages
-import LandingPage from './pages/LandingPage';
-import LoginPage from './pages/LoginPage';
-import RegisterPage from './pages/RegisterPage';
-import HackathonExplorer from './pages/HackathonExplorer';
-import HackathonDetails from './pages/HackathonDetails';
-import RecruitmentBoard from './pages/RecruitmentBoard';
-import TeamWorkspace from './pages/TeamWorkspace';
-import NotFoundPage from './pages/NotFoundPage';
+// Public Pages (lazy-loaded for faster initial load)
+const LandingPage = lazy(() => import('./pages/LandingPage'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const RegisterPage = lazy(() => import('./pages/RegisterPage'));
+const HackathonExplorer = lazy(() => import('./pages/HackathonExplorer'));
+const HackathonDetails = lazy(() => import('./pages/HackathonDetails'));
+const RecruitmentBoard = lazy(() => import('./pages/RecruitmentBoard'));
+const TeamWorkspace = lazy(() => import('./pages/TeamWorkspace'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 // Authenticated Pages
-import Dashboard from './pages/Dashboard';
-import FindTeammates from './pages/FindTeammates';
-import SubmitHackathon from './pages/SubmitHackathon';
-import CreateTeam from './pages/CreateTeam';
-import UserProfile from './pages/UserProfile';
-import EditProfile from './pages/EditProfile';
-import MessagesPage from './pages/MessagesPage';
-import NotificationsPage from './pages/NotificationsPage';
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const FindTeammates = lazy(() => import('./pages/FindTeammates'));
+const SubmitHackathon = lazy(() => import('./pages/SubmitHackathon'));
+const CreateTeam = lazy(() => import('./pages/CreateTeam'));
+const UserProfile = lazy(() => import('./pages/UserProfile'));
+const EditProfile = lazy(() => import('./pages/EditProfile'));
+const MessagesPage = lazy(() => import('./pages/MessagesPage'));
+const NotificationsPage = lazy(() => import('./pages/NotificationsPage'));
 
 // Admin Page
-import AdminDashboard from './pages/AdminDashboard';
-import ErrorBoundary from './components/common/ErrorBoundary';
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+
+function PageLoader() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center">
+      <div className="w-6 h-6 border-2 border-[#312E81] border-t-transparent rounded-full animate-spin" />
+    </div>
+  );
+}
 
 // Automatically scroll to top on every route change
 function ScrollToTop() {
@@ -51,7 +58,8 @@ function App() {
   return (
     <>
       <ScrollToTop />
-      <Routes>
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
         {/* ── Public Routes (Accessible by everyone) ───────────── */}
         <Route element={<PublicLayout />}>
           <Route path="/" element={<LandingPage />} />
@@ -85,6 +93,7 @@ function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
+      </Suspense>
     </>
   );
 }
