@@ -84,9 +84,22 @@ const socketHandler = (server, corsOptions) => {
 
     // ── Event: Join a conversation room ─────────────────────
     // Client calls this when navigating to a chat window
-    socket.on('join_conversation', (conversationId) => {
-      socket.join(`conv:${conversationId}`);
-      console.log(`User ${userId} joined conversation room conv:${conversationId}`);
+    socket.on('join_conversation', async (conversationId) => {
+      try {
+        if (!conversationId) return;
+        const conversation = await Conversation.findById(conversationId).select('participantIds');
+        if (!conversation) return;
+        const isParticipant = conversation.participantIds.some(
+          (id) => id.toString() === userId
+        );
+        if (!isParticipant) {
+          socket.emit('error', { message: 'Not authorized to join this conversation' });
+          return;
+        }
+        socket.join(`conv:${conversationId}`);
+      } catch (err) {
+        console.error('join_conversation error:', err.message);
+      }
     });
 
     // ── Event: Send a chat message ───────────────────────────
