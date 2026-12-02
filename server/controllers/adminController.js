@@ -8,7 +8,6 @@ const Hackathon = require('../models/Hackathon');
 const User      = require('../models/User');
 const Team      = require('../models/Team');
 const TeamApplication = require('../models/TeamApplication');
-const Report    = require('../models/Report');
 const Notification = require('../models/Notification');
 const AppError  = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
@@ -153,27 +152,4 @@ const getUsers = asyncHandler(async (req, res) => {
   });
 });
 
-// ── GET /api/admin/reports ────────────────────────────────────
-const getReports = asyncHandler(async (req, res) => {
-  const reports = await Report.find({ status: 'Pending' })
-    .populate('reporterId', 'name email')
-    .sort({ createdAt: 1 });
-
-  res.status(200).json({ success: true, data: { reports } });
-});
-
-// ── PATCH /api/admin/reports/:id ─────────────────────────────
-const resolveReport = asyncHandler(async (req, res, next) => {
-  const { status } = req.body; // 'Resolved' | 'Dismissed'
-
-  const report = await Report.findByIdAndUpdate(
-    req.params.id,
-    { status, reviewedBy: req.user.id },
-    { new: true }
-  );
-  if (!report) return next(new AppError('Report not found.', 404));
-
-  res.status(200).json({ success: true, message: `Report ${status.toLowerCase()}.`, data: { report } });
-});
-
-module.exports = { getAnalytics, getPendingHackathons, moderateHackathon, getUsers, getReports, resolveReport };
+module.exports = { getAnalytics, getPendingHackathons, moderateHackathon, getUsers };

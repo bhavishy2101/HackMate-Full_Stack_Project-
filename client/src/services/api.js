@@ -112,17 +112,11 @@ const realNotificationsAPI = {
   markAllRead: () => api.patch('/notifications/read-all'),
 };
 
-const realReportsAPI = {
-  create: (data) => api.post('/reports', data),
-};
-
 const realAdminAPI = {
   getAnalytics: () => api.get('/admin/analytics'),
   getPendingHackathons: () => api.get('/admin/hackathons/pending'),
   moderateHackathon: (id, data) => api.patch(`/admin/hackathons/${id}/moderate`, data),
   getUsers: (params = {}) => api.get('/admin/users', { params }),
-  getReports: () => api.get('/admin/reports'),
-  resolveReport: (id, data) => api.patch(`/admin/reports/${id}`, data),
 };
 
 // ── Smart Switcher Exports ───────────────────────────────────
@@ -135,7 +129,6 @@ export const invitationsAPI = USE_MOCK ? mock.invitationsAPI : realInvitationsAP
 export const matchingAPI = USE_MOCK ? mock.matchingAPI : realMatchingAPI;
 export const chatAPI = USE_MOCK ? mock.chatAPI : realChatAPI;
 export const notificationsAPI = USE_MOCK ? mock.notificationsAPI : realNotificationsAPI;
-export const reportsAPI = USE_MOCK ? mock.reportsAPI : realReportsAPI;
 export const adminAPI = USE_MOCK ? mock.adminAPI : realAdminAPI;
 
 export default api;

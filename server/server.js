@@ -29,7 +29,6 @@ const invitationRoutes   = require('./routes/invitationRoutes');
 const matchingRoutes     = require('./routes/matchingRoutes');
 const chatRoutes         = require('./routes/chatRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
-const reportRoutes       = require('./routes/reportRoutes');
 const adminRoutes        = require('./routes/adminRoutes');
 
 // ── Connect to MongoDB Atlas ──────────────────────────────────
@@ -65,7 +64,6 @@ app.use('/api/invitations',   invitationRoutes);
 app.use('/api/matching',      matchingRoutes);
 app.use('/api/conversations', chatRoutes);
 app.use('/api/notifications', notificationRoutes);
-app.use('/api/reports',       reportRoutes);
 app.use('/api/admin',         adminRoutes);
 
 // ── Health check (no auth needed) ─────────────────────────────

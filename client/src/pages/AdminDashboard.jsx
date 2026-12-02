@@ -56,7 +56,6 @@ export const AdminDashboard = () => {
   const [pendingHackathons, setPendingHackathons] = useState([]);
   const [usersList, setUsersList] = useState([]);
   const [usersTotal, setUsersTotal] = useState(0);
-  const [reportsList, setReportsList] = useState([]);
 
   // Filters & search
   const [moderationSearch, setModerationSearch] = useState('');
@@ -76,11 +75,10 @@ export const AdminDashboard = () => {
     }
     setError('');
     try {
-      const [analyticsRes, pendingRes, usersRes, reportsRes] = await Promise.all([
+      const [analyticsRes, pendingRes, usersRes] = await Promise.all([
         adminAPI.getAnalytics(),
         adminAPI.getPendingHackathons(),
         adminAPI.getUsers({ limit: 30 }),
-        adminAPI.getReports(),
       ]);
 
       setAnalyticsData(analyticsRes.data.data);
@@ -89,7 +87,6 @@ export const AdminDashboard = () => {
       setUsersTotal(
         usersRes.data.data.pagination?.total ?? (usersRes.data.data.users || []).length
       );
-      setReportsList(reportsRes.data.data.reports || []);
       setLastSyncedAt(new Date());
     } catch (err) {
       setError(extractApiError(err));
@@ -110,16 +107,6 @@ export const AdminDashboard = () => {
       setRejectModalOpen(false);
       setSelectedHackathon(null);
       setRejectionReason('');
-      fetchAdminData(true);
-    } catch (err) {
-      showError(extractApiError(err));
-    }
-  };
-
-  const handleResolveReport = async (reportId, status) => {
-    try {
-      await adminAPI.resolveReport(reportId, { status });
-      showSuccess(`Report marked as ${status.toLowerCase()}.`);
       fetchAdminData(true);
     } catch (err) {
       showError(extractApiError(err));
@@ -201,7 +188,7 @@ export const AdminDashboard = () => {
     );
   }
 
-  const totalActionItems = pendingHackathons.length + reportsList.length;
+  const totalActionItems = pendingHackathons.length;
 
   return (
     <div className="space-y-8 view-section">
@@ -229,7 +216,7 @@ export const AdminDashboard = () => {
             Platform Analytics, Moderation &amp; Governance
           </h1>
           <p className="text-sm text-zinc-600 max-w-2xl leading-relaxed">
-            Monitor real-time MongoDB aggregation telemetry, vet community-submitted hackathons before publication, resolve incident reports, and audit registered builder accounts.
+            Monitor real-time MongoDB aggregation telemetry, vet community-submitted hackathons before publication, and audit registered builder accounts.
           </p>
         </div>
 
@@ -339,7 +326,7 @@ export const AdminDashboard = () => {
               <span className="text-[11px] font-mono text-zinc-500">pending</span>
             </div>
             <p className="text-xs text-zinc-500 leading-snug">
-              {pendingHackathons.length} hackathon submission{pendingHackathons.length === 1 ? '' : 's'} &amp; {reportsList.length} open report{reportsList.length === 1 ? '' : 's'}.
+              {pendingHackathons.length} hackathon submission{pendingHackathons.length === 1 ? '' : 's'} awaiting review.
             </p>
           </div>
         </div>
@@ -379,28 +366,6 @@ export const AdminDashboard = () => {
             }`}
           >
             {pendingHackathons.length}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab('reports')}
-          className={`pb-3 border-b-2 transition-colors inline-flex items-center gap-2 whitespace-nowrap ${
-            activeTab === 'reports'
-              ? 'border-indigo-700 text-indigo-700'
-              : 'border-transparent text-zinc-500 hover:text-zinc-950'
-          }`}
-        >
-          <FileWarning className="w-4 h-4" />
-          Incident Reports
-          <span
-            className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
-              reportsList.length > 0
-                ? 'bg-indigo-700 text-white'
-                : 'bg-zinc-100 text-zinc-600 border border-zinc-200'
-            }`}
-          >
-            {reportsList.length}
           </span>
         </button>
 
@@ -728,88 +693,7 @@ export const AdminDashboard = () => {
         </div>
       )}
 
-      {/* ── TAB 3: Incident Reports ───────────────────────────── */}
-      {activeTab === 'reports' && (
-        <div className="pro-card rounded-xl p-6 sm:p-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h2 className="text-xl font-display font-bold text-zinc-950 flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-indigo-700" />
-                Open Incident Reports ({reportsList.length})
-              </h2>
-              <p className="text-xs text-zinc-600 mt-1">
-                Investigate flagged users, teams, or hackathon listings. Resolving logs your admin ID as the reviewer.
-              </p>
-            </div>
-          </div>
-
-          {reportsList.length === 0 ? (
-            <div className="py-14 text-center border border-dashed border-zinc-300 rounded-xl bg-zinc-50/70">
-              <CheckCircle className="w-10 h-10 text-indigo-700 mx-auto mb-2.5" />
-              <p className="font-semibold text-sm text-indigo-700">No open incident reports</p>
-              <p className="text-xs text-zinc-500 mt-1">
-                All community moderation flags have been resolved or dismissed.
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {reportsList.map((r) => (
-                <div
-                  key={r._id}
-                  className="p-5 rounded-xl bg-indigo-50/40 border border-indigo-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                >
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[11px] font-mono font-bold text-white px-2.5 py-0.5 rounded bg-zinc-950">
-                        {r.targetType} Report
-                      </span>
-                      {r.targetId && (
-                        <span className="text-[11px] font-mono text-zinc-500">
-                          Target ID: {r.targetId}
-                        </span>
-                      )}
-                      {r.createdAt && (
-                        <span className="text-[11px] font-mono text-zinc-500">
-                          · Filed {formatDate(r.createdAt)}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-sm font-semibold text-zinc-950">
-                      &ldquo;{r.reason}&rdquo;
-                    </p>
-                    {r.description && (
-                      <p className="text-xs text-zinc-600">{r.description}</p>
-                    )}
-                    <p className="text-[11px] font-mono text-zinc-500">
-                      Reported by: {r.reporterId?.name || 'Anonymous'}{' '}
-                      {r.reporterId?.email ? `(${r.reporterId.email})` : ''}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-2 self-end sm:self-center flex-shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => handleResolveReport(r._id, 'Resolved')}
-                      className="px-3.5 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold rounded-lg transition-colors"
-                    >
-                      Mark Resolved
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleResolveReport(r._id, 'Dismissed')}
-                      className="px-3.5 py-2 bg-white hover:bg-zinc-100 text-zinc-800 text-xs font-semibold rounded-lg border border-zinc-300 transition-colors"
-                    >
-                      Dismiss
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* ── TAB 4: User Directory ─────────────────────────────── */}
+      {/* ── TAB 3: User Directory ─────────────────────────────── */}
       {activeTab === 'users' && (
         <div className="pro-card rounded-xl p-6 sm:p-8 space-y-5">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">

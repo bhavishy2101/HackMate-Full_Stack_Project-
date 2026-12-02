@@ -166,8 +166,6 @@ $$\text{Score} = 0.40S + 0.25H + 0.15R + 0.10L + 0.10A$$
 | `GET` | `/api/admin/analytics` | Admin Only | Runs MongoDB Aggregation Pipelines for Recharts dashboard. |
 | `GET` | `/api/admin/hackathons/pending`| Admin Only | Lists unmoderated hackathons in the approval queue. |
 | `PATCH`| `/api/admin/hackathons/:id/moderate`| Admin Only | Approves or rejects a hackathon listing with feedback. |
-| `GET` | `/api/admin/reports` | Admin Only | View abuse reports and incident flags. |
-| `PATCH`| `/api/admin/reports/:id` | Admin Only | Resolves or dismisses reported incidents. |
 
 ---
 
