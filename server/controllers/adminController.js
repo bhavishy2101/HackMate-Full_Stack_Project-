@@ -56,10 +56,9 @@ const getAnalytics = asyncHandler(async (req, res) => {
   ]);
 
   // Pipeline 4: Platform KPI summary
-  const [userCount, hackathonCount, pendingReports] = await Promise.all([
+  const [userCount, hackathonCount] = await Promise.all([
     User.countDocuments({ role: 'participant' }),
     Hackathon.countDocuments({ approvalStatus: 'Approved' }),
-    Report.countDocuments({ status: 'Pending' }),
   ]);
 
   res.status(200).json({
@@ -69,7 +68,6 @@ const getAnalytics = asyncHandler(async (req, res) => {
         totalUsers:         userCount,
         totalHackathons:    hackathonCount,
         totalTeams:         teamCount,
-        pendingReports,
       },
       skillsChart:        { inDemand: inDemandSkills, available: availableSkills },
       hackathonStats,

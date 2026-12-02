@@ -23,7 +23,6 @@ import {
   MOCK_NOTIFICATIONS,
   MOCK_CONVERSATIONS,
   MOCK_MESSAGES,
-  MOCK_REPORTS,
   MOCK_ANALYTICS,
   checkPassword,
 } from './mockData.js';
@@ -68,7 +67,6 @@ let conversations = MOCK_CONVERSATIONS.map((c) => ({ ...c }));
 let messages      = Object.fromEntries(
   Object.entries(MOCK_MESSAGES).map(([k, v]) => [k, v.map((m) => ({ ...m }))])
 );
-let reports       = MOCK_REPORTS.map((r) => ({ ...r }));
 
 let _counter = 1000;
 const newId = (prefix = 'mock') => `${prefix}_${Date.now()}_${_counter++}`;
@@ -1062,36 +1060,11 @@ export const notificationsAPI = {
   },
 };
 
-export const reportsAPI = {
-  create: async (data) => {
-    await delay(300);
-    const current = getMockCurrentUser();
-    if (!current) mockError('Not authenticated', 401);
-    const reportedUserObj = users.find((u) => u._id === data.reportedUserId);
-    const newReport = {
-      _id:          newId('report'),
-      reportedBy:   { _id: current._id, name: current.name, email: current.email },
-      reportedUser: reportedUserObj
-        ? { _id: reportedUserObj._id, name: reportedUserObj.name, email: reportedUserObj.email }
-        : { _id: data.reportedUserId, name: 'Unknown User', email: '' },
-      reason:       data.reason || 'other',
-      description:  data.description || '',
-      status:       'pending',
-      createdAt:    new Date().toISOString(),
-    };
-    reports.push(newReport);
-    return ok({ report: newReport });
-  },
-};
-
 export const adminAPI = {
   getAnalytics: async () => {
     await delay(350);
     const approvedCount = hackathons.filter(
       (h) => (h.approvalStatus || h.status || '').toLowerCase() === 'approved'
-    ).length;
-    const pendingReportsCount = reports.filter(
-      (r) => (r.status || '').toLowerCase() === 'pending'
     ).length;
 
     const payload = {
@@ -1099,7 +1072,6 @@ export const adminAPI = {
         totalUsers:         users.filter((u) => u.role !== 'admin').length,
         totalHackathons:    approvedCount,
         totalTeams:         teams.length,
-        pendingReports:     pendingReportsCount,
       },
       skillsChart: {
         inDemand: [
@@ -1194,25 +1166,6 @@ export const adminAPI = {
     const paginated = result.slice((page - 1) * limit, page * limit).map(({ password: _pw, ...u }) => u);
     return ok({ users: paginated, total });
   },
-
-  getReports: async () => {
-    await delay(300);
-    const populated = reports.map((r) => ({
-      ...r,
-      targetType: r.targetType || 'User',
-      reporterId: r.reporterId || r.reportedBy,
-      reportedBy: r.reportedBy || r.reporterId,
-    }));
-    return ok({ reports: populated, total: populated.length });
-  },
-
-  resolveReport: async (id, data) => {
-    await delay(300);
-    const idx = reports.findIndex((r) => r._id === id);
-    if (idx === -1) mockError('Report not found', 404);
-    reports[idx] = { ...reports[idx], status: data.status || 'Resolved', adminNote: data.note || '' };
-    return ok({ report: reports[idx] });
-  },
 };
 
 export default {
@@ -1225,7 +1178,6 @@ export default {
   matchingAPI,
   chatAPI,
   notificationsAPI,
-  reportsAPI,
   adminAPI,
 };
 

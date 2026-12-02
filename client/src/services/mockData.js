@@ -714,32 +714,6 @@ export const MOCK_MESSAGES = {
   ],
 };
 
-// Reports
-export const MOCK_REPORTS = [
-  {
-    _id:          'report_1',
-    targetType:   'User',
-    reporterId:   { _id: 'user_priya', name: 'Priya Nair', email: 'priya@hackmate.dev' },
-    reportedBy:   { _id: 'user_priya', name: 'Priya Nair', email: 'priya@hackmate.dev' },
-    reportedUser: { _id: 'user_arjun', name: 'Arjun Mehta', email: 'arjun@hackmate.dev' },
-    reason:       'Spamming unsolicited invitations to multiple users',
-    description:  'Sending unsolicited bulk invitation messages to multiple users without checking required skills.',
-    status:       'Pending',
-    createdAt:    daysAgo(3),
-  },
-  {
-    _id:          'report_2',
-    targetType:   'User',
-    reporterId:   { _id: 'user_rahul', name: 'Rahul Verma', email: 'rahul@hackmate.dev' },
-    reportedBy:   { _id: 'user_rahul', name: 'Rahul Verma', email: 'rahul@hackmate.dev' },
-    reportedUser: { _id: 'user_kavya', name: 'Kavya Reddy', email: 'kavya@hackmate.dev' },
-    reason:       'Inaccurate experience claims',
-    description:  'Profile claims 5 years experience in React but submitted broken starter code.',
-    status:       'Pending',
-    createdAt:    daysAgo(1),
-  },
-];
-
 // Admin Analytics
 export const MOCK_ANALYTICS = {
   // KPI counters
@@ -750,7 +724,6 @@ export const MOCK_ANALYTICS = {
   totalTeams:         3,
   totalApplications:  3,
   activeUsers30d:     5,
-  pendingReports:     2,
 
   // Skills demand chart data (for SkillsDemandChart)
   skillsDemand: [

@@ -15,7 +15,6 @@ import {
   Search,
   Layers,
   Activity,
-  FileWarning,
   Sparkles,
   Clock,
 } from 'lucide-react';
