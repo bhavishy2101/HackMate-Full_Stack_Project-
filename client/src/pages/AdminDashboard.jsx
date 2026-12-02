@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   BarChart3,
   ShieldCheck,
@@ -168,7 +168,7 @@ export const AdminDashboard = () => {
         u.name?.toLowerCase().includes(q) ||
         u.email?.toLowerCase().includes(q) ||
         u.college?.toLowerCase().includes(q) ||
-        u.skills?.some((s) => s.name?.toLowerCase().includes(q));
+        u.skills?.some((s) => (typeof s === 'string' ? s : s?.name)?.toLowerCase().includes(q));
       return matchesRole && matchesQuery;
     });
   }, [usersList, userSearch, userRoleFilter]);
@@ -641,7 +641,12 @@ export const AdminDashboard = () => {
                     <div className="flex items-center gap-2 text-zinc-600">
                       <MapPin className="w-3.5 h-3.5 text-zinc-500 flex-shrink-0" />
                       <span>
-                        Location: <strong className="text-indigo-700">{h.location || h.mode || 'Remote'}</strong>
+                        Location:{' '}
+                        <strong className="text-indigo-700">
+                          {typeof h.location === 'object' && h.location !== null
+                            ? [h.location.city, h.location.state, h.location.venue].filter(Boolean).join(', ') || h.mode || 'Remote'
+                            : h.location || h.mode || 'Remote'}
+                        </strong>
                       </span>
                     </div>
                     <div className="flex items-center gap-2 text-zinc-600">
@@ -795,7 +800,7 @@ export const AdminDashboard = () => {
                         {u.availability || 'Flexible'}
                       </td>
                       <td className="py-3 px-4 font-mono text-zinc-500 whitespace-nowrap">
-                        {formatDate(u.createdAt)}
+                        {u.createdAt ? formatDate(u.createdAt) : '—'}
                       </td>
                     </tr>
                   ))
