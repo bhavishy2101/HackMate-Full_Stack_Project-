@@ -378,7 +378,7 @@ export const SubmitHackathon = () => {
               value={formData.title}
               onChange={handleChange}
               error={fieldErrors.title}
-              placeholder="e.g. Smart India Hackathon 2026"
+              placeholder="e.g. CodeSprint India 2026"
               required
             />
 

@@ -88,7 +88,7 @@ const seed = async () => {
       college:      'NIT Trichy',
       courseOrRole: 'M.Tech AI & Data Science, 1st Year',
       location:     { city: 'Mumbai', state: 'Maharashtra' },
-      bio:          'AI/ML researcher and Full Stack developer. Published 2 papers on NLP. Looking for a team to build something impactful at Smart India Hackathon!',
+      bio:          'AI/ML researcher and Full Stack developer. Published 2 papers on NLP. Looking for a team to build something impactful at CodeSprint India!',
       skills: [
         { name: 'Python',         level: 'Advanced' },
         { name: 'TensorFlow',     level: 'Advanced' },
@@ -156,8 +156,8 @@ const seed = async () => {
 
     // CREATE HACKATHONS
     console.log(' Creating hackathons...');
-    const sih = await Hackathon.create({
-      title: 'Smart India Hackathon 2026',
+    const codesprint = await Hackathon.create({
+      title: 'CodeSprint India 2026',
       organizer: 'Ministry of Education, Government of India',
       college: 'Pan-India (Multiple Nodal Centers)',
       description: 'India\'s biggest hackathon challenging students to solve real-world government and industry problems. 36-hour intense coding marathon with ₹1,00,000+ prizes.',
@@ -171,7 +171,7 @@ const seed = async () => {
       tags: ['Government', 'AI/ML', 'HealthTech', 'EdTech', 'AgriTech'],
       prizePool: '₹1,00,000+',
       eligibility: 'Open to all undergraduate and postgraduate students',
-      officialUrl: 'https://www.sih.gov.in',
+      officialUrl: 'https://www.codesprintindia.dev',
       approvalStatus: 'Approved',
       submittedBy: admin._id,
     });
@@ -299,10 +299,10 @@ const seed = async () => {
 
     // Set interested hackathons for priya
     await User.findByIdAndUpdate(priya._id, {
-      interestedHackathons: [sih._id, synthhacks._id],
+      interestedHackathons: [codesprint._id, synthhacks._id],
     });
     await User.findByIdAndUpdate(aarav._id, {
-      interestedHackathons: [sih._id, hacknitr._id],
+      interestedHackathons: [codesprint._id, hacknitr._id],
     });
 
     console.log(' Created 7 hackathons (4 approved, 3 pending)');
@@ -311,9 +311,9 @@ const seed = async () => {
     console.log(' Creating teams...');
     const neuralNinjas = await Team.create({
       name: 'Neural Ninjas',
-      description: 'We are building an AI-powered crop disease detection system for Smart India Hackathon. Our solution uses computer vision and mobile-first design to help farmers identify diseases early.',
+      description: 'We are building an AI-powered crop disease detection system for CodeSprint India. Our solution uses computer vision and mobile-first design to help farmers identify diseases early.',
       leaderId:    aarav._id,
-      hackathonId: sih._id,
+      hackathonId: codesprint._id,
       memberIds:   [aarav._id],
       requiredSkills: ['Python', 'TensorFlow', 'React Native', 'UI/UX Design', 'FastAPI'],
       openPositions: [
@@ -379,10 +379,10 @@ const seed = async () => {
 
     // Seed some messages
     await Message.insertMany([
-      { conversationId: teamChat._id, senderId: aarav._id, content: 'Welcome to Neural Ninjas team chat!  Let\'s build something amazing at SIH!', readBy: [aarav._id] },
+      { conversationId: teamChat._id, senderId: aarav._id, content: 'Welcome to Neural Ninjas team chat!  Let\'s build something amazing at CodeSprint India!', readBy: [aarav._id] },
       { conversationId: teamChat._id, senderId: aarav._id, content: 'I\'ve set up the GitHub repo and project board. Check the pinned link.', readBy: [aarav._id] },
       { conversationId: dmChat._id,   senderId: aarav._id, content: 'Hi Priya! Your profile matches what we need for Neural Ninjas perfectly!', readBy: [aarav._id] },
-      { conversationId: dmChat._id,   senderId: priya._id, content: 'Hi Aarav! Thanks for reaching out. I\'ve seen the SIH problem statement – it\'s right up my alley!', readBy: [priya._id] },
+      { conversationId: dmChat._id,   senderId: priya._id, content: 'Hi Aarav! Thanks for reaching out. I\'ve seen the CodeSprint India problem statement – it\'s right up my alley!', readBy: [priya._id] },
       { conversationId: dmChat._id,   senderId: aarav._id, content: 'Your AI/ML experience with TensorFlow is exactly what we need. Would you apply to the team?', readBy: [aarav._id] },
     ]);
     console.log(' Created conversations and messages');
@@ -414,7 +414,7 @@ const seed = async () => {
       receiverId:  priya._id,
       teamId:      neuralNinjas._id,
       roleOffered: 'AI/ML Engineer',
-      message:     'Hi Priya! Your 92% match score with our team is incredible. Your TensorFlow and FastAPI skills are exactly what Neural Ninjas needs. Would love to have you on board for SIH!',
+      message:     'Hi Priya! Your 92% match score with our team is incredible. Your TensorFlow and FastAPI skills are exactly what Neural Ninjas needs. Would love to have you on board for CodeSprint India!',
       status:      'Pending',
     });
     console.log(' Created invitation');
@@ -441,7 +441,7 @@ const seed = async () => {
       {
         recipientId:     priya._id,
         type:            'INVITATION',
-        message:         'Aarav Shah invited you to join Neural Ninjas as AI/ML Engineer for Smart India Hackathon.',
+        message:         'Aarav Shah invited you to join Neural Ninjas as AI/ML Engineer for CodeSprint India.',
         link:            `/teams/${neuralNinjas._id}`,
         read:            false,
         relatedEntityId: invite._id,

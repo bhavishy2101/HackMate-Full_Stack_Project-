@@ -1,4 +1,4 @@
-# HackMate
+﻿# HackMate
 
 > **"Find Your Team. Build Something Amazing."**  
 > A production-grade Full-Stack MERN platform for hackathon discovery, deterministic teammate matching, and real-time team collaboration.  
@@ -40,7 +40,7 @@ The application includes an idempotent database seeder (`npm run seed` in `/serv
 | Role | Email | Password | Pre-Seeded State & Purpose for Evaluators |
 | :--- | :--- | :--- | :--- |
 | **Platform Administrator** | `admin@hackmate.dev` | `Admin@123` | Full access to `/admin` Recharts Analytics and 3 pending hackathon submissions to approve/reject in real time. |
-| **Team Leader (Participant)** | `aarav@hackmate.dev` | `User@123` | Leads team *"Neural Ninjas"* for *Smart India Hackathon 2026*, has 2 pending applications to accept/decline, and active team chat. |
+| **Team Leader (Participant)** | `aarav@hackmate.dev` | `User@123` | Leads team *"Neural Ninjas"* for *CodeSprint India 2026*, has 2 pending applications to accept/decline, and active team chat. |
 | **Solo Participant** | `priya@hackmate.dev` | `User@123` | Full-Stack & AI/ML developer looking for a team; has a **92% compatibility match** with *"Neural Ninjas"* and 1 pending invitation. |
 
 ---
@@ -183,7 +183,7 @@ $$\text{Score} = 0.40S + 0.25H + 0.15R + 0.10L + 0.10A$$
 - [x] **Dynamic Copyright Year:** Footer renders `© {new Date().getFullYear()} HackMate. All rights reserved.`.
 - [x] **Button States:** Explicit `type="button"` or `type="submit"`, hover/focus states, and disabled loading spinners during API operations.
 - [x] **Feedback Notifications:** Green success and red error toasts via `ToastContext` for every mutation.
-- [x] **Realistic Demo Data:** Zero `"Lorem Ipsum"` or `"John Doe"`. Realistic hackathons (*Smart India Hackathon*, *ETHIndia*, *HackNITR*), genuine technical stacks, and authentic student bios.
+- [x] **Realistic Demo Data:** Zero `"Lorem Ipsum"` or `"John Doe"`. Realistic hackathons (*CodeSprint India*, *ETHIndia*, *HackNITR*), genuine technical stacks, and authentic student bios.
 - [x] **Image Optimizations:** Uploads stream to Cloudinary with `f_auto, q_auto, w_800` transformations; images include `loading="lazy"`; fallback initials avatars generated when pictures are absent.
 - [x] **Mobile Optimization:** Responsive filter drawers, mobile-friendly table wrappers (`overflow-x-auto`), and toggleable chat pane on small screens.
 

@@ -237,7 +237,7 @@ export const MOCK_USERS = [
 export const MOCK_HACKATHONS = [
   {
     _id:          'hack_sih',
-    title:        'Smart India Hackathon 2025',
+    title:        'CodeSprint India 2026',
     organizer:    'Ministry of Education, India',
     college:      'AICTE & MoE',
     description:  'The world\'s biggest open innovation model - connecting students with industry and government to solve real-world problems. 36-hour Grand Finale.',
@@ -254,8 +254,8 @@ export const MOCK_HACKATHONS = [
     prizePool:    '₹1,00,000',
     tags:         ['AI', 'Healthcare', 'FinTech', 'Smart Cities', 'Education'],
     bannerUrl:    null,
-    websiteUrl:   'https://www.sih.gov.in',
-    officialUrl:  'https://www.sih.gov.in',
+    websiteUrl:   'https://www.codesprintindia.dev',
+    officialUrl:  'https://www.codesprintindia.dev',
     approvalStatus: 'Approved',
     submittedBy:  'user_admin',
     interestedCount: 128,
@@ -466,8 +466,8 @@ export const MOCK_TEAMS = [
   {
     _id:         'team_neural',
     name:        'Neural Ninjas',
-    description: 'Building an AI-powered sign-language recognition system for SIH 2025. Looking for ML engineers and a UI designer.',
-    hackathonId: { _id: 'hack_sih', title: 'Smart India Hackathon 2025' },
+    description: 'Building an AI-powered sign-language recognition system for CodeSprint India 2026. Looking for ML engineers and a UI designer.',
+    hackathonId: { _id: 'hack_sih', title: 'CodeSprint India 2026' },
     leaderId:    { _id: 'user_aarav', name: 'Aarav Shah', email: 'aarav@hackmate.dev', skills: ['React', 'Node.js', 'Python', 'TensorFlow'], avatar: null },
     memberIds:   [
       { _id: 'user_aarav',  name: 'Aarav Shah',  email: 'aarav@hackmate.dev',  skills: ['React', 'Node.js', 'Python', 'TensorFlow'], avatar: null },
@@ -512,8 +512,8 @@ export const MOCK_TEAMS = [
   {
     _id:         'team_data',
     name:        'Data Dragons',
-    description: 'Using satellite data + ML to predict flood risk zones. Data science team for SIH 2025. Full team, closed recruitment.',
-    hackathonId: { _id: 'hack_sih', title: 'Smart India Hackathon 2025' },
+    description: 'Using satellite data + ML to predict flood risk zones. Data science team for CodeSprint India 2026. Full team, closed recruitment.',
+    hackathonId: { _id: 'hack_sih', title: 'CodeSprint India 2026' },
     leaderId:    { _id: 'user_kavya', name: 'Kavya Reddy', email: 'kavya@hackmate.dev', skills: ['Figma', 'React', 'CSS'], avatar: null },
     memberIds:   [
       { _id: 'user_kavya',  name: 'Kavya Reddy',  email: 'kavya@hackmate.dev',  skills: ['Figma', 'React', 'CSS'], avatar: null },
@@ -569,10 +569,10 @@ export const MOCK_APPLICATIONS = [
 export const MOCK_INVITATIONS = [
   {
     _id:         'inv_1',
-    teamId:      { _id: 'team_neural', name: 'Neural Ninjas', hackathonId: { title: 'Smart India Hackathon 2025' } },
+    teamId:      { _id: 'team_neural', name: 'Neural Ninjas', hackathonId: { title: 'CodeSprint India 2026' } },
     senderId:    { _id: 'user_aarav', name: 'Aarav Shah', email: 'aarav@hackmate.dev', avatar: null },
     recipientId: 'user_priya',
-    message:     'Hey Priya! Your ML skills are exactly what Neural Ninjas needs. Would love to have you on board for SIH 2025!',
+    message:     'Hey Priya! Your ML skills are exactly what Neural Ninjas needs. Would love to have you on board for CodeSprint India 2026!',
     status:      'pending',
     createdAt:   daysAgo(1),
   },
@@ -587,7 +587,7 @@ export const MOCK_NOTIFICATIONS = [
     recipientId: 'user_priya',
     type:        'invitation',
     title:       'Team Invitation',
-    message:     'Aarav Shah invited you to join Neural Ninjas for Smart India Hackathon 2025!',
+    message:     'Aarav Shah invited you to join Neural Ninjas for CodeSprint India 2026!',
     read:        false,
     link:        '/dashboard',
     createdAt:   daysAgo(1),
@@ -678,7 +678,7 @@ export const MOCK_CONVERSATIONS = [
       { _id: 'user_aarav', name: 'Aarav Shah',  avatar: null },
       { _id: 'user_priya', name: 'Priya Nair',  avatar: null },
     ],
-    lastMessage:    'Looking forward to working with you on SIH!',
+    lastMessage:    'Looking forward to working with you on CodeSprint India!',
     lastMessageAt:  daysAgo(0),
     unreadCount:    0,
     updatedAt:      daysAgo(0),
@@ -703,9 +703,9 @@ export const MOCK_CONVERSATIONS = [
 export const MOCK_MESSAGES = {
   conv_1: [
     { _id: 'msg_1', conversationId: 'conv_1', senderId: { _id: 'user_aarav', name: 'Aarav Shah', avatar: null }, content: 'Hey Priya! Saw your profile - your TensorFlow skills are exactly what we need for the sign-language recognition model.', createdAt: daysAgo(3) },
-    { _id: 'msg_2', conversationId: 'conv_1', senderId: { _id: 'user_priya', name: 'Priya Nair', avatar: null }, content: 'Hi Aarav! Thanks for reaching out. SIH 2025 looks super exciting. I\'ve worked on hand gesture recognition before - could be very useful here!', createdAt: daysAgo(3) },
+    { _id: 'msg_2', conversationId: 'conv_1', senderId: { _id: 'user_priya', name: 'Priya Nair', avatar: null }, content: 'Hi Aarav! Thanks for reaching out. CodeSprint India 2026 looks super exciting. I\'ve worked on hand gesture recognition before - could be very useful here!', createdAt: daysAgo(3) },
     { _id: 'msg_3', conversationId: 'conv_1', senderId: { _id: 'user_aarav', name: 'Aarav Shah', avatar: null }, content: 'That\'s perfect! We already have the backend and infra sorted with Rahul. We just need a strong ML lead and maybe a UI person.', createdAt: daysAgo(2) },
-    { _id: 'msg_4', conversationId: 'conv_1', senderId: { _id: 'user_priya', name: 'Priya Nair', avatar: null }, content: 'Sounds great. I\'ll send my formal application via the team page. Looking forward to working with you on SIH!', createdAt: daysAgo(0) },
+    { _id: 'msg_4', conversationId: 'conv_1', senderId: { _id: 'user_priya', name: 'Priya Nair', avatar: null }, content: 'Sounds great. I\'ll send my formal application via the team page. Looking forward to working with you on CodeSprint India!', createdAt: daysAgo(0) },
   ],
   conv_2: [
     { _id: 'msg_5', conversationId: 'conv_2', senderId: { _id: 'user_aarav', name: 'Aarav Shah', avatar: null }, content: 'Rahul, can you set up the Docker Compose file for the dev environment?', createdAt: daysAgo(2) },
